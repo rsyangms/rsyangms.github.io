@@ -76,12 +76,11 @@
         if (a) { e.preventDefault(); a.click(); }
     },{passive:false});
 
-    const nextMood = document.querySelector('.next-mood');
-    if (nextMood) {
-        const face = document.querySelector('.mood-icon');
-        const line = document.querySelector('.mood-text');
+    // The Join Us content arrives asynchronously from joinus.md.
+    const joinPage = document.querySelector('[data-page="joinus"]');
+    if (joinPage) {
         const moods = [
-            [face.textContent,line.textContent],
+            null, // Capture the opening message from the card on first use.
             ["🌀", "相位解缠成功。耳机线还在等下一版算法。"],
             ["📡", "昨天的我和今天的我，时间基线只有一天，相干性已经很低了。"],
             ["☁️", "以为地面在动，原来是大气在抢戏。"],
@@ -107,7 +106,13 @@
             ["📐", "做完升降轨联合分析，最想分解的是肩颈的受力。走，去健身！"]
         ];
         let index = 0;
-        nextMood.addEventListener('click',()=>{
+        joinPage.addEventListener('click',event=>{
+            const card = event.target.closest('.next-mood')?.closest('.lab-mood');
+            if (!card) return;
+            const face = card.querySelector('.mood-icon');
+            const line = card.querySelector('.mood-text');
+            if (!face || !line) return;
+            moods[0] ??= [face.textContent,line.textContent];
             index = (index+1)%moods.length;
             [face.textContent,line.textContent] = moods[index];
         });
