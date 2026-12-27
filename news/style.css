@@ -1,115 +1,18 @@
-/* 基本样式重置 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+.story { padding:clamp(20px,2.2vw,30px); }
+.story time { display:block; font-weight:650; color:var(--blue); font-size:.95rem; margin-bottom:8px; }
+.story h2 { font-size:1.24rem; text-wrap:pretty; }
+.story h3 { color:var(--muted); font-weight:400; font-size:.98rem; line-height:1.65; margin:6px 0; }
+.story .image-button { margin:16px 0; }
+.story .image-button img { max-height:406px; object-fit:contain; }
+.story strong { color:#104e79; }
+.story p { line-height:1.75; }
+.story p:empty { display:none; }
+.source { display:inline-block; margin-top:14px; font-size:14px; font-weight:600; }
+@media(max-width:600px) { .story { padding:18px; } .story h2 { font-size:1.13rem; } }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+@media(max-width:720px) {
+    .sections { display:grid; grid-template-columns:repeat(4,1fr); padding:6px; gap:0; }
+    .sections a { font-size:14px; justify-content:center; gap:4px; padding:10px 0; }
+    .sections a:first-child { grid-column:1/-1; }
+    .sections a:not(:first-child) span { display:none; }
 }
-
-.container {
-    display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.sidebar {
-    width: 30%;
-    padding: 20px;
-    text-align: center;
-    background-color: #f7f7f7;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.logo {
-    width: 350px;
-    height: auto;
-    margin-bottom: 20px;
-}
-
-h2 {
-    margin: 20px 0;
-    font-size: 1.5rem;
-    text-align: ;
-}
-
-.contact-info {
-    list-style: none;
-    padding: 0;
-    text-align: left;
-    width: 100%;
-    margin-left: 3cm;
-}
-
-.contact-info li {
-    margin: 20px 0;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-}
-
-.contact-info li img {
-    margin-right: 10px;
-    width: 24px;
-    height: 24px;
-}
-
-.contact-info a {
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.contact-info a:hover {
-    color: #007bff;
-}
-
-.content {
-    width: 80%;
-    padding: 40px;
-    font-size: 18px; /* 设置右侧内容的字体大小 */
-}
-
-.navbar ul {
-    list-style-type: none;
-    padding: 15px;
-    display: flex;
-    justify-content: center;
-    background-color: #333;
-}
-
-.navbar ul li {
-    margin: 0 20px;
-}
-
-.navbar ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 15px 15px;
-    background-color: #444;
-    border-radius: 6px;
-    transition: background-color 0.3s;
-}
-
-.navbar ul li a:hover {
-    background-color: #555;
-}
-#md-content img {
-    max-width: 100%;       /* 确保图片不会超出容器的宽度 */
-    height: auto;          /* 保持图片的纵横比 */
-    display: block;        /* 将图片设为块级元素 */
-    margin: 0 auto;        /* 居中图片 */
-}
-
-h3 {
-    color: red;        /* 设置 h3 标题的字体颜色为红色 */
-
-}
-

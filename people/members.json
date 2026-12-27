@@ -1,73 +1,129 @@
 [
-    {
-        "name": "Yiming Huang (黄一鸣 2022)",
-        "position": "MEng (Resources and Environmental Engineering 03)",
-        "research": "Insar technology application",
-        "email": "1207852894@qq.com",
-        "image": "fig\\huangyiming.jpg"
-    },
   {
-        "name": "Yu Hang (喻 航 2023)",
-        "position": "MEng (Resources and Environmental Engineering 01)",
-        "research": "InSAR data processing",
-        "email": "316682711@qq.com",
-        "image": "fig\\yuhang.jpg"
-    },
-    {
-        "name": "Yangwei Yu (俞扬威 2023)",
-        "position": "MEng (Resources and Environmental Engineering 02)",
-        "research": "Application of InSAR in the field of geological hazards",
-        "email": "yyw_0106@163.com",
-        "image": "fig\\yuyangwei.jpg"
-    },
-    {
-        "name": "Weibin Huang (黄委彬 2024)",
-        "position": "M.S (Cartography and Geography Information System)",
-        "research": "Positioning Correction of InSAR Combined with LiDAR",
-        "email": "bin_ynu@foxmail.com",
-        "image": "fig\\huangweibin.jpg"
-    },
+    "name": "黄委彬",
+    "year": 2024,
+    "image": "fig/huangweibin.jpg",
+    "college": "地球科学学院",
+    "position": "地图学与地理信息系统",
+    "research": "城市场景下的 InSAR 建筑形变监测与建筑物稳定性评估",
+    "university": "云南大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2020—2024",
+    "email": "1583613527@qq.com"
+  },
   {
-        "name": "Wu Hao (吴 昊 2024)",
-        "position": "M.S (Cartography and Geography Information System)",
-        "research": "InSAR data processing, polarimetric SAR data processing",
-        "email": "wh_ynu@163.com",
-        "image": "fig\\wuhao3.jpg"
-    },
-    {
-        "name": "Yin Kang (尹 康2024)",
-        "position": "MEng (Resources and Environmental Engineering 02)",
-        "research": "Deep learning temporal deformation classification and land subsidence",
-        "email": "xingyujian1022@163.com",
-        "image": "fig\\yinkang3.jpg"
-    },
-    {
-        "name": "Siran Chen (陈思然 2024)",
-        "position": "MEng (Resources and Environmental Engineering 01)",
-        "research": "Radar remote sensing urban building health diagnosis",
-        "email": "1151850167@qq.com",
-        "image": "fig\\chensiran.jpg"
-    },
-    {
-        "name": "Yuhang Zhang (张宇航 2025)",
-        "position": "MEng (Resources and Environmental Engineering 01)",
-        "research": "Urban InSAR deformation analysis and modeling",
-        "email": "1423865575@qq.com",
-        "image": "fig\\zhangyuhang.jpg"
-    },
-    {
-        "name": "Tianrui Zhao (赵天瑞 2025)",
-        "position": "MEng (Resources and Environmental Engineering 01)",
-        "research": "InSAR deformation attribution analysis and automated Classification",
-        "email": "2329644145@qq.com",
-        "image": "fig\\zhaotianrui.jpg"
-    },
-    {
-        "name": "Xiaobin Wu  (吴晓斌  2025)",
-        "position": "MEng (Resources and Environmental Engineering 02)",
-        "research": "Multidimensional InSAR Spatiotemporal Clustering and Anomalous Deformation Identification for Urban Scenarios",
-        "email": "3032645665@qq.com",
-        "image": "fig\\wuxiaobin.jpg"
-    }
-
+    "name": "吴昊",
+    "year": 2024,
+    "image": "fig/wuhao3.jpg",
+    "college": "地球科学学院",
+    "position": "地图学与地理信息系统",
+    "research": "面向城市场景的 InSAR 形变分析与解译方法研究",
+    "university": "云南大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2020—2024",
+    "email": "whh_ynu@163.com"
+  },
+  {
+    "name": "尹康",
+    "year": 2024,
+    "image": "fig/yinkang3.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（02方向）",
+    "research": "基于 InSAR 的中老铁路沿线形变时空特征智能识别研究",
+    "university": "云南师范大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2020—2024",
+    "email": "xingyujian1022@163.com"
+  },
+  {
+    "name": "陈思然",
+    "year": 2024,
+    "image": "fig/chensiran.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（01方向）",
+    "research": "面向城市道路的 InSAR 形变监测与风险评估方法研究",
+    "university": "山东科技大学",
+    "bachelorMajor": "测绘工程",
+    "degree": "工学学士",
+    "period": "2020—2024",
+    "email": "1121850167@stu.ynu.edu.cn"
+  },
+  {
+    "name": "张宇航",
+    "year": 2025,
+    "image": "fig/zhangyuhang.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（01方向）",
+    "research": "城市场景 InSAR 形变解耦与参数反演",
+    "university": "云南大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2021—2025",
+    "email": "1423865575@qq.com"
+  },
+  {
+    "name": "赵天瑞",
+    "year": 2025,
+    "image": "fig/zhaotianrui.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（01方向）",
+    "research": "中老铁路 InSAR 活跃形变区域智能识别与分类",
+    "university": "武汉科技大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2021—2025",
+    "email": "18234884590@163.com"
+  },
+  {
+    "name": "吴晓斌",
+    "year": 2025,
+    "image": "fig/wuxiaobin.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（02方向）",
+    "affiliation": "云南大学信息学院",
+    "research": "面向城市场景的多维 InSAR 时空聚类与异常形变识别",
+    "email": "3032645665@qq.com"
+  },
+  {
+    "name": "杨喻升",
+    "year": 2026,
+    "image": "fig/yangyusheng.jpg",
+    "college": "地球科学学院",
+    "position": "地图学与地理信息系统",
+    "research": "基于 InSAR 的地震损伤识别与评估",
+    "university": "成都理工大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2022—2026",
+    "email": "2510626620@qq.com"
+  },
+  {
+    "name": "郭志烽",
+    "year": 2026,
+    "image": "fig/guozhifeng.jpg",
+    "college": "地球科学学院",
+    "position": "遥感科学与技术",
+    "research": "跨幅时序 InSAR 形变场融合、形变分解及铁路沿线异常形变识别",
+    "university": "长沙理工大学",
+    "bachelorMajor": "遥感科学与技术",
+    "degree": "工学学士",
+    "period": "2022—2026",
+    "email": "2308504757@qq.com"
+  },
+  {
+    "name": "崔健飞",
+    "year": 2026,
+    "image": "fig/cuijianfei.jpg",
+    "college": "地球科学学院",
+    "position": "资源与环境（01方向）",
+    "research": "多源 InSAR 时序融合的城市建筑物级形变监测与稳定性评估研究",
+    "university": "中国矿业大学",
+    "bachelorMajor": "地理信息科学",
+    "degree": "理学学士",
+    "period": "2022—2026",
+    "email": "1959540441@qq.com"
+  }
 ]

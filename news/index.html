@@ -1,69 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>团队动态 · YNU-RADSENS</title>
+    <link rel="icon" href="/images/icon/favicon.ico">
+    <link rel="stylesheet" href="../site.css">
     <link rel="stylesheet" href="style.css">
-     <link rel="icon" href="/images/icon/favicon.ico" />
+    <link rel="stylesheet" href="../site-nav.css">
+    <script defer src="../site-nav.js"></script>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <ul>
-            <li><a href="/">YNU-RADSENS</a></li>
-            <li><a href="/home/">Home</a></li>
-            <li><a href="/people/">People</a></li>
-            <li><a href="/research/">Research</a></li>
-            <li><a href="/news/">News</a></li>
-            <li><a href="/photos/">Photos</a></li>
-            <li><a href="/joinus/">Join Us</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <!-- 左侧区域：Logo 和联系方式 -->
-        <div class="sidebar">
-            <img src="/home/logo.png" alt="Logo" class="logo">
-            <h2>School of Earth Science,<br> Yunnan University</h2>
-            <ul class="contact-info">
-                <li><img src="/home/location.png" alt="Location" class="icon"> Yunnan, China</li>
-                <li><img src="/home/email.png" alt="Email" class="icon"> <a href="mailto:yangms@ynu.edu.cn">Email</a></li>
-                <li><img src="/home/github.png" alt="GitHub" class="icon"> <a href="https://github.com/rsyangms">GitHub</a></li>
-                <li><img src="/home/google-scholar.png" alt="Google Scholar" class="icon"> <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&hl=zh-CN&oi=ao">Google Scholar</a></li>
-                <li><img src="/home/ynu.png" alt="YNU" class="icon"> <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">YNU</a></li>
-            </ul>
-        </div>
-
-        <!-- 右侧区域：加载 Markdown 文件内容 -->
-        <div class="content">
-            <div id="md-content"></div>
+<nav class="site-nav" aria-label="主导航">
+    <div class="nav-wrap">
+        <a class="nav-brand" href="/">
+            <img src="../ynu-radsens.png" alt="YNU-RADSENS · Radar Sensing Lab @ Yunnan University" width="442" height="233">
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="导航菜单">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+                <path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/>
+            </svg>
+        </button>
+        <div class="nav-links" id="site-links">
+            <a class="portal-link" href="/" title="返回课题组主页">YNU-RADSENS</a>
+            <a href="/home/">Home</a>
+            <a href="/people/">People</a>
+            <a href="/research/">Research</a>
+            <a href="/news/" aria-current="page">News</a>
+            <a href="/photos/">Photos</a>
+            <a href="/joinus/">Join Us</a>
         </div>
     </div>
+</nav>
+<main class="lab-page">
+    <header class="mast">
+        <svg viewBox="0 0 670 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="terrain"></svg>
+        <p>YNU-RADSENS</p>
+        <h1>团队动态</h1>
+    </header>
+    <nav aria-label="团队动态分类" class="sections"></nav>
+    <div class="page-body" data-page="news" aria-busy="true">
 
-    <!-- 引入 marked.js 来解析 Markdown -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <!-- JavaScript 读取 .md 文件并解析为 HTML -->
-    <script>
-        // 读取 news.md 文件并将其内容插入到网页中
-        fetch('news.md')  // 确保路径正确指向 .md 文件
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.text();  // 读取 Markdown 文件的内容
-            })
-            .then(mdContent => {
-                // 使用 marked.js 将 Markdown 转换为 HTML
-                const htmlContent = marked.parse(mdContent);
-                // 将解析后的 HTML 内容插入到页面中的指定元素
-                document.getElementById('md-content').innerHTML = htmlContent;
-            })
-            .catch(error => {
-                console.error('Error loading Markdown file:', error);
-                document.getElementById('md-content').innerText = "Error loading content. " + error;
-            });
-    </script>
+    </div>
+    <footer>
+        <strong>云南大学地球科学学院</strong>
+        <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+        <a href="https://github.com/rsyangms">GitHub ↗</a>
+        <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Google Scholar ↗</a>
+        <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
+    </footer>
+</main>
+<dialog id="zoom" aria-label="查看大图">
+    <form method="dialog"><button aria-label="关闭大图" title="关闭">×</button></form>
+    <img alt="">
+    <p></p>
+</dialog>
+<script src="../assets/marked.umd.js"></script>
+<script src="../lab-pages.js"></script>
 </body>
 </html>

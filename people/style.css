@@ -1,237 +1,442 @@
-/* 基本样式重置 */
-* {
-    margin: 0;
+/* 在读成员与毕业生 */
+.leader-profile .leader-image { height:auto; }
+.grade-tabs {
+    display:flex; align-items:center; gap:8px; margin:0 0 20px; width:fit-content;
+    border-radius:13px; background:#e4edf5; padding:5px;
+}
+.grade-tabs button {
+    display:flex; gap:12px; align-items:center; justify-content:center;
+    border:0; background:transparent; color:#28506f; padding:9px 23px;
+    line-height:1.55; border-radius:9px; transition:box-shadow .2s;
+}
+.grade-tabs span { font-size:14px; opacity:.88; }
+.grade-tabs button[aria-selected=true] {
+    background:linear-gradient(115deg,#074a80,#0879b7); color:white;
+    box-shadow:0 3px 8px #0b507129;
+}
+.person {
+    display:grid; grid-template-columns:36% minmax(0,1fr); align-items:start;
+    gap:18px clamp(16px,1.8vw,26px); padding:22px;
+}
+.portrait { position:relative; align-self:stretch; min-height:254px; border-radius:11px; }
+.portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; }
+.portrait img[alt="崔健飞"] { object-position:78% center; }
+.portrait img[alt="黄委彬"] { object-position:62% center; }
+.portrait::after {
+    content:""; position:absolute; bottom:11px; right:11px; width:30px; height:30px;
+    border-radius:50%; opacity:0; transition:opacity .2s;
+    background:#072c4b99 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M6 10h8M10 6v8'/%3E%3C/svg%3E") center no-repeat;
+}
+.portrait:is(:hover,:focus-visible)::after { opacity:1; }
+.bio { display:flex; flex-direction:column; align-self:stretch; line-height:1.55; font-size:15px; }
+.bio header { display:flex; gap:12px; align-items:center; }
+.bio h2 { font-size:1.55rem; letter-spacing:.08em; }
+.finish { font-size:13px; padding:1px 9px; color:#086099; background:#eaf5fb; border-radius:5px; font-weight:600; }
+.bio p { margin:0; line-height:1.6; }
+.bio .major { color:var(--blue); font-size:16px; font-weight:600; margin:3px 0; }
+.bio .school,.study-time { font-size:14px; color:var(--muted); }
+.bio dl { display:grid; grid-template-columns:auto 1fr; gap:12px; border-top:1px solid #e4edf4; margin:13px 0; padding-top:13px; }
+.bio dt { font-size:14px; color:var(--muted); line-height:1.7; font-weight:600; }
+.bio dd { color:#243f55; text-wrap:pretty; }
+.bio .destination { font-weight:600; color:#085c88; }
+.study-time { display:block; margin-top:2px; }
+.mail { display:flex; gap:8px; align-items:center; margin-top:auto; width:fit-content; font-size:14px; }
+.mail::before { content:""; width:17px; height:16px; flex:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' viewBox='0 0 24 24' fill='none' stroke='%23086eb5' stroke-width='1.8'%3E%3Crect x='1' y='4' width='22' height='16' rx='3'/%3E%3Cpath d='M2 6l10 7L22 6'/%3E%3C/svg%3E") center no-repeat;
+}
+.alumni { align-items:start; }
+.alumni .person { grid-template-rows:auto auto; }
+.alumni .portrait { min-height:240px; }
+.person details { grid-column:1/-1; border-top:1px solid var(--line); padding-top:13px; }
+.person summary { display:flex; align-items:center; justify-content:space-between; color:var(--blue); cursor:pointer; font-size:15px; font-weight:600; }
+.person summary::-webkit-details-marker { display:none; }
+.person summary::after { content:"＋"; font-size:20px; line-height:1; }
+.person details[open] summary::after { content:"−"; }
+.person details p { font-size:15px; }
+#zoom { width:fit-content; }
+#zoom img { width:auto; max-width:100%; }
+@media(max-width:1100px) {
+    .person { padding:16px; gap:16px; grid-template-columns:34% minmax(0,1fr); }
+    .bio dl { display:block; }
+    .bio dt { margin:8px 0 2px; }
+    .bio dt:first-child { margin-top:0; }
+    .portrait { align-self:start; aspect-ratio:3/4; min-height:0; }
+    .alumni .portrait { min-height:0; }
+}
+@media(max-width:970px) {
+    .tiles { grid-template-columns:1fr; gap:16px; }
+    .person { padding:20px; gap:22px; grid-template-columns:min(36%,225px) minmax(0,1fr); }
+    .bio dl { display:grid; }
+    .bio dt { margin:0; }
+}
+@media(max-width:660px) {
+    .grade-tabs { width:100%; gap:3px; padding:4px; margin-bottom:14px; }
+    .grade-tabs button { flex:1; padding:8px 0; gap:6px; font-size:15px; }
+    .grade-tabs span { font-size:12px; }
+    .person { padding:16px; gap:16px; grid-template-columns:40% minmax(0,1fr); }
+    .bio { display:contents; }
+    .bio header,.bio .major,.bio .school { grid-column:2; }
+    .bio header { align-self:end; gap:6px; flex-wrap:wrap; }
+    .bio h2 { font-size:1.3rem; }
+    .finish { font-size:12px; padding:1px 5px; }
+    .person,.alumni .person { grid-template-rows:1fr auto auto 1fr; row-gap:5px; }
+    .portrait { grid-row:1/5; min-width:0; align-self:center; }
+    .bio .major { font-size:14px; line-height:1.5; }
+    .bio .school { font-size:13px; }
+    .bio dl,.mail,.person details { grid-column:1/-1; }
+    .bio dl { margin:10px 0 4px; gap:8px 12px; }
+    .person details { margin-top:8px; }
+}
+@media(max-width:370px) {
+    .grade-tabs button { flex-direction:column; gap:0; }
+    .person { column-gap:12px; padding:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .grade-tabs button,.portrait::after { transition:none; }
+}
+
+/* 课题组负责人 */
+
+.leader-profile {
+    --accent: #086eb5;
+    --ink: #133958;
+    --rule: #d9e6f0;
+    --gutter: clamp(24px, 5vw, 64px);
+    display: block;
     padding: 0;
-    box-sizing: border-box;
+    overflow: hidden;
+    font: 1.08rem/1.85 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #31465b;
+    text-wrap: pretty;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+.leader-profile p {
+    color: inherit;
+    font: inherit;
+    margin: 0;
 }
 
-.container {
-    display: flex;
-    max-width: 1200px;
-    margin: 40px auto;  /* 增加顶部和底部的空间 */
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 10px; /* 添加圆角效果 */
-    padding: 20px;
-}
-
-/* 左侧区域：个人图像和信息 */
-.sidebar {
-    width: 20%;
-    padding: 20px;
-    text-align: center;
-    background-color: #f7f7f7;
-    display: flex;
-    flex-direction: column;
+.leader-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    border-right: 1px solid #ddd;  /* 添加边框以分割两部分 */
+    gap: 16px clamp(28px, 4vw, 54px);
+    position: relative;
+    isolation: isolate;
+    padding: 36px var(--gutter);
+    background: linear-gradient(110deg, #edf6fe, #f7fbfe 56%, #deeffd);
+    border-bottom: 1px solid var(--rule);
 }
 
-.logo {
-    width: 200px;
-    height: auto;
-    margin-bottom: 20px;
-    border-radius: 10px;  /* 可选，图片边角圆滑 */
+.leader-contours {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 45%;
+    height: 100%;
+    color: #81b9df;
+    opacity: 0.55;
+    mask-image: linear-gradient(to left, #000, transparent);
+    z-index: -1;
 }
 
-h1 {
-    font-size: 2.5rem;  /* 姓名字体大小 */
-    color: #007bff;     /* 姓名字体颜色设置为蓝色 */
-    margin-bottom: 10px;
+.leader-profile .leader-image {
+    grid-row: span 2;
+    width: clamp(148px, 16vw, 184px);
+    margin: 0;
+    border: 5px solid white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #22466524;
 }
 
-h3 {
-    font-size: 1.8rem;  /* 职称字体大小稍小于姓名 */
-    color: #007bff;     /* 职称字体颜色设置为蓝色 */
-    margin-bottom: 20px;
+.leader-identity {
+    align-self: end;
+    color: var(--accent);
 }
 
-p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    margin-bottom: 10px;
-    color: #555; /* 文本颜色 */
-}
-
-.content a {
-    color: #007bff;  /* 邮件链接颜色 */
-    text-decoration: none; /* 去除下划线 */
-}
-
-.content a:hover {
-    text-decoration: underline; /* 悬停时显示下划线 */
-}
-
-#intro-content {
-    font-size: 20px;      /* 设置字体大小为20px */
-    line-height: 2;       /* 设置行间距为2倍字体大小 */
-    color: #333;          /* 字体颜色 */
-}
-
-/* 右侧区域：简介内容 */
-.content {
-    width: 80%;
-    padding: 40px;
-    margin-top: 0cm;
-}
-
-/* 个人信息图片样式 */
-
-.person-image {
-    width: 150px;  /* 设置图片的宽度为 150px */
-    height: auto;    /* 保持图片比例 */
-    border-radius: 10px;  /* 图片圆角 */
-    margin-bottom: 20px;  /* 图片和其他内容的间距 */
-}
-
-/* 导航栏样式 */
-.navbar ul {
-    list-style-type: none;
-    padding: 15px;
+.leader-identity .leader-label {
     display: flex;
-    justify-content: center;
-    background-color: #333;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.98rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
 }
 
-.navbar ul li {
-    margin: 0 20px;
+.leader-label::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: currentColor;
 }
 
-.navbar ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 15px 15px;
-    background-color: #444;
-    border-radius: 6px;
-    transition: background-color 0.3s;
+#leader-name {
+    margin: 4px 0 6px;
+    font-size: 2.55rem;
+    line-height: 1.35;
+    color: var(--ink);
 }
 
-.navbar ul li a:hover {
-    background-color: #555;
+#leader-name span {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.65em;
+    font-weight: 500;
+    margin-left: 6px;
 }
 
-/* 右侧区域的样式 */
-.content {
-    width: 70%;
-    padding: 40px;
-    margin-top: -0.5cm;  /* 向下移动 2cm */
+.leader-identity .leader-role {
+    font-size: 1.32rem;
+    line-height: 1.5;
+    color: #2d5372;
 }
 
-/* 分割线样式 */
-.divider {
-    border: 0;
-    height: 1px;
-    background: #ddd;  /* 分割线的颜色 */
-    margin: 30px 0;
+.leader-header address {
+    align-self: start;
+    font-style: normal;
 }
 
-/* Biographical Information 和 Education Background 标题样式 */
-.biographical-title, .education-title ,.work-title{
-    font-size: 1.8rem;
-    color: #007bff;  /* 蓝色字体 */
-    margin-bottom: 15px;
+.leader-header address p {
+    display: grid;
+    grid-template-columns: 20px 3.4em auto;
+    align-items: baseline;
+    gap: 10px;
 }
 
-/* Biographical Information 和 Education Background 内容样式 */
-#biographical-content, #education-content,#work-content {
-    font-size: 1.05rem;
-    color: #333;  /* 蓝色字体 */
-    line-height: 1.6;
-    white-space: pre-line;  /* 保持文本中的换行 */
+.leader-header address svg {
+    align-self: start;
+    width: 20px;
+    margin-top: 0.35em;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.7;
+    stroke-linejoin: round;
 }
 
-.group-title {
-    font-size: 1.5rem;
-    color: #333;  /* 标题颜色为蓝色 */
-    margin-bottom: 10px;
+.leader-header a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+    text-decoration-color: #9ebfd8;
 }
 
-/* Group Leader 图片 */
-.leader-image {
-    width: 200px;  /* 设置图片宽度 */
-    height: auto;  /* 保持图片比例 */
-    border-radius: 10px;  /* 图片圆角 */
-    margin-bottom: 20px;  /* 图片和其他内容的间距 */
-}
-.navbar ul li a:active {
-    background-color: #666;
-    color: #fff;
+.leader-header a:hover {
+    text-decoration-color: currentColor;
 }
 
-.person-image {
-    width: 170px;  /* 设置图片宽度 */
-    height:auto;  /* 保持图片比例 */
-    border-radius: 10px;  /* 图片圆角 */
-    margin-bottom: 20px;  /* 图片和其他内容的间距 */
+#leader-info {
+    padding: 0 var(--gutter) 44px;
+    overflow-wrap: anywhere;
 }
-.member-details {
-    margin-top: 2cm; /* 向下移动2cm */
-}
-/* 成员详细信息 */
-
-.member-details h2 {
-    font-size: 1.6rem;
-    color: #007bff;
-}
-
-
-
-.member-details p {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 5px;
-}
-
-/* 分隔线 */
-.divider {
-    border: 0;
-    height: 1px;
-    background: #ddd;
-    margin: 30px 0;
-}
-
-.biye-details {
-    margin-top: 2cm; /* 向下移动2cm */
-}
-/* 毕业生详细信息部分 */
-.biye-details h2 {
-    font-size: 1.6rem;
-    color: #007bff;
-    margin-bottom: 10px;
-}
-
-
-.biye-details p {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 5px;
-}
-
-/* 分割线 */
-.divider {
-    border: 0;
-    height: 1px;
-    background: #ddd;  /* 分割线的颜色 */
-    margin: 30px 0;
-}
-
-/* 毕业生标题样式 */
-.group-title {
-    font-size: 1.8rem;
-    color: #007bff;  /* 标题颜色 */
-    margin-bottom: 15px;
-}
-
 
 #leader-info h2 {
-    color: #007bff;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 32px 0 14px;
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1.45;
 }
-#leader-info {
-    font-size: 18px;
-    text-align: justify;
+
+#leader-info h2::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background-color: var(--rule);
+}
+
+#leader-info p + p {
+    margin-top: 8px;
+}
+
+/* 四个研究方向 */
+#leader-info ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 40px;
+    counter-reset: interest;
+    margin-top: 16px;
+}
+
+#leader-info ol li {
+    position: relative;
+    padding-left: 2.3em;
+    counter-increment: interest;
+}
+
+#leader-info ol li::before {
+    content: counter(interest, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#leader-info ol strong {
+    display: block;
+    color: var(--accent);
+    text-wrap: balance;
+}
+
+/* 工作与教育经历 */
+.leader-history {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 26px;
+}
+
+.leader-history dt {
+    color: #456484;
+    font-variant-numeric: tabular-nums;
+}
+
+.leader-history dd {
+    position: relative;
+    padding: 0 0 12px 24px;
+    border-left: 1px solid var(--rule);
+}
+
+.leader-history dd span {
+    display: inline-block;
+}
+
+.leader-history dd:last-child {
+    padding-bottom: 0;
+}
+
+.leader-history dd::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: calc(0.925em - 5px);
+    width: 9px;
+    height: 9px;
+    background-color: var(--accent);
+    box-shadow: 0 0 0 4px #e6f2fb;
+    border-radius: 50%;
+}
+
+#leader-info ul {
+    padding-left: 1.2em;
+}
+
+#leader-info ul li {
+    margin-top: 5px;
+    padding-left: 0.35em;
+}
+
+#leader-info ul li::marker {
+    color: var(--accent);
+}
+
+#leader-info blockquote p {
+    white-space: pre-line;
+}
+
+#leader-info blockquote {
+    padding: 20px 24px;
+    color: var(--ink);
+    background: #f2f8fd;
+    border-left: 3px solid var(--accent);
+}
+
+@media (max-width: 920px) {
+    #leader-info ol {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 720px) {
+    .leader-profile {
+        --gutter: 20px;
+        margin: 20px auto;
+        font-size: 1rem;
+    }
+
+    .leader-header {
+        gap: 16px;
+        padding: 24px var(--gutter);
+    }
+
+    .leader-profile .leader-image {
+        grid-row: auto;
+        width: clamp(84px, 26vw, 138px);
+        border-width: 3px;
+    }
+
+    .leader-identity {
+        align-self: center;
+    }
+
+    .leader-identity .leader-label {
+        font-size: 0.85rem;
+    }
+
+    #leader-name {
+        font-size: 1.72rem;
+    }
+
+    #leader-name span {
+        display: block;
+        margin-left: 0;
+    }
+
+    .leader-identity .leader-role {
+        font-size: clamp(0.86rem, 3.9vw, 1.1rem);
+    }
+
+    .leader-contours {
+        opacity: 0.3;
+    }
+
+    .leader-header address {
+        grid-column: 1 / -1;
+        font-size: 0.94rem;
+    }
+
+    .leader-header address p {
+        grid-template-columns: 18px 3em auto;
+        gap: 8px;
+    }
+
+    .leader-header address span {
+        text-wrap: balance;
+    }
+
+    .leader-header address svg {
+        width: 18px;
+    }
+
+    #leader-info h2 {
+        font-size: 1.3rem;
+        margin: 24px 0 10px;
+    }
+
+    #leader-info ol li {
+        padding-left: 1.9em;
+    }
+
+    .leader-history {
+        display: block;
+    }
+
+    .leader-history dt {
+        font-size: 0.93rem;
+        font-weight: bold;
+    }
+
+    .leader-history dd {
+        padding-left: 0;
+        border: 0;
+    }
+
+    .leader-history dd::before {
+        content: none;
+    }
+
+    #leader-info blockquote {
+        padding: 14px 16px;
+    }
 }

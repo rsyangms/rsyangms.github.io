@@ -1,102 +1,228 @@
-# Newly published #
-## Integrating Sentinel-1 ETAD into Standard PSI Processing: A Cost-Effective Approach to Phase,Deformation and Localization Accuracy ## 
-### Abstract ###
-Abstract—Persistent Scatterer Interferometry (PSI) is widely
-used for surface deformation monitoring, but its accuracy is
-often limited by atmospheric path delays, orbit errors, and
-timing inconsistencies. To address these issues, the European
-Space Agency (ESA) released the Sentinel-1 Extended Timing
-Annotation Dataset (ETAD), providing refined timing correc
-tions that account for instrument, atmospheric, geophysical,
-and Doppler-related effects. This study introduces PSI+ETAD:
-a sensor-native PSI processing framework that fully exploits
-ETAD’s range- and azimuth-direction timing annotations to
-jointly enhance interferometric phase quality, deformation time
-series accuracy, and PS 3D localization precision — thereby
-delivering simultaneous, cost-effective improvements across all
-three pillars of operational PSI. Experimental results show
-that ETAD integration substantially improves phase quality,
-with reductions of 60.77% in the Sum of Phase Differences
-(SPD) and 40.3% in the Phase Standard Deviation (PSD). In
-deformation velocity estimation, PSI+ETAD achieves a standard
-deviation of 5.26 mm/year, compared with 18.64 mm/year for
-PSI (uncorrected), 2.82 mm/year for PSI+STF (PSI with spatio
-temporal filtering), and 6.34 mm/year for PSI+GACOS (PSI with
-GACOS-based tropospheric delay correction), providing a better
-balance between noise suppression and signal preservation. In
-time-series analysis, ETAD corrections lower the Standard Devi
-ation of Displacements (SDD) to 3.65 and the Spatio-Temporal
-Consistency (STC) to 2.23. Validation against GNSS confirms
-that PSI+ETAD yields the closest agreement with ground-truth
-deformation, with the lowest errors (MAE of 3.18 mm and RMSE
-of 3.91 mm). For geolocation, mean offsets of 5.566 m in range,
-1.736 m in azimuth, and 0.974 m in cross-range are corrected,
-with improvements validated against airborne LiDAR data. These
-f
-indings demonstrate that integrating ETAD into standard PSI
-workflows provides a cost-effective and operationally feasible
-correction strategy, significantly enhancing phase stability, defor
-mation accuracy, and geolocation precision for large-scale InSAR
-monitoring in urban and tectonically active regions.
-![](fig/6.png)
-<br><hr>
+## From PS-InSAR observations to building-level risk: A data-driven framework for urban structural resilience
 
-## SE-CAE: A Self-Evolving CAE Framework for Noise-Free InSAR ##
-### Abstract ###
-Abstract—Interferometric synthetic aperture radar (InSAR) is
-a pivotal geodetic tool for deformation monitoring, yet mul
-tisource noise coupling in time-series data remains a critical
-challenge. This study proposes a self-evolving convolutional
-autoencoder (SE-CAE) framework to achieve noise-free deforma
-tion reconstruction. Validated using Sentinel-1 time-series data
-over Kunming, China, SE-CAE outperformed uncorrected data,
-spatiotemporal filtering, and GACOS-based methods through
-multimetric analysis. Quantitative evaluations demonstrated its
-superiority: an 82.01% reduction in standard deviation (STD), a
-92.5% reduction in STD of displacements (SDD), and 88.66%
-improvement in spatiotemporal consistency (STC), alongside
-an 84.31% enhancement in local STC, confirming robustness
-across regional and localized scales. Spectral analysis verified
-its capacity to eliminate high-frequency noise while preserv
-ing deformation signals. Principal component analysis (PCA)
-revealed that SE-CAE addresses atmospheric delays (68.10%
-explained variance ratio, EVR), orbital errors (22.74% EVR),
-and topographic artifacts (2.80% EVR), accounting for 93.64%
-of corrected errors. Cross-validation with GNSS measurements
-further substantiated its reliability. By integrating deep learn
-ing with mechanistic interpretability, SE-CAE advances InSAR
-processing with balanced noise suppression, signal fidelity, and
-physically meaningful error correction, offering a transformative
-solution for high-precision deformation monitoring.
-![](fig/5.png)
-<br><hr>
+**2026** Remote Sensing of Environment
 
-## InSAR-based deformation monitoring of high-fill engineered landslides: a case study at Panzhihua Airport,Southwest China ##
-### Abstract ###
-High-fill engineered landslides challenge infrastructure safety in mountainous regions, characterized by the progressive deformation of the fill body under its own weight and external triggers. Utilizing 163 ascending and 134 descending Sentinel-1 images spanning from 2018 to 2023, this study investigated a landslide at Panzhihua Airport, Southwest China, within a multi-orbit Time-Series InSAR framework. This methodology innovatively combines multi-orbit LOS (Line of Sight) deformation retrieval through InSAR processing, 2D deformation vector decomposition (vertical + slope-parallel directions), and spatiotemporal correlation analysis with geological structure and rainfall patterns. Results show: (i) The average LOS deformation rates in the airport area are 3.58 mm/year for the runway and − 1.37 mm/year for surrounding buildings, indicating stability; while, in the landslide area, the deformation rates decrease to − 37.07 mm/year and − 12.75 mm/year, suggesting active sliding.(ii) Deformation in the landslide area was spatially heterogeneous, characterized by vertical settlement at the rear (max. 45.3 mm/year) and horizontal displacement at the front (max. 53.61 mm/year) of the fill body. (iii) The displacement time series reveals a clear correlation between vertical deformation and rainfall. Across the four declining phases, landslide movement demonstrates strong rainfall coupling, with Spearman's correlation coefficients exceeding 0.5 in most monitored areas. These findings provide valuable insights for managing secondary deformation risks in large-scale fill slopes and contribute to early warning system development in similar geo-engineering contexts.
-![](fig/4.png)
-<br><hr>
+中科院1区TOP，遥感，IF=12.5
 
-## A PSI targets characterization approach to interpreting surface displacement signals: A case study of the Shanghai metro tunnels ##
-### Abstract ###
+Yang M, Huang W, Li M, Chang L
 
-Persistent Scatterer Interferometry (PSI) is a multi-epoch InSAR method for measuring displacements of Earth's surface over time by exploring the interferometric phase of constantly coherent points, named Persistent Scatterer (PS). PSI has shown its superior capability to monitor linear features with long-distance and large-span characteristics. Nevertheless, the interpretation of estimated displacements over PS is a challenge to overcome. Here, we propose a target characterization approach for multi-epoch InSAR post-processing to efficiently correlate the target's possible deformation types and corresponding deformation characteristics. The PS targets were categorized into elevated (ELV) and ground (GRD) groups. The deformation signals are assigned into four types: Defo-Type I stable, Defo-Type II shallow, Defo-Type III structural, and Defo-Type IV mixed deformation based on the ELV versus GRD differential motion estimation. Our approach is demonstrated over the metro network of Shanghai city, China using High-resolution TerraSAR-X data. The seven-year displacements map along Shanghai metro lines estimated by PSI shows that 85% of the points are relatively stable, while only 0.07% exhibits a significant deformation trend. We performed the stability evaluation along the subway by incorporating velocity, cumulative and relative deformation. It was found that the lines that have been operated for a long time are relatively stable, and obvious deformations were observed on the newly built lines and the extension sections of existing lines. By interpreting deformation types, We inferred that the displacements along metro lines mainly corresponded to Defo-Type II, and the areas with obvious deformation involve the superposition of multiple deformation types.
+借助昆明的 PS-InSAR 观测和建筑轮廓，研究先根据散射点数量、密度、覆盖范围和相干性判断每栋楼的观测条件，再结合沉降、倾斜和局部畸变等特征，识别需要重点复核的建筑。
 
-![](fig/1.png)
+[阅读原文 ↗](https://doi.org/10.1016/j.rse.2026.115454)
 
-<br><hr>
+![原文图 5　昆明地表形变速率及四处典型区域](fig/83-gr5.jpg)
 
-## Investigating deformation along metro lines in coastal cities considering different structures with InSAR and SBM analyses ##
-### Abstract ###
-The metro system solves traffic congestion in urban transportation while bringing potential deformation risks, especially in tunnels built in typical soft deposits in coastal cities. Time-series Synthetic Aperture Radar Interferometry (TS-InSAR) is an effective tool for monitoring land subsidence in urban areas. However, the different structures of metro lines, such as elevated tracks, ground lines, and tunnels, were often neglected in previous studies. Here, we introduced a Station Based Monitoring (SBM) method combined with InSAR analyses for metro safety monitoring. TS-InSAR provided the measurements along the elevated rails and ground lines. For tunnels, the TS-InSAR and SBM were jointly performed to deduct partial deformation under tunnels caused by land subsidence. The proposed metro system monitoring strategy was demonstrated and validated over the Shanghai Metro and Tianjin Rail Transit in the coastal cities of China. The results show that most deformed sections are located on the metro network's periphery, with velocities around −5 mm/year in Shanghai and −25 mm/year in Tianjin. The spatial distribution and temporal evolution of deformation characteristics along the two cases were then explored and compared. The proposed hazard matrix combining geological conditions and passenger density provided a more comprehensive assessment of potential hazards. The study highlights that InSAR and SBM analyses could be potentially applied to monitoring metro systems considering different structures.
-![](fig/2.png)
+## SE-CAE: A Self-Evolving CAE Framework for Noise-Free InSAR
 
-<br><hr>
+**2026** IEEE Transactions on Geoscience and Remote Sensing
 
-## Decomposing and mapping different scales of land subsidence over Shanghai with X- and C-Band SAR data stacks ##
+中科院1区TOP，遥感，IF=9.4
 
-### Abstract ###
-Land subsidence can be observed with time-series of Interferometric Synthetic Aperture Radar (InSAR) data. However, existing approaches only reveal subsidence signals that are multi-scale mixed, which is not conducive to the systematic analysis of subsidence of different mechanisms. A deformation signal decomposition (DSD) method based on spectral analysis is used to decompose the deformation extracted by time-series InSAR into three classes of deformation signals. They refer to large-scale deformation related to geological settings, medium-scale deformation caused more by group excavation, and small-scale deformation along linear infrastructures. TerraSAR-X datasets for Shanghai spanning April 2013 to September 2020, and Sentinel-1A datasets spanning January 2016 to September 2020 are used in this study. The results were cross-verified between the TerraSAR-X and Sentinel-1A datasets, and validated against levelling measurements. Subsidence signals caused by different mechanisms were automatically decomposed, which facilitates a systematic analysis for targeted diagnosis of land subsidence signals. A detailed analysis was conducted jointly at three scales of surface displacement, geological conditions, major construction activities, and subsidence mechanisms. It indicated that construction activities were the leading cause of land subsidence, and suggests that local authorities that wish to mitigate surface subsidence may benefit from primarily considering this process.
-![](fig/3.png)
+Yang M, Yu H, Wu H, Chang L, Yu H
 
-<br><hr><br><br>
+时序 InSAR 观测中的大气延迟、轨道误差和地形残差会掩盖真实形变。研究以昆明 Sentinel-1 影像为例，用自演化卷积自编码器分离多源噪声，并结合频谱分析与 GNSS 观测检验降噪后的信号。
+
+[阅读原文 ↗](https://doi.org/10.1109/TGRS.2026.3670837)
+
+![滇池周边不同处理方法的形变速率对比](fig/5.png)
+
+## A Metro-InSAR Risk Index for corridor-scale displacement risk diagnosis of urban rail infrastructure
+
+**2026** International Journal of Applied Earth Observation and Geoinformation
+
+中科院1区TOP，遥感，IF=8.2
+
+Wu H, Yang M, Huang W, Yu H, Zhao Z, Xia J, Hanssen R F
+
+研究将位移速率、累积位移、局部差异、高程变化和时序残差综合为地铁形变风险指数。对昆明地铁 198 景 Sentinel-1 影像的分析发现，异常主要集中在换乘节点、弯道、施工区及滇池沿岸。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.jag.2026.105639)
+
+![原文图 1　地铁走廊形变风险指数的构建与诊断流程](fig/86-gr1.jpg)
+
+## Integrating Sentinel-1 ETAD Into Standard PSI Processing: A Cost-Effective Approach to Phase, Deformation, and Localization Accuracy
+
+**2026** IEEE Transactions on Geoscience and Remote Sensing
+
+中科院1区TOP，遥感，IF=9.4
+
+Yang M, Wu H, Qin Y, Chang L
+
+研究将 Sentinel-1 扩展定时注释数据引入永久散射体干涉测量流程，同步改正距离向和方位向的时延。与 GNSS 观测对比，改正后的位移均方根误差为 3.91 毫米，激光雷达数据也验证了定位精度的改善。
+
+[阅读原文 ↗](https://doi.org/10.1109/TGRS.2026.3675305)
+
+![散射点定位改正与激光雷达数据对比](fig/6.png)
+
+## Kinematic pattern interpretation of railway-corridor deformation from InSAR time series with transfer learning-based TCN
+
+**2026** International Journal of Applied Earth Observation and Geoinformation
+
+中科院1区TOP，遥感，IF=8.2
+
+Yang M, Yin K, Zhao T, Zhao Z, Xia J, Hanssen R F
+
+研究利用 2022 至 2024 年的 Sentinel-1 数据，分析中老铁路昆明至玉溪段的形变。时序卷积网络先用模拟序列训练，再用实测样本微调。结果显示，77.96% 的观测点保持稳定，强沉降区以线性形变为主。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.jag.2026.105594)
+
+![原文图 4　中老铁路昆玉段形变速率与典型区段分布](fig/90-gr4.jpg)
+
+## A Transfer Learning Approach for Deformation Pattern Recognition in InSAR Time Series
+
+**2025** IEEE Transactions on Geoscience and Remote Sensing
+
+中科院1区TOP，遥感，IF=9.4
+
+Yang M, Li S, Yu H
+
+研究将城市形变时序划分为稳定、线性、阶跃、分段线性、幂律和未定义六类。研究团队用模拟数据预训练三种模型，再用实测数据微调。时序卷积网络表现最佳，能识别平均速率较低区域的形变模式。
+
+[阅读原文 ↗](https://doi.org/10.1109/TGRS.2025.3543580)
+
+![论文原图　InSAR 形变时序的迁移学习与模式识别流程](fig/transfer-2025.png)
+
+[原文图 1 · 迁移学习方法](https://www.researchgate.net/figure/Schematic-of-the-proposed-methodology-a-Overview-of-the-transfer-learning-based_fig1_389147875)
+
+## Evaluating the stability of architectural heritage from the perspective of InSAR: a practical study on Jianchuan Ancient Town
+
+**2024** Heritage Science
+
+中科院1区TOP，社会学，IF=2.9
+
+Li M, Gao X, Yang M, Tang L, Tang B H
+
+研究利用 74 景 TerraSAR-X 影像和建筑轮廓，结合垂向位移、转动变形及其随时间的变化，评估剑川古城的建筑稳定性。1,891 栋建筑中有 1,768 栋具备评估条件，其中 1,404 栋被判定为稳定。
+
+[阅读原文 ↗](https://doi.org/10.1186/s40494-024-01488-8)
+
+![原文图 2　建筑沉降与倾斜的稳定性评估指标](fig/jianchuan-fig2.png)
+
+[原文图 2 · Li 等](https://www.nature.com/articles/s40494-024-01488-8/figures/2)
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Complex surface displacements of the Nanyu landslide in Zhouqu, China revealed by multi-platform InSAR observations
+
+**2023** Engineering Geology
+
+中科院1区TOP，IF=7.4，ESI高被引论文
+
+Li M, Zhang L, Yang M, Liao M
+
+研究结合 ALOS-2 和 Sentinel-1 的多轨道观测，重建甘肃舟曲南峪滑坡在 2018 年大规模滑动前的形变。利用地形约束反演的准三维位移场揭示了滑坡各部位运动方向和速率的差异。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.enggeo.2023.107069)
+
+![原文图 1　舟曲南峪滑坡位置与多轨雷达影像覆盖范围](fig/138-gr1.jpg)
+
+## A PSI targets characterization approach to interpreting surface displacement signals: A case study of the Shanghai metro tunnels
+
+**2022** Remote Sensing of Environment
+
+中科院1区TOP，遥感，IF=13.8
+
+Yang M, Wang R, Li M, Liao M
+
+通过比较高架与地面散射点之间的相对运动，研究把上海地铁沿线的位移信号分成稳定、浅层、结构性和混合形变四类。七年的 TerraSAR-X 观测显示，新建线路和既有线路延伸段的形变更明显。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.rse.2022.113150)
+
+![上海地铁沿线的散射点形变速率分布](fig/1.png)
+
+## Investigating deformation along metro lines in coastal cities considering different structures with InSAR and SBM analyses
+
+**2022** International Journal of Applied Earth Observation and Geoinformation
+
+中科院1区TOP，遥感，IF=7.672
+
+Wang R, Yang M, Jie D, Liao M
+
+针对高架、地面和隧道区段的结构差异，研究将时序 InSAR 与基于车站的监测方法结合，分析上海和天津的地铁形变。两地形变较明显的区段多位于线网外围，研究进一步结合地质条件和客流密度评估潜在风险。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.jag.2022.103099)
+
+![轨道交通沿线的形变速率及两组观测结果对比](fig/2.png)
+
+## Decomposing and mapping different scales of land subsidence over Shanghai with X- and C-Band SAR data stacks
+
+**2022** International Journal of Digital Earth
+
+中科院1区TOP，遥感，IF=4.6
+
+Wang R, Yang M, Yang T, Lin J, Liao M
+
+研究利用 TerraSAR-X 和 Sentinel-1A 影像，通过频谱分析将上海地面沉降分解为大、中、小三种空间尺度。结合水准测量、地质资料和施工记录，进一步区分地质背景、集中开挖与线性基础设施附近的沉降信号。
+
+[阅读原文 ↗](https://doi.org/10.1080/17538947.2022.2036835)
+
+![上海地表形变速率及局部道路沿线细节](fig/3.png)
+
+## On the influence of sub-pixel position correction for PS localization accuracy and time series quality
+
+**2020** ISPRS Journal of Photogrammetry and Remote Sensing
+
+中科院1区TOP，遥感，IF=11.77
+
+Yang M, Dheenathayalan P, Lopez-Dekker P, Van Leijen F, Liao M, Hanssen R F
+
+散射体在像元内部的位置会给雷达相位带来额外偏差。三种卫星数据的实验表明，亚像元改正对平面定位的改善可达米级，对高程估计的影响为厘米级，对位移估计的影响则在亚毫米级。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.isprsjprs.2020.04.023)
+
+![原文图 4　亚像元位置与雷达观测几何的关系](fig/155-gr4.jpg)
+
+## On the value of corner reflectors and surface models in InSAR precise point positioning
+
+**2019** ISPRS Journal of Photogrammetry and Remote Sensing
+
+中科院1区TOP，遥感，IF=11.77
+
+Yang M, Dheenathayalan P, Lopez-Dekker P, Liao M, Hanssen R F
+
+城市中相邻建筑物密集，雷达散射点的定位误差会影响地物归属。研究比较布设角反射器和引入地表模型两种方案，分析观测条件与参考信息如何影响散射点的三维定位。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.isprsjprs.2019.10.006)
+
+![原文图 1　从雷达影像坐标到三维地理坐标的定位流程](fig/157-gr1.jpg)
+
+## Linking Persistent Scatterers to the Built Environment Using Ray Tracing on Urban Models
+
+**2019** IEEE Transactions on Geoscience and Remote Sensing
+
+中科院1区TOP，遥感，IF=8.12
+
+Yang M, Lopez-Dekker P, Dheenathayalan P, Biljecki F, Liao M, Hanssen R F
+
+研究借助三维城市模型和射线追踪模拟雷达反射路径，再把模拟散射点与卫星观测逐一匹配。在鹿特丹试验区，城市模型从一级细节提升到二级细节后，散射点匹配比例从 10% 增加到 37%。
+
+[阅读原文 ↗](https://doi.org/10.1109/TGRS.2019.2901904)
+
+![原文图 15　匹配散射点在鹿特丹三维城市模型中的位置](fig/159-fig15.jpg)
+
+## Monitoring active motion of the Guobu landslide near the Laxiwa Hydropower Station in China by time-series point-like targets offset tracking
+
+**2019** Remote Sensing of Environment
+
+中科院1区TOP，遥感
+
+Li M, Zhang L, Shi X, Liao M, Yang M
+
+针对青海拉西瓦水电站附近果卜滑坡较快的运动，研究利用多期雷达影像追踪点状目标的偏移。通过分析不同时段和不同坡段的位移，揭示滑坡活动的空间差异及其随时间的变化。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.rse.2018.11.006)
+
+![原文图 1　拉西瓦水电站附近滑坡位置、边界与现场裂缝](fig/167-gr1.jpg)
+
+## Mapping surface deformation and thermal dilation of arch bridges by structure-driven multi-temporal DInSAR analysis
+
+**2018** Remote Sensing of Environment
+
+中科院1区TOP，遥感
+
+Qin X, Zhang L, Yang M, Luo H, Liao M, Ding X
+
+研究把桥梁结构、雷达影像和温度记录引入多时相差分干涉分析，以彩虹大桥和卢浦大桥为例，区分长期形变与温度变化引起的伸缩，并比较不同拱桥构件的形变特征。
+
+[阅读原文 ↗](https://doi.org/10.1016/j.rse.2018.06.032)
+
+![原文图 1　桥梁结构示意及桥墩、伸缩缝与桥面的局部损伤](fig/171-gr1.jpg)

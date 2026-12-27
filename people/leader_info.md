@@ -1,31 +1,61 @@
-## Biographical Information ##
-<br>
-云南省“兴滇英才”青年引进人才，云南大学“双一流”建设高层次引进人才。主持国家自然科学基金3项，省级科学基金3项，3项国际科学研究合作，参与多项国家级、省级基金以及国际合作项目。目前发表论文30余篇，其中SCI 21篇包括一区顶刊9篇，EI论文6篇（截止2023），在InSAR点目标精密定位与溯源以及形变解译方向有系统性研究，出版英文专著1部。现任中国遥感应用协会女性科技工作者工作委员、IEEE 应用地球观测与遥感期刊(J-STARS) 副主编、云南省地质灾害防治遥感解译识别类专家成员、国际遥感期刊审稿人。
-<br>
+## 研究兴趣
 
-## Work Experience ##
+主要研究雷达遥感数据智能处理及地学应用。
 
-<br>
+1. **InSAR 高精度形变测量与城市三维感知**
+   研究城市场景中的 InSAR 相干点精密定位、多次散射机理、形变测量与三维空间信息提取。
+2. **InSAR 基础设施形变监测与健康评估**
+   利用 InSAR 精细分析建筑物、铁路、地铁和机场等基础设施的形变，开展安全诊断。
+3. **矿山与山地地质灾害 InSAR 监测及风险识别**
+   监测矿山及交通、水电等重大工程周边的地表形变，研判地质灾害风险。
+4. **多源多模态数据融合与 InSAR 智能解译**
+   融合 InSAR 观测、多源遥感与地理空间数据，探索基于深度学习和机器学习的多模态形变分析方法。
 
-★  2021.06 – now     [Associate Professor, School of Earth Science, Yunnan University]
+## 个人简介
 
-★  2019.11 – 2020.06 [Research assistant, Institute of Space & Earth Information Science, The Chinese University of Hong Kong]
+杨梦诗，云南大学地球科学学院教授、硕士生导师。2021 年入选云南大学“双一流”建设高层次引进人才，2022 年入选云南省“兴滇英才”青年引进人才。现任 IEEE《应用地球观测与遥感期刊》（J-STARS）副主编，是 IEEE 高级会员。
 
-     
-## Education Background ##
-<br>
+主持国家自然科学基金项目 3 项、省级科学基金项目 3 项、国际合作研究项目 5 项，并参与多项国家级、省级及国际合作项目。已发表论文 50 余篇，其中 SCI 论文 30 篇、EI 论文 14 篇。以第一作者或通讯作者身份在中科院一区 TOP 期刊发表论文 10 篇，出版英文专著 1 部。
 
-★  2015.9 – 2020.09 [PhD. in Geoscience and Remote Sensing, Civil Engineering and Geosciences, Delft University of Technology, Delft, the Netherlands] (Supervisor by Ramon F. Hanssen, Paco Lopez-Dekker)
+## 工作经历
 
-★  2012.9 – 2020.06 [MPhil-PhD program in Photogrammetry and Remote Sensing, State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing, Wuhan University, Hubei, China] (Supervisor by Mingsheng Liao)
+<dl class="leader-history">
+  <dt>2026.12 至今</dt>
+  <dd>云南大学地球科学学院，教授</dd>
+  <dt>2021.06 — 2026.11</dt>
+  <dd>云南大学地球科学学院，副教授</dd>
+  <dt>2019.11 — 2020.06</dt>
+  <dd>香港中文大学太空与地球信息科学研究所，<span>研究助理</span></dd>
+</dl>
 
-★  2008.9 – 2012.06 [B.E. in Geomatics Engineering, Dept. of Geosciences, and Info-Physics, Central South University, Hunan, China]
+## 教育背景
 
+<dl class="leader-history">
+  <dt>2015.09 — 2020.09</dt>
+  <dd>代尔夫特理工大学土木工程与地球科学学院，<span>雷达遥感博士</span><br>导师为 <span lang="en">Ramon F. Hanssen</span> 和 <span lang="en">Paco Lopez-Dekker</span></dd>
+  <dt>2012.09 — 2020.06</dt>
+  <dd>武汉大学测绘遥感信息工程国家重点实验室，<span>摄影测量与遥感工学博士</span><br>导师为廖明生教授</dd>
+  <dt>2008.09 — 2012.06</dt>
+  <dd>中南大学地球科学与信息物理学院，<span>测绘工程工学学士</span></dd>
+</dl>
 
+## 获奖与荣誉
 
+- 2026 年发表于《遥感学报》的论文《基于迁移学习-TCN融合的白鹤滩库区时序InSAR形变模式识别》获优秀论文奖。
+- 2024 年、2025 年，入选中国知网高被引学者前 5%（测绘科学与技术）。
+- 2024 年，获 IEEE《应用地球观测与遥感期刊》（J-STARS）最佳审稿人奖。
+- 2024 年，获国际摄影测量与遥感学会（ISPRS）第一技术委员会研讨会最佳论文奖。
 
-     
-## Something you might to know ##
-希望你加入我们，是期待着一段有趣的旅程，一起做有趣的事情，或多或少创造一些有价值的人生瞬间。
-我希望你，把我们看作是一起和你完成研究生生涯的同行者。
+## 学术任职与社会工作
 
+- 中国遥感应用协会女性科技工作者工作委员会委员
+- 国际数字地球学会中国国家委员会女科学家工作委员会委员、微波对地观测专业委员会委员
+- 云南省地质灾害防治遥感解译识别类专家
+- 《雷达学报》《测绘学报》《地理空间信息》《世界地理研究》等期刊审稿人
+- 2025 年、2026 年国际地球科学与遥感大会（IGARSS）科学委员会委员
+- 第一届、第二届雷达干涉测量学术研讨会组织委员、专题召集人
+
+## 导师寄语
+
+> 希望你加入我们，是期待着一段有趣的旅程，一起做有趣的事情，或多或少创造一些有价值的人生瞬间。
+> 我希望你，把我们看作是一起和你完成研究生生涯的同行者。

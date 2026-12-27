@@ -1,181 +1,107 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>People</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>团队成员 · YNU-RADSENS</title>
+    <link rel="icon" href="/images/icon/favicon.ico">
+    <link rel="stylesheet" href="../site.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="/images/icon/favicon.ico" />
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="../site-nav.css">
+    <script defer src="../site-nav.js"></script>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <ul>
-            <li><a href="/">YNU-RADSENS</a></li>
-            <li><a href="/home/">Home</a></li>
-            <li><a href="/people/">People</a></li>
-            <li><a href="/research/">Research</a></li>
-            <li><a href="/news/">News</a></li>
-            <li><a href="/photos/">Photos</a></li>
-            <li><a href="/joinus/">Join Us</a></li>
-        </ul>
-    </nav>
-
-    <!-- Group Leader Container -->
-    <div class="container">
-        <!-- 左侧区域：Group Leader 头像 -->
-        <div class="sidebar">
-            <h3 class="group-title">Group Leader</h3>
-            <img src="fig\yms.jpg" alt="Person Image" class="leader-image">
-        </div>
-
-        <!-- 右侧区域：Group Leader 信息 -->
-        <div class="content">
-            <h1>Mengshi Yang</h1>
-            <h3>Ph.D., Associate Professor</h3>
-            <p><strong>Email:</strong> <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a></p>
-            <p><strong>Office:</strong> Room 1329, School of Earth Science, Yunnan University</p>
-
-            <!-- 分割线 -->
-            <hr class="divider">
-
-            <h2 class="biographical-title"> </h2>
-            <div id="leader-info"></div>
+<nav class="site-nav" aria-label="主导航">
+    <div class="nav-wrap">
+        <a class="nav-brand" href="/">
+            <img src="../ynu-radsens.png" alt="YNU-RADSENS · Radar Sensing Lab @ Yunnan University" width="442" height="233">
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="导航菜单">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+                <path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/>
+            </svg>
+        </button>
+        <div class="nav-links" id="site-links">
+            <a class="portal-link" href="/" title="返回课题组主页">YNU-RADSENS</a>
+            <a href="/home/">Home</a>
+            <a href="/people/" aria-current="page">People</a>
+            <a href="/research/">Research</a>
+            <a href="/news/">News</a>
+            <a href="/photos/">Photos</a>
+            <a href="/joinus/">Join Us</a>
         </div>
     </div>
-
-    <!-- Group Members Container -->
-    <div class="container">
-        <div class="sidebar">
-            <h3 class="group-title">Group Members</h3>
-            <div id="member-images"></div> <!-- 动态加载成员图片 -->
-        </div>
-        <div class="content">
-            <div id="member-info"></div> <!-- 动态加载成员信息 -->
-        </div>
+</nav>
+<main class="lab-page">
+    <header class="mast">
+        <svg viewBox="0 0 670 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="terrain"></svg>
+        <p>YNU-RADSENS</p>
+        <h1>团队成员</h1>
+    </header>
+    <nav aria-label="团队成员分类" class="sections"></nav>
+    <div class="page-body" data-page="people" aria-busy="true">
+<!-- 课题组负责人 -->
+    <section class="leader-profile" data-key="leader" hidden lang="zh-CN" aria-labelledby="leader-name">
+        <header class="leader-header">
+            <svg class="leader-contours" viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                <defs>
+                    <path id="leader-contour" d="M-206 313 C-132 260 -136 119 37 128 S161 11 214 -25 S353 -129 397 -209"/>
+                    <g id="leader-lines">
+                        <use href="#leader-contour"/>
+                        <use href="#leader-contour" transform="translate(12 5)"/>
+                        <use href="#leader-contour" transform="translate(24 10)"/>
+                        <use href="#leader-contour" transform="translate(36 15)"/>
+                        <use href="#leader-contour" transform="translate(48 20)"/>
+                        <use href="#leader-contour" transform="translate(60 25)"/>
+                    </g>
+                </defs>
+                <g fill="none" stroke="currentColor">
+                    <use href="#leader-lines"/>
+                    <use href="#leader-lines" transform="translate(72 30)"/>
+                    <use href="#leader-lines" transform="translate(144 60)"/>
+                    <use href="#leader-lines" transform="translate(216 90)"/>
+                    <use href="#leader-lines" transform="translate(288 120)"/>
+                    <use href="#leader-lines" transform="translate(360 150)"/>
+                    <use href="#leader-lines" transform="translate(432 180)"/>
+                    <use href="#leader-lines" transform="translate(504 210)"/>
+                </g>
+            </svg>
+            <img src="fig/yms.jpg" alt="杨梦诗教授" class="leader-image">
+            <div class="leader-identity">
+                <p class="leader-label">课题组负责人</p>
+                <h1 id="leader-name">杨梦诗 <span>Mengshi Yang</span></h1>
+                <p class="leader-role">博士、教授、硕士生导师</p>
+            </div>
+            <address>
+                <p>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                    <strong>邮箱</strong>
+                    <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+                </p>
+                <p>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <strong>办公室</strong>
+                    <span>云南大学呈贡校区<wbr>地球科学学院 1329 室</span>
+                </p>
+            </address>
+        </header>
+        <div id="leader-info"></div>
+    </section>
     </div>
-
-    <!-- 毕业生信息容器 -->
-    <div class="container">
-        <div class="sidebar">
-            <h3 class="group-title">Graduates</h3>
-            <div id="biye-images"></div> <!-- 动态加载毕业生图片 -->
-        </div>
-        <div class="content">
-            <div id="biye-info"></div> <!-- 动态加载毕业生信息 -->
-        </div>
-    </div>
-
-    <!-- JavaScript 用于加载 Markdown 和 JSON 文件内容 -->
-    <script>
-        // 读取 leader_info.md 文件并渲染 Markdown 内容
-        fetch('leader_info.md')
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                return response.text();
-            })
-            .then(text => {
-                // 使用 marked 解析 Markdown 并插入 HTML
-                document.getElementById('leader-info').innerHTML = marked.parse(text);
-            })
-            .catch(error => {
-                console.error('Error loading leader_info.md:', error);
-            });
-
-        // 从 members.json 中读取并生成成员信息
-        fetch('members.json')
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                return response.json();
-            })
-            .then(data => {
-                const memberImagesContainer = document.getElementById('member-images');
-                const memberInfoContainer = document.getElementById('member-info');
-
-                data.forEach(member => {
-                    const img = document.createElement('img');
-                    img.src = member.image;
-                    img.alt = `${member.name} Image`;
-                    img.classList.add('person-image');
-                    memberImagesContainer.appendChild(img);
-
-                    const memberDiv = document.createElement('div');
-                    memberDiv.classList.add('member-details');
-
-                    const name = document.createElement('h2');
-                    name.innerText = member.name;
-
-                    const position = document.createElement('p');
-                    position.innerHTML = `<strong>Major:</strong> ${member.position}`;
-
-                    const research = document.createElement('p');
-                    research.innerHTML = `<strong>Research:</strong> ${member.research}`;
-
-                    const email = document.createElement('p');
-                    email.innerHTML = `<strong>Email:</strong> <a href="mailto:${member.email}">${member.email}</a>`;
-
-                    memberDiv.appendChild(name);
-                    memberDiv.appendChild(position);
-                    memberDiv.appendChild(research);
-                    memberDiv.appendChild(email);
-                    memberInfoContainer.appendChild(memberDiv);
-
-                    const divider = document.createElement('hr');
-                    divider.classList.add('divider');
-                    memberInfoContainer.appendChild(divider);
-                });
-            })
-            .catch(error => {
-                console.error('Error loading group members:', error);
-            });
-
-        // 从 biye.json 中读取并生成毕业生信息
-        fetch('biye.json')
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                return response.json();
-            })
-            .then(data => {
-                const biyeImagesContainer = document.getElementById('biye-images');
-                const biyeInfoContainer = document.getElementById('biye-info');
-
-                data.forEach(member => {
-                    const img = document.createElement('img');
-                img.src = member.image;
-                img.alt = `${member.name} Image`;
-                img.classList.add('person-image');
-                biyeImagesContainer.appendChild(img);
-
-                const biyeDiv = document.createElement('div');
-                biyeDiv.classList.add('biye-details');
-
-                const name = document.createElement('h2');
-                name.innerText = member.name;
-
-                const position = document.createElement('p');
-                position.innerHTML = `<strong>Position:</strong> ${member.position}`;
-
-                const research = document.createElement('p');
-                research.innerHTML = `<strong>Research:</strong> ${member.research}`;
-
-                const go = document.createElement('p');
-                go.innerHTML = `<strong>Graduation:</strong> ${member.go}`;
-
-                biyeDiv.appendChild(name);
-                biyeDiv.appendChild(position);
-                biyeDiv.appendChild(research);
-                biyeDiv.appendChild(go);
-                biyeInfoContainer.appendChild(biyeDiv);
-
-                const divider = document.createElement('hr');
-                divider.classList.add('divider');
-                biyeInfoContainer.appendChild(divider);
-                })
-            })
-            .catch(error => {
-                console.error('Error loading biye.json:', error);
-            });
-    </script>
+    <footer>
+        <strong>云南大学地球科学学院</strong>
+        <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+        <a href="https://github.com/rsyangms">GitHub ↗</a>
+        <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">谷歌学术 ↗</a>
+        <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
+    </footer>
+</main>
+<dialog id="zoom" aria-label="查看大图">
+    <form method="dialog"><button aria-label="关闭大图" title="关闭">×</button></form>
+    <img alt="">
+    <p></p>
+</dialog>
+<script src="../assets/marked.umd.js"></script>
+<script src="../lab-pages.js"></script>
 </body>
 </html>

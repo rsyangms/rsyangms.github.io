@@ -1,116 +1,18 @@
-/* 基本样式重置 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.collection { align-items:start; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 22px; grid-auto-rows:1px; }
+.story { padding:0 0 20px; }
+.story time { display:block; font-size:14px; font-weight:600; color:var(--blue); margin:16px 22px 4px; }
+.story h2 { font-size:1.18rem; margin:0 22px; }
+.story p { font-size:15px; line-height:1.75; margin:6px 22px 0; color:#48647b; }
+.story p:empty { display:none; }
+.story .image-button { border-radius:0; }
+.story .image-button:focus-visible { outline-offset:-4px; }
+@media(max-width:1000px) {
+    .collection { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; }
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-}
-
-.container {
-    display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.sidebar {
-    width: 30%;
-    padding: 20px;
-    text-align: center;
-    background-color: #f7f7f7;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.logo {
-    width: 350px;
-    height: auto;
-    margin-bottom: 20px;
-}
-
-h2 {
-    margin: 20px 0;
-    font-size: 1.5rem;
-    text-align: ;
-}
-
-.contact-info {
-    list-style: none;
-    padding: 0;
-    text-align: left;
-    width: 100%;
-    margin-left: 3cm;
-}
-
-.contact-info li {
-    margin: 20px 0;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-}
-
-.contact-info li img {
-    margin-right: 10px;
-    width: 24px;
-    height: 24px;
-}
-
-.contact-info a {
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.contact-info a:hover {
-    color: #007bff;
-}
-
-.content {
-    width: 80%;
-    padding: 40px;
-    font-size: 18px; /* 设置右侧内容的字体大小 */
-}
-
-.navbar ul {
-    list-style-type: none;
-    padding: 15px;
-    display: flex;
-    justify-content: center;
-    background-color: #333;
-}
-
-.navbar ul li {
-    margin: 0 20px;
-}
-
-.navbar ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 15px 15px;
-    background-color: #444;
-    border-radius: 6px;
-    transition: background-color 0.3s;
-}
-
-.navbar ul li a:hover {
-    background-color: #555;
-}
-#md-content img {
-    max-width: 100%;       /* 确保图片不会超出容器的宽度 */
-    height: auto;          /* 保持图片的纵横比 */
-    display: block;        /* 将图片设为块级元素 */
-    margin: 0 auto;        /* 居中图片 */
-}
-
-
-
-#md-content h3 {
-    font-size: 1.5rem; /* 增大 h3 标题的字体大小 */
-    color: #007bff;
+@media(max-width:720px) {
+    .sections { display:grid; grid-template-columns:repeat(4,1fr); padding:6px; gap:0; }
+    .sections a { font-size:14px; justify-content:center; gap:4px; padding:10px 0; }
+    .sections a:first-child { grid-column:1/-1; }
+    .sections a:not(:first-child) span { display:none; }
+    .collection { display:flex; flex-direction:column; align-items:stretch; gap:18px; }
 }

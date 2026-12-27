@@ -1,70 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>课题组概况 · YNU-RADSENS</title>
+    <link rel="icon" href="/images/icon/favicon.ico">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../showcase.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="/images/icon/favicon.ico" />
+    <link rel="stylesheet" href="../site-nav.css">
+    <script defer src="../site-nav.js"></script>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <ul>
-            <li><a href="/">YNU-RADSENS</a></li> <!-- 返回主网页的按钮 -->
-            <li><a href="/home/">Home</a></li>
-            <li><a href="/people/">People</a></li>
-            <li><a href="/research/">Research</a></li>
-            <li><a href="/news/">News</a></li>
-            <li><a href="/photos/">Photos</a></li>
-            <li><a href="/joinus/">Join Us</a></li>
-
-        </ul>
-    </nav>
-
-    <div class="container">
-        <!-- 左侧区域：Logo 和联系方式 -->
-        <div class="sidebar">
-            <img src="/home/logo.png" alt="Logo" class="logo">
-            <h2>School of Earth Science,<br> Yunnan University</h2>
-            <ul class="contact-info">
-                <li><img src="/home/location.png" alt="Location" class="icon"> Yunnan, China</li>
-                <li><img src="/home/email.png" alt="Email" class="icon"> <a href="mailto:yangms@ynu.edu.cn">Email</a></li>
-                <li><img src="/home/github.png" alt="GitHub" class="icon"> <a href="https://github.com/rsyangms">GitHub</a></li>
-                <li><img src="/home/google-scholar.png" alt="Google Scholar" class="icon"> <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&hl=zh-CN&oi=ao">Google Scholar</a></li>
-                <li><img src="/home/ynu.png" alt="YNU" class="icon"> <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">YNU</a></li>
-            </ul>
-        </div>
-
-        <!-- 右侧区域：加载 Markdown 文件内容 -->
-        <div class="content">
-            <div id="md-content"></div>
+<nav class="site-nav" aria-label="主导航">
+    <div class="nav-wrap">
+        <a class="nav-brand" href="/">
+            <img src="../ynu-radsens.png" alt="YNU-RADSENS · Radar Sensing Lab @ Yunnan University" width="442" height="233">
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="导航菜单">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+                <path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/>
+            </svg>
+        </button>
+        <div class="nav-links" id="site-links">
+            <a class="portal-link" href="/" title="返回课题组主页">YNU-RADSENS</a>
+            <a href="/home/" aria-current="page">Home</a>
+            <a href="/people/">People</a>
+            <a href="/research/">Research</a>
+            <a href="/news/">News</a>
+            <a href="/photos/">Photos</a>
+            <a href="/joinus/">Join Us</a>
         </div>
     </div>
+</nav>
+<main class="lab-page">
+    <header class="mast showcase">
+        <div class="welcome">
+            <svg viewBox="0 0 670 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="terrain"></svg>
+            <p>YNU-RADSENS</p>
+            <h1>云南大学<br>雷达遥感课题组</h1>
+            <div class="intro-line">用雷达卫星观测地表形变，<br>研究城市、交通设施与山地环境的变化。</div>
+            <div class="actions"><a class="action" href="/research/">研究成果</a><a href="/joinus/">加入我们</a></div>
+        </div>
+        <section class="film" data-autoplay="2000" aria-roledescription="轮播图" aria-label="课题组相册">
+            <div class="frames">
+                <figure class="current" data-full>
+                    <img alt="2026 年课题组第一张合影" src="../photos/fig/2026-first.jpg" style="object-fit:contain;transform:scale(1.56);transform-origin:50% 63%" fetchpriority="high" draggable="false">
+                    <figcaption><time>2026</time>课题组第一张合影</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="毕业季师生合影" src="../photos/fig/2024-graduation.jpg" style="object-position:50% 51%" draggable="false">
+                    <figcaption><time>2024.06</time>毕业季师生合影</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="成都 · 第二届雷达干涉测量学术研讨会" src="../news/Fig/2026-chengdu.jpg" style="object-position:50% 50%" draggable="false">
+                    <figcaption><time>2026.05</time>成都 · 第二届雷达干涉测量学术研讨会</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="丽江 · 第二届无人机遥感学术会议" src="../news/Fig/2026-lijiang.jpg" style="object-position:50% 45%" draggable="false">
+                    <figcaption><time>2026.10</time>丽江 · 第二届无人机遥感学术会议</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="硕士研究生毕业季" src="../photos/fig/2026-graduation.jpg" draggable="false">
+                    <figcaption><time>2026.05</time>硕士研究生毕业季</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="年终总结后的聚餐" src="../photos/fig/25_final_tuanjian.jpg" style="object-position:50% 62%" draggable="false">
+                    <figcaption><time>2025</time>年终总结后的聚餐</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="四校联合雷达遥感学术交流会" src="../photos/fig/2025-exchange.jpg" style="object-position:50% 54%" draggable="false">
+                    <figcaption><time>2025.07</time>四校联合雷达遥感学术交流会</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="毕业季合影" src="../photos/fig/2025-graduation.jpg" draggable="false">
+                    <figcaption><time>2025.06</time>毕业季合影</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="与国际访问学生道别" src="../photos/fig/2024-farewell.jpg" draggable="false">
+                    <figcaption><time>2024.12</time>与国际访问学生道别</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="秋季团建" src="../photos/fig/24_11tuanjian.png" style="object-position:50% 50%" draggable="false">
+                    <figcaption><time>2024.11</time>秋季团建</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="大理实地考察" src="../photos/fig/p1.jpg" style="object-position:50% 55%" draggable="false">
+                    <figcaption><time>2024.07</time>大理实地考察</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="武汉 · 第一届雷达干涉测量学术研讨会" src="../photos/fig/2024-insar.jpg" draggable="false">
+                    <figcaption><time>2024.06</time>武汉 · 第一届雷达干涉测量学术研讨会</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="地球科学学院前的合影" src="../photos/fig/2024-school.jpg" style="object-position:50% 44%" draggable="false">
+                    <figcaption><time>2024.06</time>地球科学学院前的合影</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="雷达遥感联合培训会" src="../photos/fig/2024-training.jpg" draggable="false">
+                    <figcaption><time>2024.01</time>雷达遥感联合培训会</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="重庆 · IET-IRC 国际雷达大会" src="../photos/fig/2023-iet-irc.jpg" draggable="false">
+                    <figcaption><time>2023.12</time>重庆 · IET-IRC 国际雷达大会</figcaption>
+                </figure>
+                <figure aria-hidden="true" data-full>
+                    <img alt="答辩后的毕业留影" src="../news/Fig/2025biye.png" draggable="false">
+                    <figcaption><time>2025.06</time>答辩后的毕业留影</figcaption>
+                </figure>
+                <figure aria-hidden="true">
+                    <img alt="毕业季的校园留影" src="../photos/fig/2024-campus.jpg" style="object-position:50% 30%" draggable="false">
+                    <figcaption><time>2024.06</time>毕业季的校园留影</figcaption>
+                </figure>
+            </div>
+            <button type="button" class="frame-step" data-move="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="frame-step" data-move="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="slide-track" role="group" aria-label="选择照片"></div>
+        </section>
+    </header>
+    <nav aria-label="课题组概况分类" class="sections"></nav>
+    <div class="page-body" data-page="home" aria-busy="true">
 
-    <!-- 引入 marked.js 来解析 Markdown -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <!-- JavaScript 读取 .md 文件并解析为 HTML -->
-    <script>
-        // 读取 news.md 文件并将其内容插入到网页中
-        fetch('intro.md')  // 确保路径正确指向 .md 文件
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.text();  // 读取 Markdown 文件的内容
-            })
-            .then(mdContent => {
-                // 使用 marked.js 将 Markdown 转换为 HTML
-                const htmlContent = marked.parse(mdContent);
-                // 将解析后的 HTML 内容插入到页面中的指定元素
-                document.getElementById('md-content').innerHTML = htmlContent;
-            })
-            .catch(error => {
-                console.error('Error loading Markdown file:', error);
-                document.getElementById('md-content').innerText = "Error loading content. " + error;
-            });
-    </script>
+    </div>
+    <footer>
+        <strong>云南大学地球科学学院</strong>
+        <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+        <a href="https://github.com/rsyangms">GitHub ↗</a>
+        <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Google Scholar ↗</a>
+        <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
+    </footer>
+</main>
+<dialog id="zoom" aria-label="查看大图">
+    <form method="dialog"><button aria-label="关闭大图" title="关闭">×</button></form>
+    <img alt="">
+    <p></p>
+</dialog>
+<script src="../assets/marked.umd.js"></script>
+<script src="../lab-pages.js"></script>
+<script src="../showcase.js"></script>
 </body>
 </html>

@@ -1,26 +1,66 @@
 [
-    {
-        "name": "Mingchun Wen (温明淳) 2024",
-        "position": "MEng (资源与环境 03)",
-        "research": "昆明长水国际机场的SAR散射机制分析与工后形变特征研究",
-        "image": "fig\\wenmingchun.jpg",
-        "go": "PhD at Sun Yat-sen University（中山大学读博）"
-    },
-    {
-        "name": "Yang Zhuo (杨 卓) 2025",
-        "position": "M.S (地图学与地理信息系统)",
-        "research": "异轨InSAR融合的昆明地铁沿线形变特征与归因分析",
-        "email": "yangzhuo001004@163.com",
-        "image": "fig\\yangzhuo.jpg",
-        "go": "中南电力设计院"
-    },
-    {
-        "name": "Saiwei Li (李赛伟) 2025",
-        "position": "MEng (资源与环境 01)",
-        "research": "白鹤滩库区InSAR形变监测及时序形变分类研究",
-        "email": "lsw_ynu@163.com",
-        "image": "fig\\lisaiwei.jpg",
-        "go": "杭州互联网公司"
-    }
-
+  {
+    "name": "喻航",
+    "year": 2023,
+    "image": "fig/yuhang.jpg",
+    "college": "国际河流院",
+    "position": "资源与环境（01方向）",
+    "graduation": 2026,
+    "go": "电子科技大学攻读博士学位",
+    "thesis": "短弧网络时序 InSAR 与无监督学习的大理市地表形变反演及模式识别",
+    "highlights": "在 TGRS（1 区 TOP）发表论文 2 篇，在 JAG（1 区 TOP）发表论文 1 篇，另有发明专利 1 项。参加学术会议并作报告，两次获研究生数学建模二等奖。"
+  },
+  {
+    "name": "俞扬威",
+    "year": 2023,
+    "image": "fig/yuyangwei.jpg",
+    "college": "国际河流院",
+    "position": "资源与环境（03方向）",
+    "graduation": 2026,
+    "go": "曲靖市地震局",
+    "thesis": "InSAR 相位梯度堆叠的中老铁路昆磨段形变探测与地质灾害识别研究",
+    "highlights": "在 NH 和 PE&RS（SCI 3 区）各发表论文 1 篇，两次参加学术会议并作报告。担任地环院项目骨干，毕业论文答辩获评优秀。"
+  },
+  {
+    "name": "黄一鸣",
+    "year": 2023,
+    "image": "fig/huangyiming.jpg",
+    "college": "国际河流院",
+    "position": "资源与环境（03方向）",
+    "graduation": 2026,
+    "research": "InSAR 技术应用"
+  },
+  {
+    "name": "李赛伟",
+    "year": 2022,
+    "image": "fig/lisaiwei.jpg",
+    "college": "国际河流院",
+    "position": "资源与环境（01方向）",
+    "graduation": 2025,
+    "go": "杭州互联网公司",
+    "thesis": "白鹤滩库区 InSAR 形变监测及时序形变分类研究",
+    "highlights": "在 TGRS（1 区 TOP）和《遥感学报》（EI）各发表论文 1 篇，发表国际会议论文（EI）1 篇。两次参加学术会议并作报告，获国际摄影测量协会智能传感与遥感应用研讨会最佳论文奖和《遥感学报》InSAR 专刊优秀论文奖。毕业论文答辩获评优秀。"
+  },
+  {
+    "name": "杨卓",
+    "year": 2022,
+    "image": "fig/yangzhuo.jpg",
+    "college": "地球科学学院",
+    "position": "地图学与地理信息系统",
+    "graduation": 2025,
+    "go": "中南电力设计院",
+    "thesis": "异轨 InSAR 融合的昆明地铁沿线形变特征与归因分析",
+    "highlights": "在 JSTARS（SCI 2 区）和《测绘通报》各发表论文 1 篇，另有发明专利 1 项，主持研究生创新项目 1 项。两次参加学术会议并作报告，获第一届雷达干涉测量学术研讨会优秀快播报告奖。毕业论文答辩获评优秀。"
+  },
+  {
+    "name": "温明淳",
+    "year": 2021,
+    "image": "fig/wenmingchun.jpg",
+    "college": "国际河流院",
+    "position": "资源与环境（03方向）",
+    "graduation": 2024,
+    "go": "中山大学攻读博士学位",
+    "thesis": "昆明长水国际机场的 SAR 散射机制分析与工后形变特征研究",
+    "highlights": "在 JSTARS（SCI 2 区 TOP）发表论文 1 篇，发表国际会议论文（EI）2 篇，另有发明专利 1 项。两次参加学术会议并作报告，获第十九届全国数学地质与地学信息学术研讨会优秀报告奖。毕业论文答辩获评优秀。"
+  }
 ]
