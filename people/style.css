@@ -1,19 +1,12 @@
 /* 在读成员与毕业生 */
 .leader-profile .leader-image { height:auto; }
-.grade-tabs {
-    display:flex; align-items:center; gap:8px; margin:0 0 20px; width:fit-content;
-    border-radius:13px; background:#e4edf5; padding:5px;
-}
-.grade-tabs button {
-    display:flex; gap:12px; align-items:center; justify-content:center;
-    border:0; background:transparent; color:#28506f; padding:9px 23px;
-    line-height:1.55; border-radius:9px; transition:box-shadow .2s;
-}
-.grade-tabs span { font-size:14px; opacity:.88; }
-.grade-tabs button[aria-selected=true] {
-    background:linear-gradient(115deg,#074a80,#0879b7); color:white;
-    box-shadow:0 3px 8px #0b507129;
-}
+body { background:#f7f9fc; }
+#leader, #members, #graduates, .roster { scroll-margin-top:100px; }
+.group-heading { display:flex; align-items:baseline; gap:14px; margin:46px 0 18px; font-size:clamp(24px,2vw,30px); }
+.group-heading span { color:var(--muted); font-size:15px; font-weight:400; }
+.grade { display:flex; align-items:center; gap:14px; margin:28px 0 14px; font-size:19px; }
+.grade::after { content:""; flex:1; height:1px; background:var(--line); }
+.grade span { font-size:15px; font-weight:500; color:var(--muted); }
 .person {
     display:grid; grid-template-columns:36% minmax(0,1fr); align-items:start;
     gap:18px clamp(16px,1.8vw,26px); padding:22px;
@@ -47,12 +40,9 @@
 .alumni { align-items:start; }
 .alumni .person { grid-template-rows:auto auto; }
 .alumni .portrait { min-height:240px; }
-.person details { grid-column:1/-1; border-top:1px solid var(--line); padding-top:13px; }
-.person summary { display:flex; align-items:center; justify-content:space-between; color:var(--blue); cursor:pointer; font-size:15px; font-weight:600; }
-.person summary::-webkit-details-marker { display:none; }
-.person summary::after { content:"＋"; font-size:20px; line-height:1; }
-.person details[open] summary::after { content:"−"; }
-.person details p { font-size:15px; }
+.highlights { grid-column:1/-1; border-top:1px solid var(--line); padding-top:14px; font-size:15px; }
+.highlights strong { color:#086099; }
+.highlights p { margin-top:4px; line-height:1.75; }
 #zoom { width:fit-content; }
 #zoom img { width:auto; max-width:100%; }
 @media(max-width:1100px) {
@@ -70,9 +60,6 @@
     .bio dt { margin:0; }
 }
 @media(max-width:660px) {
-    .grade-tabs { width:100%; gap:3px; padding:4px; margin-bottom:14px; }
-    .grade-tabs button { flex:1; padding:8px 0; gap:6px; font-size:15px; }
-    .grade-tabs span { font-size:12px; }
     .person { padding:16px; gap:16px; grid-template-columns:40% minmax(0,1fr); }
     .bio { display:contents; }
     .bio header,.bio .major,.bio .school { grid-column:2; }
@@ -83,16 +70,14 @@
     .portrait { grid-row:1/5; min-width:0; align-self:center; }
     .bio .major { font-size:14px; line-height:1.5; }
     .bio .school { font-size:13px; }
-    .bio dl,.mail,.person details { grid-column:1/-1; }
+    .bio dl,.mail,.highlights { grid-column:1/-1; }
     .bio dl { margin:10px 0 4px; gap:8px 12px; }
-    .person details { margin-top:8px; }
+    .highlights { margin-top:8px; }
 }
 @media(max-width:370px) {
-    .grade-tabs button { flex-direction:column; gap:0; }
     .person { column-gap:12px; padding:13px; }
 }
 @media(prefers-reduced-motion:reduce) {
-    .grade-tabs button,.portrait::after { transition:none; }
 }
 
 /* 课题组负责人 */
@@ -124,20 +109,10 @@
     position: relative;
     isolation: isolate;
     padding: 36px var(--gutter);
-    background: linear-gradient(110deg, #edf6fe, #f7fbfe 56%, #deeffd);
+    background: white;
     border-bottom: 1px solid var(--rule);
 }
 
-.leader-contours {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 45%;
-    height: 100%;
-    color: #81b9df;
-    opacity: 0.55;
-    mask-image: linear-gradient(to left, #000, transparent);
-    z-index: -1;
-}
 
 .leader-profile .leader-image {
     grid-row: span 2;
@@ -387,9 +362,6 @@
         font-size: clamp(0.86rem, 3.9vw, 1.1rem);
     }
 
-    .leader-contours {
-        opacity: 0.3;
-    }
 
     .leader-header address {
         grid-column: 1 / -1;

@@ -1,0 +1,234 @@
+{
+  "https://doi.org/10.1007/s11069-026-07991-4": {
+    "summary": "以攀枝花机场高填方边坡为例，研究结合多轨 Sentinel-1 雷达观测和地质剖面，分析机场周边滑坡的空间范围及其随时间的变化，探讨地形和工程活动对边坡稳定性的影响。",
+    "figure": [
+      "攀枝花机场高填方滑坡与老滑坡区域的相关系数分布",
+      "fig/4.png"
+    ],
+    "secondary": [
+      "预印本 PDF",
+      "https://assets-eu.researchsquare.com/files/rs-6628868/v1/a471e073-160a-4ff0-b021-a2c487da7fd0.pdf"
+    ]
+  },
+  "https://doi.org/10.14358/PERS.26-00085R2": {
+    "summary": "研究聚焦中老铁路昆明至磨憨段，利用 200 幅小基线差分干涉图叠加相位梯度，提取铁路沿线 10 公里缓冲区内的形变异常，再结合时序 InSAR 结果研判应重点关注的区段。",
+    "secondary": [
+      "文献记录",
+      "https://openalex.org/W7211967021"
+    ]
+  },
+  "https://www.ygxb.ac.cn/zh/article/doi/10.11834/jrs.20265325/": {
+    "summary": "研究利用白鹤滩库区 Sentinel-1 影像，将迁移学习与时间卷积网络结合，区分不同岸坡的形变模式。对比形变曲线的演变过程，有助于识别平均速率相近、变化趋势却不同的岸坡。",
+    "figure": [
+      "图 1 · 基于迁移学习与 TCN 的 InSAR 时序形变模式识别模型",
+      "fig/work-46.webp",
+      "https://www.ygxb.ac.cn/rc-pub/front/front-article/download/155277147/lowqualitypdf/%E5%9F%BA%E4%BA%8E%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0-TCN%E8%9E%8D%E5%90%88%E7%9A%84%E7%99%BD%E9%B9%A4%E6%BB%A9%E5%BA%93%E5%8C%BA%E6%97%B6%E5%BA%8FInSAR%E5%BD%A2%E5%8F%98%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB.pdf"
+    ]
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2026.0414": {
+    "summary": "昆明地铁穿过不同的地质环境。研究融合多条轨道的 SAR 形变观测，借助 GIS 分析沿线沉降的空间差异，并考察地表覆盖等因素与形变之间的关系。"
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2026.S155": {
+    "summary": "面向地理信息科学专业，研究以自动驾驶、智慧城市等应用为例，重新组织卫星导航与定位课程。学生通过开放式项目完成方案设计，教师据此评价其解决工程问题的能力。"
+  },
+  "https://dxkj.cbpt.cnki.net/portal/journal/portal/client/paper/8c7d4b3883314e68d80b3f5b74f2e180": {
+    "summary": "这项教学研究讨论如何将社会服务和实际应用引入微波遥感课程，结合实践任务与课程评价，培养学生处理复杂问题、协作及运用专业知识的能力。"
+  },
+  "https://doi.org/10.1109/JSTARS.2025.3623190": {
+    "summary": "多条卫星轨道获得的 InSAR 点云往往采用不同的高程和位移基准。GeoDisFusion 利用连接点迭代平差校正几何偏差，再对齐形变时间序列，使多轨观测能在同一基准下比较。",
+    "figure": [
+      "图 1 · GeoDisFusion 多轨数据融合流程",
+      "fig/work-54.webp",
+      "https://ieeexplore.ieee.org/ielx8/4609443/10766875/11207501.pdf?tp=&arnumber=11207501&isnumber=10766875&ref="
+    ]
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20240427/": {
+    "summary": "研究将昆明城区的雷达散射点与建筑轮廓关联，用均方根速率衡量形变强度，用速率分布指数刻画同一建筑上各点的差异，探索从地表形变观测到单栋建筑稳定性评价的方法。",
+    "figure": [
+      "图 3 · 昆明市城区地表形变速率反演结果",
+      "fig/work-55.webp",
+      "https://wuj.whu.edu.cn/rc-pub/front/front-article/download/118713231/lowqualitypdf/%E6%98%9F%E8%BD%BDInSAR%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%9F%8E%E5%B8%82%E5%BB%BA%E7%AD%91%E7%A8%B3%E5%AE%9A%E6%80%A7%E8%AF%84%E4%BC%B0%3A%E4%BB%A5%E6%98%86%E6%98%8E%E5%B8%82%E4%B8%BA%E4%BE%8B.pdf"
+    ]
+  },
+  "https://dxkj.cbpt.cnki.net/portal/journal/portal/client/paper/40428e16e340fa1a2c6d5c4f7c34f6c7": {
+    "summary": "中老铁路沿线山地起伏明显。研究结合 Sentinel-1 升降轨数据和地形数据，分析透视收缩、叠掩与阴影的分布，评估不同坡向和成像几何条件下 InSAR 对地表位移的敏感程度。"
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2025.S235": {
+    "summary": "研究围绕微波遥感课中理论抽象、实验与实际应用衔接不足等问题，将原理讲授、数据处理实验与实际场景中的应用任务串联起来，探讨如何评价学生的专业实践能力。"
+  },
+  "https://doi.org/10.1109/JSTARS.2025.3584821": {
+    "summary": "深切峡谷两侧的大气条件变化明显，统一的高程改正模型难以反映局部差异。研究利用数字高程模型划分流域，在各分区内估计高程与大气延迟的关系，并检验改正后的干涉相位。",
+    "figure": [
+      "图 2 · 模拟干涉图的分量及合成相位",
+      "fig/work-58.webp",
+      "https://ieeexplore.ieee.org/ielx8/4609443/10766875/11062326.pdf?tp=&arnumber=11062326&isnumber=10766875&ref="
+    ]
+  },
+  "https://www.ygxb.ac.cn/cn/article/88408895": {
+    "summary": "研究利用自监督对比学习提取 InSAR 形变曲线的特征，通过保持曲线形状的旋转变换构造训练样本，再对具有相似演变趋势的时间序列聚类，减少对人工标注的依赖。",
+    "figure": [
+      "图 2 · 基于旋转形状一致性的数据增强效果对比",
+      "fig/work-59.webp",
+      "https://www.ygxb.ac.cn/rc-pub/front/front-article/download/88408895/lowqualitypdf/Self-supervised%20contrastive%20learning%20clustering%20method%20for%20InSAR%20time%20series%20deformation%20data.pdf"
+    ]
+  },
+  "https://doi.org/10.3390/rs16081375": {
+    "summary": "研究比较多种卫星对昆明建成区的形变观测，利用无监督学习把变化规律相近的散射点归类，考察建筑环境中不同类型形变曲线的空间分布。",
+    "figure": [
+      "图 3 · 不同卫星观测得到的昆明地表形变速率",
+      "fig/work-63.webp",
+      "https://mdpi-res.com/remotesensing/remotesensing-16-01375/article_deploy/html/images/remotesensing-16-01375-g003.png"
+    ]
+  },
+  "https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/813/2024/": {
+    "summary": "仅用平均速率可能漏掉突变和阶段性变化。研究先用模拟序列训练时间卷积网络，再迁移到城市 InSAR 实测数据，识别稳定、线性、阶跃和分段变化等模式。",
+    "figure": [
+      "图 1 · 迁移学习与时序卷积网络的研究框架",
+      "fig/work-64.webp",
+      "https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/813/2024/isprs-archives-XLVIII-1-2024-813-2024.pdf"
+    ]
+  },
+  "https://doi.org/10.1109/ICSIDP62679.2024.10869158": {
+    "summary": "研究考察 Sentinel-1 扩展定时标注数据（ETAD）对永久散射体干涉测量的影响，通过比较引入改正前后的估计结果，分析这一辅助产品在 PSI 处理中的作用。"
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20240303/": {
+    "summary": "山地冰川狭窄，影像匹配容易受噪声干扰。研究通过叠加归一化互相关系数改进 SAR 像素偏移追踪，在雅弄冰川比较不同匹配参数下提取的表面流速。",
+    "figure": [
+      "图 3 · 单像对与 NCC 堆叠生成的冰川速度场",
+      "fig/work-67.webp",
+      "https://wuj.whu.edu.cn/rc-pub/front/front-article/download/118713972/lowqualitypdf/NCC%E5%A0%86%E5%8F%A0%E7%9A%84SAR%20POT%E6%96%B9%E6%B3%95%E5%8F%82%E6%95%B0%E4%BC%98%E5%8C%96%E5%8F%8A%E9%9B%85%E5%BC%84%E5%86%B0%E5%B7%9D%E6%B5%81%E9%80%9F%E6%8F%90%E5%8F%96.pdf"
+    ]
+  },
+  "https://doi.org/10.3390/rs16010054": {
+    "summary": "研究将堆叠自编码器与卷积神经网络结合，学习 InSAR 位移时间序列中的趋势特征，对不同变化模式进行分类，帮助解译大范围监测中数量庞大的形变曲线。",
+    "figure": [
+      "图 1 · InSAR 位移时序分类框架",
+      "fig/work-68.webp",
+      "https://mdpi-res.com/remotesensing/remotesensing-16-00054/article_deploy/html/images/remotesensing-16-00054-g001.png"
+    ]
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20230289/": {
+    "summary": "文章梳理城市时序 InSAR 形变解译中的关键问题，包括如何将雷达相干点准确对应到地物、如何解释观测到的位移，以及如何结合建筑与交通设施的结构特征判断形变原因。",
+    "figure": [
+      "图 2 · 城市场景中 InSAR 相干点与地物的关联",
+      "fig/work-72.webp",
+      "https://wuj.whu.edu.cn/rc-pub/front/front-article/download/42447967/lowqualitypdf/%E5%9F%8E%E5%B8%82%E5%9C%BA%E6%99%AF%E6%97%B6%E5%BA%8FInSAR%E5%BD%A2%E5%8F%98%E8%A7%A3%E8%AF%91%3A%20%E9%97%AE%E9%A2%98%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95.pdf"
+    ]
+  },
+  "https://ieeexplore.ieee.org/document/10562788": {
+    "summary": "研究将多时相 InSAR 与长短期记忆网络结合，利用历次观测之间的时间联系识别城市地表形变模式，关注平均速率难以反映的动态变化。"
+  },
+  "https://doi.org/10.1109/JSTARS.2023.3328321": {
+    "summary": "研究利用时序 InSAR 追踪昆明长水国际机场高填方地基在建成后的形变，结合施工前后的光学影像与填方范围，分析不均匀沉降的空间分布及可能成因。",
+    "figure": [
+      "图 1 · 昆明长水国际机场研究区与雷达影像覆盖范围",
+      "fig/work-74.webp",
+      "https://ieeexplore.ieee.org/ielx7/4609443/10330207/10301593.pdf?arnumber=10301593"
+    ]
+  },
+  "https://doi.org/10.3390/rs15071952": {
+    "summary": "研究选取云南山地，以 ICESat/GLAS 激光测高数据为参考，对比多种公开高分辨率数字高程模型，分析高程、坡度等地形条件对模型误差的影响。",
+    "figure": [
+      "图 1 · 云南研究区及地形分布",
+      "fig/work-75.webp",
+      "https://mdpi-res.com/remotesensing/remotesensing-15-01952/article_deploy/html/images/remotesensing-15-01952-g001.png"
+    ]
+  },
+  "https://doi.org/10.3390/app121910004": {
+    "summary": "研究通过时序 InSAR 获取昆明滇池周边城市区域的地表形变，比较不同地段的沉降分布和时间变化，结合当地地表环境分析形变成因。",
+    "figure": [
+      "图 1 · 昆明滇池研究区位置",
+      "fig/work-83.webp",
+      "https://mdpi-res.com/applsci/applsci-12-10004/article_deploy/html/images/applsci-12-10004-g001.png"
+    ]
+  },
+  "https://repository.tudelft.nl/record/uuid:1e3cedbf-acf7-412f-9927-25ad5f5f1de3": {
+    "summary": "本书研究如何把雷达影像中的永久散射点定位到真实的地物上。作者结合精密定位、三维城市模型和雷达散射几何，探讨如何解释建筑物与基础设施上的形变观测。",
+    "figure": [
+      "图 1.3 · 鹿特丹地区的形变速率与光学影像",
+      "fig/work-87.webp",
+      "https://repository.tudelft.nl/file/File_53c0c179-24a1-4771-9112-0351e68fd5a9"
+    ]
+  },
+  "https://doi.org/10.3390/rs10020329": {
+    "summary": "研究联合 X、C 和 L 波段雷达影像，分析上海沿海填海区的长期沉降。通过不同时间段的观测比较，刻画新生陆地沉降范围和速率的演变。",
+    "figure": [
+      "图 3 · 多频段 SAR 数据覆盖范围及研究区",
+      "fig/work-91.webp",
+      "https://mdpi-res.com/remotesensing/remotesensing-10-00329/article_deploy/html/images/remotesensing-10-00329-g003.png"
+    ]
+  },
+  "https://radars.ac.cn/cn/article/doi/10.12000/JR20022": {
+    "summary": "文章介绍利用时序 InSAR 监测城市地表与人工建筑的主要方法，从区域沉降到道路、桥梁及商业区等具体目标，讨论不同尺度下的形变信息提取和解释。",
+    "figure": [
+      "图 1 · 城市目标时序 InSAR 监测",
+      "fig/work-92.webp",
+      "https://radars.ac.cn/fileLDXB/journal/article/ldxb/2020/3/R20022-1.jpg"
+    ]
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20140924": {
+    "summary": "不同卫星的观测方向、空间分辨率和采样时间存在差异。研究联合处理 TerraSAR-X、ENVISAT ASAR 和 ALOS PALSAR 数据，估计上海地表沉降速率，并与同期水准测量结果比较。"
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20150356": {
+    "summary": "研究比较 C 波段与 L 波段雷达数据在填海新区的观测表现，结合两类时序 InSAR 结果，分析不同波段对地面沉降监测和新生地表识别的适用性。"
+  },
+  "https://doi.org/10.1080/2150704X.2019.1648903": {
+    "summary": "研究利用长时间序列的雷达影像分析上海高架道路的形变，将长期位移与车辆动荷载联系起来，讨论运营条件对高架道路安全评估的影响。",
+    "secondary": [
+      "文献记录",
+      "https://openalex.org/W2971019937"
+    ]
+  },
+  "https://doi.org/10.3390/rs10060941": {
+    "summary": "基础设施随温度变化产生的热胀冷缩会叠加到长期位移中。研究利用多时相 X 波段雷达数据区分两类信号，并结合建筑物的空间位置与结构分析热变形。",
+    "figure": [
+      "图 3 · 上海环球金融中心的光学与雷达影像",
+      "fig/work-98.webp",
+      "https://mdpi-res.com/remotesensing/remotesensing-10-00941/article_deploy/html/images/remotesensing-10-00941-g003.png"
+    ]
+  },
+  "https://doi.org/10.3390/s17122770": {
+    "summary": "研究使用高分辨率永久散射体干涉测量技术，识别上海主要交通基础设施上的形变信号，结合工程地质分区及设施分布，为交通设施状态评估提供观测依据。",
+    "figure": [
+      "图 1 · 上海工程地质分区示意图",
+      "fig/work-99.webp",
+      "https://mdpi-res.com/sensors/sensors-17-02770/article_deploy/html/images/sensors-17-02770-g001.png"
+    ]
+  },
+  "https://doi.org/10.1109/JSTARS.2017.2719025": {
+    "summary": "研究改进铁路沿线永久散射点的提取与形变解译方法，将轨道热胀冷缩与长期形变分开，利用热膨胀的空间分布分析高速铁路结构的稳定性。",
+    "figure": [
+      "图 2 · 改进的 PS-InSAR 数据处理流程",
+      "fig/work-100.webp",
+      "https://repository.tudelft.nl/file/File_7c9b21d8-7d9e-4a65-a4c1-6901e509e3ea"
+    ]
+  },
+  "https://repository.tudelft.nl/record/uuid%3Aecbc9e54-18ad-4562-a07f-bf9ee7a885b9": {
+    "summary": "研究利用多时相雷达干涉测量追踪城市桥梁不同部位的位移，结合桥梁结构解释观测到的变化，探讨卫星遥感如何辅助桥梁长期健康监测。",
+    "secondary": [
+      "期刊原文",
+      "https://doi.org/10.1080/19475683.2017.1382572"
+    ]
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20180150": {
+    "summary": "研究对比上海高架路的 PS-InSAR 沉降结果与同期水准观测，结合周边地面沉降、结构自重、运营车辆动荷载和建设时间，分析不同路段沉降差异的来源。"
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20150430": {
+    "summary": "研究利用 26 景 TerraSAR-X 影像分析上海道路网的沉降格局，进一步查看局部路段的变化，并考察温度对路面位移时间序列的影响。"
+  },
+  "https://html.rhhz.net/CHXB/html/2016-6-713.htm": {
+    "summary": "研究从高分辨率雷达影像中提取上海轨道交通沿线的散射点，比较不同线路和区段的形变特征，并利用水准测量数据核验监测结果。",
+    "figure": [
+      "图 2 · 上海轨道交通沿线形变速率与水准点分布",
+      "fig/work-104.webp",
+      "https://html.rhhz.net/CHXB/html/PIC/chxb-45-6-713-2.jpg"
+    ]
+  },
+  "https://link.cnki.net/doi/10.3969/j.issn.2095-1329.2013.04.005": {
+    "summary": "研究以上海磁悬浮列车专线为对象，利用多期雷达影像追踪沿线的形变，分析轨道交通沿线不同位置随时间发生的位移变化。",
+    "secondary": [
+      "期刊目录",
+      "https://m.fx361.com/bk/shgtzy/20134.html"
+    ]
+  }
+}

@@ -1,146 +1,168 @@
 (() => {
-    const $ = selector => document.querySelector(selector);
-    const sections = [...document.querySelectorAll('#results section')];
-    const links = [...document.querySelectorAll('.sections a')];
-    const search = $('.search input');
-    const group = $('#group');
-    const status = $('.status');
-    const count = $('#count');
-    const zoom = $('#zoom');
-    const button = (title) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', title);
-        return b;
-    };
-    let active;
-
-    function external(root) {
-        for (const a of root.querySelectorAll('a[href^="https:"]')) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-        }
+    const root = document.querySelector('#papers');
+    const zoom = document.querySelector('#zoom');
+    const query = document.querySelector('.query input');
+    const year = document.querySelector('#year');
+    const empty = document.querySelector('.empty');
+    function node(tag, text, cls) {
+        const el = document.createElement(tag);
+        if (text) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
     }
-
-    function paper(content) {
-        const article = document.createElement('article');
-        article.className = 'paper';
-        article.innerHTML = content;
-        const [title, journal, rank, authors, abstract, access, image, source] = article.children;
-        title.lang = 'en';
-        journal.className = 'journal';
-        rank.className = 'rank';
-        authors.className = 'authors';
-        abstract.className = 'summary';
-        access.className = 'access';
-        article.dataset.group = journal.querySelector('strong').textContent;
-        article.prepend(journal);
-        title.after(authors, rank);
-        const pic = image.querySelector('img');
-        pic.loading = 'lazy';
-        pic.decoding = 'async';
-        const figure = document.createElement('figure');
-        const expand = button('放大查看 ' + pic.alt);
-        const caption = document.createElement('figcaption');
-        caption.textContent = pic.alt;
-        expand.append(pic);
-        figure.append(expand,caption);
-        image.replaceWith(figure);
-        expand.addEventListener('click', () => {
-            const enlarged = zoom.querySelector('img');
-            enlarged.src = pic.currentSrc || pic.src;
-            enlarged.alt = pic.alt;
-            zoom.querySelector('p').textContent = pic.alt;
-            zoom.showModal();
-        });
-        if (source) {
-            access.append(...source.querySelectorAll('a'));
-            source.remove();
-        }
-        return article;
+    function external(text,url) {
+        const a = node('a',text);
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
     }
-
-    function fill([articles, lists]) {
-        for (const item of articles) $('#papers').append(paper(item));
-        lists.forEach((html,idx) => {
-            const section = sections[idx+1];
-            section.innerHTML = html;
-            for (const list of section.querySelectorAll('ul')) {
-                const name = list.previousElementSibling.textContent;
-                for (const li of list.children) li.dataset.group = name;
+    async function load(name) {
+        const res = await fetch(name);
+        if (!res.ok) throw new Error(name);
+        return (await res.text()).replace(/\r\n?/g,'\n');
+    }
+    // The long-form entries annotate the bibliography. They are not a second list.
+    function catalogue(md,featured,notes) {
+        for (const section of featured.split(/^## /m).slice(1)) {
+            const [title,byline,tag,,summary,link,picture] = section.trim().split(/\n\n+/);
+            const url = link.match(/\]\((https?:.+)\)/)[1];
+            const figure = picture?.match(/!\[(.*?)\]\((.+?)\)/)?.slice(1);
+            notes[url] = {title,tag,summary,figure,journal:byline.replace(/^\*\*\d+\*\* /,'')};
+        }
+        const works = new Map();
+        let current;
+        for (const line of md.split('\n')) {
+            if (line.startsWith('## ')) current = line.match(/^## (\d{4})$/)?.[1];
+            const item = line.replaceAll('\\*','*').match(/^- (.+)\. (.+?)\[([JCM])\](?:\.|\/\/)\s*(.+)$/);
+            if (!item) continue;
+            const [,authors,title,type,source] = item;
+            const url = source.match(/\[原文.*?\]\((https?:.+)\)$/)?.[1];
+            const key = url || title;
+            if (works.has(key)) continue;
+            const citation = source.split('[原文')[0].trim();
+            const tag = citation.match(/[（(](?:中科院|通讯作者|EI|科技核心|CSCD|卓越期刊|武汉大学130周年|英文专著).*$/)?.[0];
+            const journal = (tag ? citation.slice(0,-tag.length) : citation).trim().replace(/[,，.]$/,'');
+            const date = journal.match(/\b(?:19|20)\d\d\b/)?.[0] || current;
+            const label = tag?.slice(1,-1).replace(/[）)]\s*[(（]/g,'，').replace(/[,，]\s*/g,'，').replace(/IF\s*=\s*/g,'IF=');
+            works.set(key,{title,url,type,authors:authors.replace(/et al$/,'et al.'),year:date,
+                journal:journal.split(/[,，]\s*(?:19|20)\d\d/)[0],citation:journal,tag:label,...notes[key]});
+        }
+        function rank(p) {
+            const tier = p.tag?.match(/中科院\s*(\d+)\s*区/);
+            return tier ? +tier[1] : ({J:5,C:6,M:7})[p.type];
+        }
+        const impact = p=>Number(p.tag?.match(/IF\s*=\s*([\d.]+)/)?.[1] || 0);
+        const top = p=>Number(/1区TOP/i.test(p.tag || ''));
+        return [...works.values()].sort((a,b)=>top(b)-top(a) || rank(a)-rank(b) || impact(b)-impact(a));
+    }
+    function card(p) {
+        const el = node('article',null,'paper');
+        el.dataset.year = p.year;
+        const meta = node('header');
+        const journal = node('span',p.journal);
+        journal.title = p.citation;
+        meta.append(node('time',p.year),journal);
+        el.append(meta,node('h2',p.title),node('p',p.authors,'authors'));
+        if (p.tag) el.append(node('p',p.tag,'tag'));
+        if (p.summary) {
+            const summary = node('p',null,'abstract');
+            summary.append(node('strong',p.type==='M'?'简介':'摘要'),p.summary);
+            el.append(summary);
+        }
+        const links = node('div',null,'links');
+        if (p.url) links.append(external(p.secondary?.[0]==='期刊原文'?'查看论文 ↗':'阅读原文 ↗',p.url));
+        if (p.secondary) links.append(external(p.secondary[0]+' ↗',p.secondary[1]));
+        if (p.figure) {
+            const [alt,src,credit] = p.figure;
+            if (credit?.includes('.pdf') || credit?.includes('repository.tudelft.nl/file/')) {
+                links.append(external(alt.includes('预印本')?'预印本 PDF ↗':'公开 PDF ↗',credit));
             }
-        });
-        sections.forEach((section, i) => {
-            links[i].querySelector('span').textContent = section.querySelectorAll('[data-group]').length;
-        });
-        external($('#results'));
-        $('#results').setAttribute('aria-busy','false');
-        activate();
+            el.append(links);
+            const b = node('button',null,'figure');
+            b.type = 'button';
+            b.setAttribute('aria-label','放大查看 '+alt);
+            const img = node('img');
+            img.src = src;
+            img.alt = alt;
+            img.loading = 'lazy';
+            b.append(img);
+            el.append(b,node('p',alt,'caption'));
+        } else el.append(links);
+        return el;
     }
-
-    // Both lists are kept in the site's editable Markdown files.
-    async function load() {
-        const [papers, catalogue] = await Promise.all(['newr.md','research.md'].map(async file => {
-            const response = await fetch(file);
-            if (!response.ok) throw new Error(file);
-            return response.text();
-        }));
-        const parse = part => marked.parse(part.trim());
-        return [papers.split(/(?=^## )/m).filter(s=>s.trim()).map(parse),
-            catalogue.split(/^# [^\n]+\n/m).slice(1).map(parse)];
-    }
-
-    function filter() {
-        const keywords = search.value.toLowerCase().trim().split(/\s+/);
-        let visible = 0;
-        const items = active.querySelectorAll('[data-group]');
-        for (const item of items) {
-            const content = (item.textContent + ' ' + (item.querySelector('a')?.href || '')).toLowerCase();
-            item.hidden = (group.value && item.dataset.group !== group.value)
-                || !keywords.every(word => content.includes(word));
-            if (!item.hidden) visible++;
+    function records(md) {
+        const projects = document.querySelector('#projects');
+        const patents = document.querySelector('#patents');
+        let list;
+        for (const part of md.split(/^# /m).slice(1)) {
+            const [name,...lines] = part.split('\n');
+            if (!['研究项目','发明专利'].includes(name.trim())) continue;
+            const target = name.trim()==='研究项目'?projects:patents;
+            for (const line of lines) {
+                if (line.startsWith('## ')) {
+                    if (target===projects) target.append(node('h3',line.slice(3)));
+                    list = node('ol');
+                    target.append(list);
+                } else if (line.startsWith('- ')) {
+                    const li = node('li');
+                    const patent = line.match(/^- \*\*(.+?)\*\*\s+(\S+)\s+(.+)$/);
+                    if (patent) li.append(node('strong',patent[1]),node('span',patent[2]),node('span',patent[3]));
+                    else li.textContent = line.slice(2);
+                    list.append(li);
+                }
+            }
+            target.querySelector('h2').append(node('small',target.querySelectorAll('li').length+' 项'));
         }
-        for (const ul of active.querySelectorAll('ul')) {
-            ul.hidden = !ul.querySelector('li:not([hidden])');
-            ul.previousElementSibling.hidden = ul.hidden || active.id === 'patents';
+    }
+    function filtering() {
+        const cards = [...root.querySelectorAll('.paper')];
+        const normal = s=>s.toLowerCase().replace(/\s/g,'');
+        const index = cards.map(c=>normal(c.textContent));
+        function refresh() {
+            const search = normal(query.value);
+            let count=0,books=0;
+            cards.forEach((el,i)=>{
+                el.hidden = !!((year.value && el.dataset.year!==year.value) || !index[i].includes(search));
+                if (!el.hidden) { count++; if (el.dataset.book) books++; }
+            });
+            empty.hidden = count>0;
+            document.querySelector('#count').textContent = [count>books?(count-books)+' 篇论文':'',books?books+' 本专著':''].filter(Boolean).join(' · ') || '0 条结果';
         }
-        const unit = active.id === 'papers' ? '篇' : active.id === 'publications' ? '条' : '项';
-        count.textContent = visible === items.length ? '共 '+visible+' '+unit : visible+' / '+items.length+' '+unit;
-        status.textContent = '没有找到匹配的内容，请更换关键词或筛选条件。';
-        status.hidden = visible > 0;
+        query.addEventListener('input',refresh);
+        year.addEventListener('change',refresh);
+        empty.querySelector('button').addEventListener('click',()=>{query.value='';year.value='';refresh();query.focus()});
+        refresh();
     }
-
-    function activate() {
-        active = sections.find(s => '#'+s.id === location.hash) || sections[0];
-        sections.forEach((section,i) => {
-            section.hidden = section !== active;
-            links[i].removeAttribute('aria-current');
-            if (!section.hidden) links[i].setAttribute('aria-current','page');
-        });
-        const categories = new Set([...active.querySelectorAll('[data-group]')].map(n=>n.dataset.group));
-        const placeholder = {papers:'搜索论文标题、作者或期刊', projects:'搜索项目名称或编号',
-            publications:'搜索论著、作者、期刊或 DOI', patents:'搜索发明名称、专利号或发明人'};
-        search.placeholder = placeholder[active.id];
-        search.value = '';
-        group.hidden = categories.size < 2;
-        group.replaceChildren(new Option(active.id === 'projects' ? '全部类别' : '全部年份',''));
-        for (const key of categories) group.add(new Option(key,key));
-        filter();
+    async function init() {
+        if (root.getAttribute('aria-busy')==='true') {
+            const [md,featured,notes] = await Promise.all(['research.md','newr.md','annotations.json'].map(load));
+            const works = catalogue(md,featured,JSON.parse(notes));
+            for (const work of works) {
+                const el=card(work);
+                if (root.childElementCount<2 && el.querySelector('img')) el.querySelector('img').loading='eager';
+                if (work.type==='M') el.dataset.book='true';
+                root.append(el);
+            }
+            for (const y of [...new Set(works.map(w=>w.year))].sort().reverse()) year.add(new Option(y+' 年',y));
+            records(md);
+            root.setAttribute('aria-busy','false');
+        }
+        filtering();
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
-
-    for (const a of links) a.addEventListener('click',event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (a.hash !== location.hash) history.pushState(null,'',a.hash);
-        activate();
-        window.scrollTo(0,0);
+    root.addEventListener('click',event=>{
+        const original = event.target.closest('.figure')?.querySelector('img');
+        if (!original) return;
+        const image = zoom.querySelector('img');
+        image.src = original.src;
+        image.alt = original.alt;
+        zoom.querySelector('p').textContent = original.alt;
+        zoom.showModal();
     });
-    window.addEventListener('hashchange', () => {activate();window.scrollTo(0,0);});
-    search.addEventListener('input',filter);
-    group.addEventListener('change',filter);
-    zoom.addEventListener('click', e => {if(e.target === zoom) zoom.close();});
-    load().then(fill).catch(error => {
+    zoom.addEventListener('click',event=>{ if (event.target === zoom) zoom.close(); });
+    init().catch(error=>{
         console.error(error);
-        status.textContent = '研究成果暂时无法载入，请刷新页面重试。';
+        root.textContent = '论著成果加载失败，请刷新页面重试。';
     });
 })();

@@ -1,80 +1,70 @@
 (() => {
     const gallery = document.querySelector('.film');
-    const slides = [...gallery.querySelectorAll('figure')];
-    for (const slide of gallery.querySelectorAll('figure[data-full]')) {
-        const image = slide.querySelector('img');
-        slide.style.setProperty('--ambient','url("'+image.src+'")');
-    }
-    const track = gallery.querySelector('.slide-track');
-    const period = Number(gallery.dataset.autoplay);
-    let timer, active = 0;
-    const dots = slides.map((s,i)=>{
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.title = s.querySelector('img').alt;
-        dot.setAttribute('aria-label','第 '+(i+1)+' 张，'+dot.title);
-        dot.addEventListener('click',()=>show(i));
-        track.append(dot);
-        return dot;
-    });
-    function schedule(){
-        clearTimeout(timer);
-        if (!document.hidden && slides.length > 1 && !document.querySelector('dialog[open]'))
-            timer = setTimeout(()=>show(active+1),period);
-    }
-    function show(index){
-        active = (index+slides.length)%slides.length;
-        slides.forEach((slide,i)=>{
-            slide.classList.toggle('current',i===active);
-            slide.setAttribute('aria-hidden',String(i!==active));
-            if(i===active) dots[i].setAttribute('aria-current','true');
-            else dots[i].removeAttribute('aria-current');
+    if (gallery) {
+        const slides = [...gallery.querySelectorAll('figure')];
+        for (const slide of gallery.querySelectorAll('figure[data-full]')) {
+            const image = slide.querySelector('img');
+            slide.style.setProperty('--ambient','url("'+image.src+'")');
+        }
+        const track = gallery.querySelector('.slide-track');
+        const caption = document.createElement('div');
+        caption.className = 'photo-label';
+        track.after(caption);
+        const period = Number(gallery.dataset.autoplay);
+        let timer, active = 0;
+        const dots = slides.map((s,i)=>{
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.title = s.querySelector('img').alt;
+            dot.setAttribute('aria-label','第 '+(i+1)+' 张，'+dot.title);
+            dot.addEventListener('click',()=>show(i));
+            track.append(dot);
+            return dot;
         });
-        schedule();
-    }
-    gallery.querySelectorAll('[data-move]').forEach(button=>{
-        button.addEventListener('click',()=>show(active+Number(button.dataset.move)));
-    });
-    gallery.addEventListener('keydown',e=>{
-        if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
-        e.preventDefault();
-        show(active+(e.key==='ArrowLeft' ? -1 : 1));
-        if(track.contains(e.target))dots[active].focus();
-    });
-    let start;
-    gallery.addEventListener('touchstart',e=>{
-        start = e.touches.length===1 && !e.target.closest('button') ? e.touches[0] : null;
-    },{passive:true});
-    gallery.addEventListener('touchend',e=>{
-        if(!start) return;
-        const dx=e.changedTouches[0].clientX-start.clientX;
-        const dy=e.changedTouches[0].clientY-start.clientY;
-        if(Math.abs(dx)>44 && Math.abs(dx)>1.5*Math.abs(dy))show(active+(dx<0?1:-1));
-        start=null;
-    },{passive:true});
-    gallery.addEventListener('touchcancel',()=>{start=null});
-    document.addEventListener('visibilitychange',()=>show(active));
-    const dialog=document.querySelector('#zoom');
-    if(dialog) new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:['open']});
-    show(0);
+        function schedule(){
+            clearTimeout(timer);
+            if (!document.hidden && slides.length > 1 && !document.querySelector('dialog[open]'))
+                timer = setTimeout(()=>show(active+1),period);
+        }
+        function show(index){
+            active = (index+slides.length)%slides.length;
+            slides.forEach((slide,i)=>{
+                slide.classList.toggle('current',i===active);
+                slide.setAttribute('aria-hidden',String(i!==active));
+                if(i===active) dots[i].setAttribute('aria-current','true');
+                else dots[i].removeAttribute('aria-current');
+            });
+            const label = slides[active].querySelector('figcaption');
+            caption.replaceChildren(...Array.from(label.childNodes,n=>n.cloneNode(true)));
+            schedule();
+        }
+        gallery.querySelectorAll('[data-move]').forEach(button=>{
+            button.addEventListener('click',()=>show(active+Number(button.dataset.move)));
+        });
+        gallery.addEventListener('keydown',e=>{
+            if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+            e.preventDefault();
+            show(active+(e.key==='ArrowLeft' ? -1 : 1));
+            if(track.contains(e.target))dots[active].focus();
+        });
+        let start;
+        gallery.addEventListener('touchstart',e=>{
+            start = e.touches.length===1 && !e.target.closest('button') ? e.touches[0] : null;
+        },{passive:true});
+        gallery.addEventListener('touchend',e=>{
+            if(!start) return;
+            const dx=e.changedTouches[0].clientX-start.clientX;
+            const dy=e.changedTouches[0].clientY-start.clientY;
+            if(Math.abs(dx)>44 && Math.abs(dx)>1.5*Math.abs(dy))show(active+(dx<0?1:-1));
+            start=null;
+        },{passive:true});
+        gallery.addEventListener('touchcancel',()=>{start=null});
+        document.addEventListener('visibilitychange',()=>show(active));
+        const dialog=document.querySelector('#zoom');
+        if(dialog) new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:['open']});
+        show(0);
 
-    // A swipe can suppress the browser's next synthetic click on mobile.
-    // Handle only short, stationary single-finger taps on the section links.
-    const tabs = document.querySelector('.sections');
-    let tap;
-    tabs.addEventListener('touchstart',e=>{
-        tap = e.touches.length === 1 ? { start:e.touches[0], time:e.timeStamp } : null;
-    },{passive:true});
-    tabs.addEventListener('touchcancel',()=>{tap=null;});
-    tabs.addEventListener('touchend',e=>{
-        const t = tap;
-        tap = null;
-        if (!t || !e.cancelable || e.touches.length || e.timeStamp-t.time > 500) return;
-        const end = e.changedTouches[0];
-        if (Math.hypot(end.clientX-t.start.clientX,end.clientY-t.start.clientY)>10) return;
-        const a = e.target.closest('a');
-        if (a) { e.preventDefault(); a.click(); }
-    },{passive:false});
+    }
 
     // The Join Us content arrives asynchronously from joinus.md.
     const joinPage = document.querySelector('[data-page="joinus"]');

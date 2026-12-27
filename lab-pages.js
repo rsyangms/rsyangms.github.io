@@ -52,9 +52,13 @@
     }
     async function home() {
         const text = await get('intro.md');
-        tab('directions','研究方向');
-        tab('contact','联系方式');
-        const info = panel('directions','sheet overview');
+        function block(id,cls) {
+            const el = make('section',cls);
+            el.id = id;
+            root.append(el);
+            return el;
+        }
+        const info = block('directions','overview');
         const lines = text.split('\n').map(l=>l.trim());
         const main = make('div');
         main.append(make('h2','',lines[1].replace(/^##\s*|\s*##$/g,'').replace(/，包括：$/,'')));
@@ -67,7 +71,7 @@
         image.src = text.match(/!\[.*?\]\((.*?)\)/)[1];
         image.alt = '雷达遥感与地表形变研究关键词';
         info.append(main,image);
-        const latest = panel('directions','sheet updates');
+        const latest = block('updates','updates');
         const heading = make('header');
         const all = make('a','more-link','全部动态');
         all.href = '/news/';
@@ -83,8 +87,8 @@
                 latest.append(link);
             }
         } catch { latest.remove(); }
-        const contact = panel('contact','sheet contact');
-        contact.innerHTML = '<h2>云南大学地球科学学院</h2><p>云南大学呈贡校区 · 地球科学学院 1329 室</p><div class="address-line"><a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a><button type="button" data-copy aria-live="polite">复制邮箱</button></div><a class="more-link" href="/people/">杨梦诗老师简介</a><a class="more-link" href="/joinus/">硕士研究生招生</a>';
+        const contact = block('contact','contact');
+        contact.innerHTML = '<h2>联系我们</h2><p>云南大学呈贡校区 · 地球科学学院 1329 室</p><div class="address-line"><a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a><button type="button" data-copy aria-live="polite">复制邮箱</button></div><a class="more-link" href="/people/">杨梦诗老师简介</a><a class="more-link" href="/joinus/">硕士研究生招生</a>';
     }
     function personCard(person) {
         const graduate = !!person.graduation;
@@ -127,8 +131,8 @@
         }
         card.append(portrait,info);
         if (person.highlights) {
-            const more = make('details');
-            more.append(make('summary','','在读成果与荣誉'),make('p','',person.highlights));
+            const more = make('div','highlights');
+            more.append(make('strong','','在读成果与荣誉'),make('p','',person.highlights));
             card.append(more);
         }
         return card;
@@ -136,59 +140,30 @@
     async function people() {
         const [profile, members, alumni] = await Promise.all(['leader_info.md','members.json','biye.json'].map(get));
         document.querySelector('#leader-info').innerHTML = marked.parse(profile);
-        tab('leader','课题组负责人');
-        tab('members','组内成员',members.length);
-        const team = panel('members','team');
-        const grades = make('div','grade-tabs');
-        grades.setAttribute('role','tablist');
-        grades.setAttribute('aria-label','硕士研究生年级');
-        team.append(grades);
+        function group(id,label,count) {
+            const block = make('section');
+            block.id = id;
+            const heading = make('h2','group-heading',label);
+            heading.append(make('span','',count + ' 人'));
+            block.append(heading);
+            root.append(block);
+            return block;
+        }
+        const team = group('members','组内成员',members.length);
         const years = [...new Set(members.map(p=>p.year))].sort((a,b)=>a-b);
         years.forEach((year,i)=>{
-            const students = members.filter(p=>p.year === year);
-            const button = make('button');
-            button.type = 'button';
-            button.id = 'grade-'+year;
-            button.setAttribute('role','tab');
-            button.setAttribute('aria-controls','roster-'+year);
-            button.append(make('strong','',['研三','研二','研一'][i]),make('span','',year+' 级'));
-            grades.append(button);
+            const heading = make('h3','grade',['研三','研二','研一'][i] || '');
+            heading.id = 'grade-'+year;
+            heading.append(make('span','',year+' 级'));
             const grid = make('div','tiles roster');
             grid.id = 'roster-'+year;
-            grid.setAttribute('role','tabpanel');
-            grid.setAttribute('aria-labelledby',button.id);
-            grid.append(...students.map(personCard));
-            team.append(grid);
+            grid.append(...members.filter(p=>p.year === year).map(personCard));
+            team.append(heading,grid);
         });
-        tab('graduates','毕业生',alumni.length);
-        const past = panel('graduates','tiles alumni');
-        past.append(...alumni.map(personCard));
-    }
-    function bindGrades() {
-        const buttons = [...root.querySelectorAll('.grade-tabs button')];
-        function select(active) {
-            for (const b of buttons) {
-                const selected = b === active;
-                b.setAttribute('aria-selected',String(selected));
-                b.tabIndex = selected ? 0 : -1;
-                document.getElementById(b.getAttribute('aria-controls')).hidden = !selected;
-            }
-        }
-        buttons.forEach((button,i)=>{
-            button.addEventListener('click',()=>select(button));
-            button.addEventListener('pointerenter',e=>{
-                if (e.pointerType === 'mouse') select(button);
-            });
-            button.addEventListener('keydown',e=>{
-                const n = buttons.length;
-                const index = {ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
-                if (index === undefined) return;
-                e.preventDefault();
-                select(buttons[index]);
-                buttons[index].focus();
-            });
-        });
-        select(buttons[0]);
+        const past = group('graduates','毕业生',alumni.length);
+        const grid = make('div','tiles alumni');
+        grid.append(...alumni.sort((a,b)=>b.graduation-a.graduation).map(personCard));
+        past.append(grid);
     }
     function bindGallery() {
         const observer = new ResizeObserver(entries=>{
@@ -227,37 +202,17 @@
         years.forEach((n,y)=>tab(y,y+' 年',n));
     }
     async function join() {
-        const md = await get('joinus.md');
-        const keys = ['admission','interests','training','advice'];
-        const parts = md.trim().split(/^# +/m).slice(1);
-        parts.forEach((part,index)=>{
-            const end = part.indexOf('\n');
-            const key = keys[index];
-            tab(key,part.slice(0,end).trim());
-            content(panel(key,'chapter'),part.slice(end+1));
-        });
+        content(root,await get('joinus.md'));
     }
-    tabs.addEventListener('click',event => {
+    tabs?.addEventListener('click',event => {
         const a = event.target.closest('a');
         if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (a.hash !== location.hash) history.pushState(null,'',a.hash);
         activate();
-        if (document.querySelector('.showcase') && matchMedia('(max-width:780px)').matches) {
-            const top = tabs.getBoundingClientRect().top + window.scrollY - document.querySelector('.site-nav').offsetHeight;
-            window.scrollTo(0,top);
-        } else window.scrollTo(0,0);
+        window.scrollTo(0,0);
     });
-    window.addEventListener('hashchange',activate);
-    if (section === 'joinus') {
-        root.addEventListener('click',event=>{
-            const link = event.target.closest('a[href^="#"]');
-            if (link) {
-                event.preventDefault();
-                tabs.querySelector('a[href="'+link.hash+'"]')?.click();
-            }
-        });
-    }
+    if (tabs) window.addEventListener('hashchange',activate);
     root.addEventListener('click',event => {
         const b = event.target.closest('.image-button');
         if (!b) return;
@@ -270,12 +225,12 @@
     });
     zoom.addEventListener('click',event=>{if(event.target === zoom) zoom.close()});
     async function init() {
-        if (!tabs.children.length) {
+        if (root.getAttribute('aria-busy') === 'true' && !tabs?.children.length) {
             await ({home,people,news:collection,photos:collection,joinus:join})[section]();
         }
-        if (section === 'people') bindGrades();
         if (section === 'photos') bindGallery();
-        activate();
+        if (tabs) activate();
+        else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
         root.setAttribute('aria-busy','false');
     }
     init().catch(error=>{

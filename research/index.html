@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>研究成果 · YNU-RADSENS</title>
+    <title>论著成果 · YNU-RADSENS</title>
     <link rel="icon" href="/images/icon/favicon.ico">
     <link rel="stylesheet" href="../site.css">
     <link rel="stylesheet" href="style.css">
@@ -33,34 +33,21 @@
     </div>
 </nav>
 <main class="lab-page research">
-    <header class="mast">
-        <svg viewBox="0 0 670 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="terrain"></svg>
-        <p>YNU-RADSENS</p>
-        <h1>研究成果</h1>
+    <header class="catalog">
+        <h1>论著成果</h1>
+        <div class="filters" role="search">
+            <label class="query">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" aria-label="搜索论著标题、作者或期刊" placeholder="搜索论著标题、作者或期刊">
+            </label>
+            <select id="year" aria-label="按发表年份筛选"><option value="">全部年份</option></select>
+            <output id="count" aria-live="polite"></output>
+        </div>
     </header>
-    <nav aria-label="研究成果分类" class="sections">
-        <a href="#papers">发表论文 <span>16</span></a>
-        <a href="#projects">研究项目 <span>24</span></a>
-        <a href="#publications">论著成果 <span>52</span></a>
-        <a href="#patents">发明专利 <span>5</span></a>
-    </nav>
-    <div class="toolbar">
-        <label class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-            </svg>
-            <input type="search" aria-label="搜索当前栏目" placeholder="搜索论文标题、作者或期刊">
-        </label>
-        <select id="group" aria-label="筛选年份或类别"></select>
-        <output id="count" aria-live="polite"></output>
-    </div>
-    <div id="results" aria-busy="true">
-        <section id="papers" aria-label="发表论文"></section>
-        <section id="projects" aria-label="研究项目" hidden></section>
-        <section id="publications" aria-label="论著成果" hidden></section>
-        <section id="patents" aria-label="发明专利" hidden></section>
-    </div>
-    <p class="status" role="status">正在载入研究成果…</p>
+    <div id="papers" aria-busy="true"></div>
+    <p class="empty" hidden>没有匹配的论著。<button type="button">清除筛选</button></p>
+    <section id="projects" class="records"><h2>研究项目</h2></section>
+    <section id="patents" class="records"><h2>发明专利</h2></section>
     <footer>
         <strong>云南大学地球科学学院</strong>
         <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
@@ -74,7 +61,6 @@
     <img alt="">
     <p></p>
 </dialog>
-<script src="../assets/marked.umd.js"></script>
 <script src="research.js"></script>
 </body>
 </html>
