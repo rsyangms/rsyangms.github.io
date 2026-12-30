@@ -37,6 +37,7 @@
         root.querySelectorAll('[data-key]').forEach(item => {
             item.hidden = key !== 'all' && item.dataset.key !== key;
         });
+        window.updateSpotlight?.();
     }
     function content(el, markdown) {
         el.innerHTML = marked.parse(markdown.trim().replace(/(?:<br>\s*){2,}/gi,'\n\n'));
@@ -46,49 +47,15 @@
             const title = img.alt || el.querySelector('h2,h3')?.textContent || '查看配图';
             b.setAttribute('aria-label','放大查看 '+title);
             if (!img.alt) img.alt = title;
-            img.replaceWith(b);
+            const movie = section === 'photos' && img.closest('a[href$=".mp4"]');
+            if (movie) {
+                b.dataset.video = movie.getAttribute('href');
+                b.dataset.duration = movie.title;
+                b.setAttribute('aria-label','播放'+title+'，时长 '+movie.title);
+                movie.replaceWith(b);
+            } else img.replaceWith(b);
             b.append(img);
         });
-    }
-    async function home() {
-        const text = await get('intro.md');
-        function block(id,cls) {
-            const el = make('section',cls);
-            el.id = id;
-            root.append(el);
-            return el;
-        }
-        const info = block('directions','overview');
-        const lines = text.split('\n').map(l=>l.trim());
-        const main = make('div');
-        main.append(make('h2','',lines[1].replace(/^##\s*|\s*##$/g,'').replace(/，包括：$/,'')));
-        const list = make('ol');
-        for (const l of lines.filter(l=>/^\(\d+\)/.test(l))) {
-            list.append(make('li','',l.replace(/^\(\d+\)\s*/,'').replace(/<br>/g,'')));
-        }
-        main.append(list);
-        const image = make('img');
-        image.src = text.match(/!\[.*?\]\((.*?)\)/)[1];
-        image.alt = '雷达遥感与地表形变研究关键词';
-        info.append(main,image);
-        const latest = block('updates','updates');
-        const heading = make('header');
-        const all = make('a','more-link','全部动态');
-        all.href = '/news/';
-        heading.append(make('h2','','近期动态'),all);
-        latest.append(heading);
-        try {
-            const updates = await get('../news/news.md');
-            const titles = [...updates.matchAll(/^#\s+(\d{4})年(\d{1,2})月\s*([^\n#]+?)\s*#\s*$/gm)];
-            for (const [,year,month,title] of titles.slice(0,3)) {
-                const link = make('a','update-link');
-                link.href = '/news/#'+year;
-                link.append(make('time','',year+'.'+month.padStart(2,'0')),make('span','',title));
-                latest.append(link);
-            }
-        } catch { latest.remove(); }
-        const contact = block('contact','contact');
-        contact.innerHTML = '<h2>联系我们</h2><p>云南大学呈贡校区 · 地球科学学院 1329 室</p><div class="address-line"><a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a><button type="button" data-copy aria-live="polite">复制邮箱</button></div><a class="more-link" href="/people/">杨梦诗老师简介</a><a class="more-link" href="/joinus/">硕士研究生招生</a>';
     }
     function personCard(person) {
         const graduate = !!person.graduation;
@@ -119,7 +86,7 @@
         field(person.thesis ? '毕业论文' : '研究方向',person.thesis || person.research);
         if (person.go) field('毕业去向',person.go).className = 'destination';
         if (person.university) {
-            const college = field('本科经历',person.university+' · '+person.bachelorMajor);
+            const college = field('教育经历',person.university+' · '+person.bachelorMajor);
             college.append(make('span','study-time',person.period+' · '+person.degree));
         }
         info.append(facts);
@@ -138,8 +105,7 @@
         return card;
     }
     async function people() {
-        const [profile, members, alumni] = await Promise.all(['leader_info.md','members.json','biye.json'].map(get));
-        document.querySelector('#leader-info').innerHTML = marked.parse(profile);
+        const [members, alumni] = await Promise.all(['members.json','biye.json'].map(get));
         function group(id,label,count) {
             const block = make('section');
             block.id = id;
@@ -149,7 +115,7 @@
             root.append(block);
             return block;
         }
-        const team = group('members','组内成员',members.length);
+        const team = group('members','在读硕士',members.length);
         const years = [...new Set(members.map(p=>p.year))].sort((a,b)=>a-b);
         years.forEach((year,i)=>{
             const heading = make('h3','grade',['研三','研二','研一'][i] || '');
@@ -190,15 +156,34 @@
             const item = make('article','sheet story');
             item.dataset.key = year;
             const firstLine = entry.split('\n')[0].replace(/\s*#+\s*$/,'');
-            const date = firstLine.match(/^\d{4}(?:年(?:\d+月(?:\d+日)?)?|(?:\.\d+){1,2})?/)[0];
+            const date = firstLine.match(/^\d{4}(?:年(?:\d+月(?:\d+(?:—\d+)?日)?)?|(?:\.\d+){1,2})?/)[0];
             const title = firstLine.replace(/^\d{4}年(?=终)/,'').replace(/^终/,'年终');
             const heading = title.startsWith(date) ? title.slice(date.length).trim() : title;
             const body = entry.slice(entry.indexOf('\n')).trim().replace(/^## /gm,'### ');
             content(item,'## '+heading+'\n\n'+body);
             item.prepend(make('time','',date));
+            if (isNews) {
+                const category = item.querySelector('.news-kind');
+                const stamp = make('div','event-meta');
+                stamp.append(item.querySelector('time'));
+                if (category) stamp.append(category);
+                const photos = make('div','event-media');
+                for (const picture of item.querySelectorAll('.image-button')) {
+                    const image = picture.querySelector('img');
+                    image.loading='lazy';
+                    if (image.alt.includes('证书') || /聘书|获奖|高被引|审稿人|聘为|受聘/.test(image.alt))
+                        image.classList.add('document');
+                    photos.append(picture);
+                }
+                const story = make('div','event-body');
+                for (const p of item.querySelectorAll('p')) if (!p.textContent.trim()) p.remove();
+                story.append(...item.childNodes);
+                item.append(stamp, story);
+                if (photos.childElementCount) item.append(photos);
+            }
             grid.append(item);
         }
-        tab('all',isNews ? '全部动态' : '全部照片',entries.length);
+        tab('all',isNews ? '全部动态' : '全部影像',entries.length);
         years.forEach((n,y)=>tab(y,y+' 年',n));
     }
     async function join() {
@@ -218,6 +203,32 @@
         if (!b) return;
         const original = b.querySelector('img');
         const img = zoom.querySelector('img');
+        if (b.dataset.video) {
+            const player = make('video');
+            player.controls = true;
+            player.playsInline = true;
+            player.poster = original.src;
+            player.src = b.dataset.video;
+            player.setAttribute('aria-label',original.alt);
+            img.after(player);
+            zoom.setAttribute('aria-label','观看视频');
+            const close = zoom.querySelector('button');
+            close.title = '关闭视频';
+            close.setAttribute('aria-label',close.title);
+            zoom.querySelector('p').textContent = original.alt;
+            zoom.addEventListener('close',()=>{
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+                player.remove();
+                zoom.setAttribute('aria-label','查看大图');
+                close.title = '关闭';
+                close.setAttribute('aria-label','关闭大图');
+            },{once:true});
+            zoom.showModal();
+            player.play().catch(()=>{}); // Native controls remain available if playback needs another gesture.
+            return;
+        }
         img.src = original.src;
         img.alt = original.alt;
         zoom.querySelector('p').textContent = original.alt;
@@ -226,7 +237,7 @@
     zoom.addEventListener('click',event=>{if(event.target === zoom) zoom.close()});
     async function init() {
         if (root.getAttribute('aria-busy') === 'true' && !tabs?.children.length) {
-            await ({home,people,news:collection,photos:collection,joinus:join})[section]();
+            await ({people,news:collection,photos:collection,joinus:join})[section]();
         }
         if (section === 'photos') bindGallery();
         if (tabs) activate();

@@ -50,3 +50,43 @@ h1 { font-size:clamp(26px,2.4vw,34px); margin-bottom:18px; }
     .records ol { margin-left:1.1em; }
     #patents span { display:block; font-size:14px; margin-right:0; }
 }
+
+.pub-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.pub-head a { margin-left:18px; font-size:15px; font-weight:600; }
+.pub-head h1 { margin-bottom:0; }
+.paper time { flex:none; font-size:14px; font-variant-numeric:tabular-nums; }
+.paper header { align-items:baseline; }
+.paper .abstract { font-size:16px; line-height:1.65; }
+.abstract[lang=en] strong { font-size:14px; color:#27736c; }
+.doi { display:inline-block; font-size:14px; margin:5px 0 10px; color:#3a617d; overflow-wrap:anywhere; }
+.links a + a { font-weight:600; color:var(--blue); }
+.doi:hover,.pub-head a:hover { text-decoration:underline; }
+.filters { flex-wrap:wrap; }
+.filters .query { flex:1; min-width:215px; }
+.group-check { font-size:15px; white-space:nowrap; cursor:pointer; }
+.group-check input { accent-color:#117568; }
+.kind { grid-column:1/-1; margin-top:10px; font-size:23px; }
+@media(max-width:900px) {
+    .filters .query { flex-basis:100%; width:100%; }
+    #count { width:auto; font-size:14px; }
+    .filters select { max-width:48%; }
+    .paper header { flex-wrap:wrap; gap:5px; }
+    .paper time { border:0; }
+    .paper header span { width:100%; }
+    .pub-head a { font-size:13px; margin-left:10px; }
+    .links { gap:9px 16px; }
+}
+
+.order-note { color:var(--muted); font-size:13px; margin:-6px 0 16px; }
+
+.paper header { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; }
+.paper header time { white-space:nowrap; overflow-wrap:normal; word-break:normal; flex:0 0 auto; font-variant-numeric:tabular-nums; }
+.paper header span { flex:1 1 235px; min-width:0; overflow-wrap:break-word; }
+@media(max-width:900px) {
+    .paper header span { flex-basis:100%; }
+    .paper header time { padding-right:0; border-right:0; }
+}
+.paper .abstract { text-wrap:wrap; line-height:1.75; }
+.paper .abstract[lang=en] { overflow-wrap:break-word; hyphens:auto; }
+.paper .abstract strong { display:block; margin:0 0 4px; font-size:15px; }
+.paper:not([data-book]) .links a:first-child::after { content:' ↗'; }

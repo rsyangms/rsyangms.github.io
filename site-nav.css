@@ -117,3 +117,8 @@
 @media(prefers-reduced-motion: reduce) {
     .site-nav .nav-links a, .site-nav .nav-links a::before, .site-nav .nav-links a::after { transition: none; }
 }
+
+@media(min-width:961px) and (max-width:1160px) {
+  .site-nav .nav-links { gap:5px; }
+  .site-nav .nav-links a { padding:0 8px; white-space:nowrap; font-size:15px; }
+}

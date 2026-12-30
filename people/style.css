@@ -412,3 +412,19 @@ body { background:#f7f9fc; }
         padding: 14px 16px;
     }
 }
+
+#leader-info .cv-links { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:12px; font-weight:600; font-size:15px; }
+.cv-links a:hover { text-decoration:underline; }
+#leader-info blockquote { margin-top:18px; }
+.cv-only { max-width:910px; }
+.cv-tools { margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; }
+.cv-tools button { border:1px solid var(--line); background:white; padding:6px 14px; border-radius:8px; }
+@media print {
+  .site-nav,.cv-tools,footer { display:none!important; }
+  .lab-page { width:100%; margin:0; }
+  .leader-profile { padding:0; box-shadow:none; border:0; }
+  h2 { break-after:avoid; }
+  li,dl { break-inside:avoid; }
+}
+
+[data-page=people] #leader-info { padding-top:20px; }

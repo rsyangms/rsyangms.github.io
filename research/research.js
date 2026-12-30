@@ -3,6 +3,8 @@
     const zoom = document.querySelector('#zoom');
     const query = document.querySelector('.query input');
     const year = document.querySelector('#year');
+    const category = document.querySelector('#category');
+    const grouped = document.querySelector('#grouped');
     const empty = document.querySelector('.empty');
     function node(tag, text, cls) {
         const el = document.createElement(tag);
@@ -23,7 +25,7 @@
         return (await res.text()).replace(/\r\n?/g,'\n');
     }
     // The long-form entries annotate the bibliography. They are not a second list.
-    function catalogue(md,featured,notes) {
+    function catalogue(md,featured,notes,metadata) {
         for (const section of featured.split(/^## /m).slice(1)) {
             const [title,byline,tag,,summary,link,picture] = section.trim().split(/\n\n+/);
             const url = link.match(/\]\((https?:.+)\)/)[1];
@@ -48,47 +50,68 @@
             works.set(key,{title,url,type,authors:authors.replace(/et al$/,'et al.'),year:date,
                 journal:journal.split(/[,，]\s*(?:19|20)\d\d/)[0],citation:journal,tag:label,...notes[key]});
         }
-        function rank(p) {
-            const tier = p.tag?.match(/中科院\s*(\d+)\s*区/);
-            return tier ? +tier[1] : ({J:5,C:6,M:7})[p.type];
+        const entries = [...works.values()];
+        for (const work of entries) {
+            Object.assign(work,metadata[work.url]);
+            work.date ||= work.year;
+            work.year = work.date.slice(0,4);
+            work.category ||= ({C:'会议',M:'专著'})[work.type] || '期刊';
         }
-        const impact = p=>Number(p.tag?.match(/IF\s*=\s*([\d.]+)/)?.[1] || 0);
-        const top = p=>Number(/1区TOP/i.test(p.tag || ''));
-        return [...works.values()].sort((a,b)=>top(b)-top(a) || rank(a)-rank(b) || impact(b)-impact(a));
+        return entries.sort((a,b) => b.date.localeCompare(a.date) ||
+            (b.online || '').localeCompare(a.online || ''));
     }
     function card(p) {
         const el = node('article',null,'paper');
         el.dataset.year = p.year;
+        el.dataset.date = p.date;
+        el.dataset.category = p.category;
+        el.dataset.short = p.short || p.category;
+        if (p.short === 'JAG') el.id = 'jag-'+p.doi.split('.').pop();
         const meta = node('header');
-        const journal = node('span',p.journal);
+        const journal = node('span',(p.short ? p.short+' · ' : '')+p.journal+(p.issue?' · '+p.issue:''));
         journal.title = p.citation;
-        meta.append(node('time',p.year),journal);
+        const time = node('time',p.date.replaceAll('-','.'));
+        time.dateTime = p.date;
+        meta.append(time,journal);
         el.append(meta,node('h2',p.title),node('p',p.authors,'authors'));
-        if (p.tag) el.append(node('p',p.tag,'tag'));
-        if (p.summary) {
+        if (p.volume) el.append(node('p','Vol. '+p.volume+' · '+p.doi.split('.').pop()+(p.online?'　在线发表 '+p.online:''),'authors'));
+        const labels = [p.category,p.tag].filter(Boolean);
+        el.append(node('p',labels.join('　·　'),'tag'));
+        const abstract = p.abstract || p.summary;
+        if (abstract) {
             const summary = node('p',null,'abstract');
-            summary.append(node('strong',p.type==='M'?'简介':'摘要'),p.summary);
+            const english = !!p.abstract && /^[A-Za-z]/.test(p.abstract);
+            const label = p.type==='M' ? '简介' : !p.abstract ? '内容概述' : english ? 'Abstract' : '摘要';
+            summary.lang = english ? 'en' : 'zh-CN';
+            summary.append(node('strong',label), abstract);
             el.append(summary);
         }
         const links = node('div',null,'links');
-        if (p.url) links.append(external(p.secondary?.[0]==='期刊原文'?'查看论文 ↗':'阅读原文 ↗',p.url));
-        if (p.secondary) links.append(external(p.secondary[0]+' ↗',p.secondary[1]));
+        if (p.doi) {
+            const doi = external('DOI　'+p.doi,'https://doi.org/'+p.doi);
+            doi.className='doi';
+            el.append(doi);
+        }
+        if (p.url) links.append(external(p.type==='M'?'查看专著 ↗':'阅读原文',p.url));
+        if (p.secondary && !p.secondary[1].endsWith(p.doi)) links.append(external(p.secondary[0]+' ↗',p.secondary[1]));
+        const credit = p.figure?.[2];
+        const pdf = p.pdf || (credit && (/\.pdf(?:$|\?)/i.test(credit) || credit.includes('repository.tudelft.nl/file/')) ? credit : '');
+        if (pdf) links.append(external('PDF ↗',pdf));
+        el.append(links);
         if (p.figure) {
-            const [alt,src,credit] = p.figure;
-            if (credit?.includes('.pdf') || credit?.includes('repository.tudelft.nl/file/')) {
-                links.append(external(alt.includes('预印本')?'预印本 PDF ↗':'公开 PDF ↗',credit));
-            }
-            el.append(links);
+            const alt = p.caption || p.description || p.figure[0];
             const b = node('button',null,'figure');
-            b.type = 'button';
+            b.type='button';
             b.setAttribute('aria-label','放大查看 '+alt);
-            const img = node('img');
-            img.src = src;
-            img.alt = alt;
-            img.loading = 'lazy';
+            const img=node('img');
+            img.src = p.figure[1];
+            img.alt=alt;
+            img.loading='lazy';
             b.append(img);
-            el.append(b,node('p',alt,'caption'));
-        } else el.append(links);
+            const caption=node('p',p.description ? 'Image description · '+alt : alt,'caption');
+            if (p.caption || p.description) caption.lang='en';
+            el.append(b,caption);
+        }
         return el;
     }
     function records(md) {
@@ -118,26 +141,40 @@
     function filtering() {
         const cards = [...root.querySelectorAll('.paper')];
         const normal = s=>s.toLowerCase().replace(/\s/g,'');
-        const index = cards.map(c=>normal(c.textContent));
+        const index = cards.map(c=>normal(c.textContent+' '+(c.dataset.short||'')));
+        const groups = [...category.options].slice(1);
         function refresh() {
             const search = normal(query.value);
             let count=0,books=0;
             cards.forEach((el,i)=>{
-                el.hidden = !!((year.value && el.dataset.year!==year.value) || !index[i].includes(search));
+                el.hidden = !!((year.value && el.dataset.year!==year.value) || (category.value && el.dataset.category!==category.value) || !index[i].includes(search));
                 if (!el.hidden) { count++; if (el.dataset.book) books++; }
             });
+            if (grouped.checked && !category.value) {
+                const batch = document.createDocumentFragment();
+                for (const option of groups) {
+                    const subset=cards.filter(c=>c.dataset.category===option.value);
+                    const n=subset.filter(c=>!c.hidden).length;
+                    if (n) batch.append(node('h2',option.text+' · '+n,'kind'));
+                    batch.append(...subset);
+                }
+                root.replaceChildren(batch);
+            } else root.replaceChildren(...cards);
+            window.updateSpotlight?.();
             empty.hidden = count>0;
             document.querySelector('#count').textContent = [count>books?(count-books)+' 篇论文':'',books?books+' 本专著':''].filter(Boolean).join(' · ') || '0 条结果';
         }
         query.addEventListener('input',refresh);
+        category.addEventListener('change',refresh);
+        grouped.addEventListener('change',refresh);
         year.addEventListener('change',refresh);
-        empty.querySelector('button').addEventListener('click',()=>{query.value='';year.value='';refresh();query.focus()});
+        empty.querySelector('button').addEventListener('click',()=>{query.value='';year.value='';category.value='';refresh();query.focus()});
         refresh();
     }
     async function init() {
         if (root.getAttribute('aria-busy')==='true') {
-            const [md,featured,notes] = await Promise.all(['research.md','newr.md','annotations.json'].map(load));
-            const works = catalogue(md,featured,JSON.parse(notes));
+            const [md,featured,notes,metadata] = await Promise.all(['research.md','newr.md','annotations.json','metadata.json'].map(load));
+            const works = catalogue(md,featured,JSON.parse(notes),JSON.parse(metadata));
             for (const work of works) {
                 const el=card(work);
                 if (root.childElementCount<2 && el.querySelector('img')) el.querySelector('img').loading='eager';
@@ -149,7 +186,7 @@
             root.setAttribute('aria-busy','false');
         }
         filtering();
-        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        if (location.hash) requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
     }
     root.addEventListener('click',event=>{
         const original = event.target.closest('.figure')?.querySelector('img');

@@ -1,0 +1,368 @@
+{
+  "https://doi.org/10.1016/j.jag.2026.105639": {
+    "date": "2026-11",
+    "category": "SCI",
+    "doi": "10.1016/j.jag.2026.105639",
+    "pdf": "https://repository.tudelft.nl/file/File_53a6ea42-6bbf-4123-8389-208afd82d40c",
+    "short": "JAG",
+    "online": "2026-10-19",
+    "caption": "Fig. 1. Overall workflow of the proposed framework.",
+    "volume": "154",
+    "abstract": "Time-series Interferometric Synthetic Aperture Radar (InSAR) provides dense displacement observations along urban rail corridors, yet converting point-based measurements into corridor-scale diagnostic information remains challenging. This study proposes the Metro-InSAR Risk Index (MIRI), a diagnostic index designed to convert multi-dimensional InSAR-derived displacement characteristics into displacement-related diagnostic levels for urban metro corridors. MIRI integrates displacement rate, cumulative displacement, local displacement heterogeneity, height-related variability, and temporal residual variability, thereby extending conventional velocity-based interpretation toward corridor-scale displacement-risk diagnosis. The framework was applied to the Kunming Metro Network using 198 descending Sentinel-1 images acquired from March 2018 to December 2024. The time-series InSAR results show that the network was generally stable, with line-of-sight (LOS) displacement rates mainly ranging from −6 to 3 mm/yr and 97.21% of coherent scatterers falling within the stable interval of −3 to 3 mm/yr. Localized displacement anomalies were mainly observed near line intersections, curved sections, construction-affected areas, and the Dianchi Lake shoreline. Based on MIRI, 78%, 17%, 4%, and 1% of valid points were classified as Levels D, C, B, and A, respectively, indicating a distribution dominated by lower diagnostic levels, with spatially confined Level-B and Level-A anomalies particularly along Lines 4 and 5 and in lakeside soft-ground areas. Multi-source contextual variables and XGBoost-SHAP analysis were further used to interpret the environmental, anthropogenic, operational, and displacement-gradient information associated with the MIRI-based diagnostic patterns. The results indicate that the spatial variation in MIRI is mainly associated with terrain-related conditions, corridor-scale displacement variation, metro operation, and urban development intensity. By deriving diagnostic levels directly from PSI-based displacement indicators, MIRI provides an InSAR-based screening tool for prioritizing displacement-related anomalies and supporting maintenance of urban rail transit systems."
+  },
+  "https://doi.org/10.1016/j.jag.2026.105594": {
+    "date": "2026-11",
+    "category": "SCI",
+    "doi": "10.1016/j.jag.2026.105594",
+    "pdf": "https://repository.tudelft.nl/file/File_c4805053-f205-480b-845f-39f67994fd3d",
+    "short": "JAG",
+    "online": "2026-09-21",
+    "caption": "Fig. 4. LOS displacement rates along the Kunming–Yuxi railway corridor.",
+    "volume": "154",
+    "abstract": "Railway-corridor deformation monitoring requires timely identification of localized displacement anomalies and characterization of their temporal evolution. Time-series Interferometric Synthetic Aperture Radar (InSAR) provides spatially dense and high-precision displacement observations from repeated SAR acquisitions, but InSAR-based railway studies have largely remained rate-centered, leaving the kinematic information embedded in displacement time series insufficiently exploited. This study develops a kinematic interpretation framework that integrates InSAR displacement time series, transfer learning-based Temporal Convolutional Network (TCN) classification, and multi-source environmental data to characterize railway-corridor deformation in terms of its occurrence, temporal evolution, and environmental context. Sentinel-1 images acquired from January 2022 to December 2024 were processed to retrieve LOS displacement rates and displacement time series along the Kunming–Yuxi section of the China–Laos Railway. To reduce dependence on labeled InSAR samples, a transfer learning strategy was adopted, in which the TCN was pre-trained using simulated displacement sequences and fine-tuned with labeled InSAR observations to classify six kinematic patterns: stable, linear, step, piecewise linear, power-law, and undefined. The corridor is generally stable, with a mean displacement rate of −0.26 mm/year and stable points accounting for 77.96% of observations. Linear and step patterns account for 12.66% and 7.87%, respectively. Strong subsidence zones, where the localized displacement rate reaches −28.43 mm/year, are dominated by linear deformation. Pattern-based interpretation further shows that non-stable deformation is associated with Quaternary unconsolidated sediments, paddy soils, fine-grained soil textures, and urban expansion areas. These results indicate that InSAR-derived kinematic patterns provide an effective interpretive layer for linking railway-corridor displacement, temporal evolution, and environmental context."
+  },
+  "https://doi.org/10.14358/PERS.26-00085R2": {
+    "date": "2026-09-08",
+    "category": "SCI",
+    "doi": "10.14358/PERS.26-00085R2",
+    "abstract": "The Kunming–Mohan section of the China–Laos Railway traverses complex mountainous terrain, making the rapid identification of deformation-prone areas essential for long-term operational safety. This study applied phase gradient stacking (PGS) to 200 wrapped differential interferograms generated under small-baseline criteria to detect deformation-gradient anomalies within a 10-km railway buffer. A normalized phase gradient index (PGI) was derived and jointly interpreted with time-series interferometric synthetic aperture radar (InSAR) displacements, digital elevation model–derived slope, and high-resolution optical imagery. The results show a low overall deformation-gradient intensity along the corridor, with a mean PGI of 0.08. Elevated PGI values are concentrated mainly in the central–northern corridor, particularly in Yuxi, which accounts for 54.9% of the strong-anomaly area. The PGS results are spatially consistent with time-series InSAR measurements in representative deformation zones. Infrastructure-scale analysis identified notable anomalies at Yanhe Station, the tunnel–bridge transition adjacent to the Babianjiang Bridge, and several tunnel portals. Multi-source interpretation further delineated 89 potentially unstable slopes, including 41 in Yuxi and 28 in Pu’er. Among them, 37 were attributed to natural slope evolution, while 26 were associated with engineering disturbance and 26 with reservoir infiltration. The results support PGS as an efficient, phase-unwrapping-free approach for first-pass screening of deformation-prone sections and prioritizing potentially unstable slopes along long mountainous railway corridors"
+  },
+  "https://doi.org/10.1016/j.rse.2026.115454": {
+    "date": "2026-08",
+    "category": "SCI",
+    "doi": "10.1016/j.rse.2026.115454",
+    "description": "Fig. 5 · Spatial distribution of surface displacement rates in Kunming and four selected areas",
+    "abstract": "Urban building stability is increasingly challenged by the combined effects of geological subsidence, intensive construction activities, and the progressive aging of structures in rapidly developing cities. Although Persistent Scatterer Interferometric Synthetic Aperture Radar (PS-InSAR) offers millimeter-scale displacement measurements, existing approaches often fail to translate these observations into actionable building-level risk insights. Here, we propose an innovative data-driven diagnostic framework that links InSAR observations to urban structural risk. The framework introduces two metrics: the InSAR Building Unit Suitability Index (IBUSI), which evaluates PS-InSAR data reliability based on point number, point density, spatial coverage, and coherence, and the InSAR Building Deformation Signature (IBDS), which characterizes deformation magnitude, directional trends, and spatial heterogeneity. Together, these metrics construct a multi-parameter feature matrix that identifies five deformation modes—settlement, uplift, tilting, torsion, and coupled behavior—and classifies buildings into four risk levels from low to critical. Applied to Kunming, southwest China, using 106 TerraSAR-X Stripmap images (2017–2019), the framework reveals that most buildings remain stable, while approximately 25% exhibit measurable risk and a small subset show complex coupled deformations. High-risk clusters are concentrated in southern districts and lakeside redevelopment zones, reflecting geotechnical constraints and anthropogenic disturbances. The IBUSI–IBDS framework transforms PS-InSAR observations into a systematic and transferable tool for evidence-based urban risk assessment, preventive maintenance, and resilience-oriented infrastructure management."
+  },
+  "https://www.ygxb.ac.cn/zh/article/doi/10.11834/jrs.20265325/": {
+    "date": "2026-04",
+    "category": "EI",
+    "doi": "10.11834/jrs.20265325",
+    "abstract": "白鹤滩水电站作为国家重大工程，其库区地质条件复杂，蓄水后岸坡稳定性监测至关重要。传统InSAR技术依赖形变速率指标，难以揭示时序演变规律的问题，本文融合迁移学习与时间卷积网络（TCN），构建了一种时序形变模式智能识别模型，旨在提升库区形变演化特征的认知。研究利用2021年4月至2024年3月的Sentinel-1卫星数据，采用SBAS-InSAR技术反演获取整个库区的时序形变场，提出了一种“迁移学习增强的深度学习时序分类架构”：利用模拟样本数据进行预训练，再通过真实样本数据进行微调，研究建立了一个包含平稳、线性、阶跃、分段线性、幂次及未定义类的六维形变分类体系，并应用于白鹤滩库区的形变模式识别。结果表明：（1）库区97377个形变点分类统计显示：平稳型（45.6%）、分段线性型（24.4%）为主导模式，平稳型与低速率、高相干性显著相关；（2）石门坎滑坡受库水位滞时调控，抬升滞后蓄水峰值约2个月，野猪塘坡体呈现降雨触发的阶跃形变及水位—降水耦合的分段线性响应。本文突破了传统基于速率的单一分析框架，验证了迁移学习在降低时序标注成本方面的有效性，并表明多维形变模式解析能够为库区灾害风险的动态评估提供新的方法范式。"
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2026.0414": {
+    "date": "2026-04",
+    "category": "中文",
+    "doi": "10.13474/j.cnki.11-2246.2026.0414",
+    "abstract": "城市地下交通网络快速扩张，地铁建设频繁穿越地质复杂区域，易引发地面沉降及存在建筑物结构损伤等安全隐患。昆明市作为典型高原断陷盆地城市，地铁系统面临独特地质挑战，本文旨在解析地铁沿线形变时空分异规律与演化趋势，定量解析驱动机制，为地铁规划和灾害预防提供依据。InSAR技术因大范围、高精度监测能力，成为城市基础设施形变监测重要手段。选取昆明地铁沿线为研究对象，融合多源SAR数据，提出异轨多源InSAR点云融合方法，并利用GIS空间分析技术，结合地表覆盖等四维驱动因子体系开展研究。本文研究揭示了昆明市地铁沿线形变的时空演变格局，识别出主要驱动因素，为地铁规划和灾害预防提供了科学依据。"
+  },
+  "https://doi.org/10.1109/TGRS.2026.3675305": {
+    "date": "2026-03-18",
+    "category": "SCI",
+    "doi": "10.1109/TGRS.2026.3675305",
+    "description": "Persistent scatterer geolocation before and after correction, compared with LiDAR observations",
+    "abstract": "Persistent Scatterer Interferometry (PSI) is widely used for surface deformation monitoring, but its accuracy is often limited by atmospheric path delays, orbit errors, and timing inconsistencies. To address these issues, the European Space Agency (ESA) released the Sentinel-1 Extended Timing Annotation Dataset (ETAD), providing refined timing corrections that account for instrument, atmospheric, geophysical, and Doppler-related effects. This study introduces PSI+ETAD: a sensor-native PSI processing framework that fully exploits ETAD’s range- and azimuth-direction timing annotations to jointly enhance interferometric phase quality, deformation time-series accuracy, and PS 3D localization precision — thereby delivering simultaneous, cost-effective improvements across all three pillars of operational PSI. Experimental results show that ETAD integration substantially improves phase quality, with reductions of 60.77% in the Sum of Phase Differences (SPD) and 40.3% in the Phase Standard Deviation (PSD). In deformation velocity estimation, PSI+ETAD achieves a standard deviation of 5.26 mm/year, compared with 18.64 mm/year for PSI (uncorrected), 2.82 mm/year for PSI+STF (PSI with spatio-temporal filtering), and 6.34 mm/year for PSI+GACOS (PSI with GACOS-based tropospheric delay correction), providing a better balance between noise suppression and signal preservation. In time-series analysis, ETAD corrections lower the Standard Deviation of Displacements (SDD) to 3.65 and the Spatio-Temporal Consistency (STC) to 2.23. Validation against GNSS confirms that PSI+ETAD yields the closest agreement with ground-truth deformation, with the lowest errors (MAE of 3.18 mm and RMSE of 3.91 mm). For geolocation, mean offsets of 5.566 m in range, 1.736 m in azimuth, and 0.974 m in cross-range are corrected, with improvements validated against airborne LiDAR data. These findings demonstrate that integrating ETAD into standard PSI workflows provides a cost-effective and operationally feasible correction strategy, significantly enhancing phase stability, deformation accuracy, and geolocation precision for large-scale InSAR monitoring in urban and tectonically active regions."
+  },
+  "https://doi.org/10.1109/TGRS.2026.3670837": {
+    "date": "2026-03-05",
+    "category": "SCI",
+    "doi": "10.1109/TGRS.2026.3670837",
+    "description": "Comparison of displacement rates around Dianchi Lake across denoising methods",
+    "abstract": "Interferometric Synthetic Aperture Radar (InSAR) is a pivotal geodetic tool for deformation monitoring, yet multi-source noise coupling in time-series data remains a critical challenge. This study proposes SE-CAE, a self-evolving convolutional autoencoder framework, to achieve noise-free deformation reconstruction. Validated using Sentinel-1 time-series data over Kunming, China, SE-CAE outperformed uncorrected data, spatiotemporal filtering, and GACOS-based methods through multi-metric analysis. Quantitative evaluations demonstrated its superiority: an 82.01% reduction in standard deviation (STD), a 92.5% reduction in Standard Deviation of Displacements (SDD) and 88.66% improvement in spatiotemporal consistency (STC), alongside an 84.31% enhancement in local STC, confirming robustness across regional and localized scales. Spectral analysis verified its capacity to eliminate high-frequency noise while preserving deformation signals. Principal component analysis (PCA) revealed that SE-CAE addresses atmospheric delays (68.10% explained variance ratio, EVR), orbital errors (22.74% EVR), and topographic artifacts (2.80% EVR), accounting for 93.64% of corrected errors. Cross-validation with GNSS measurements further substantiated its reliability. By integrating deep learning with mechanistic interpretability, SE-CAE advances InSAR processing with balanced noise suppression, signal fidelity, and physically meaningful error correction, offering a transformative solution for high-precision deformation monitoring."
+  },
+  "https://doi.org/10.1007/s11069-026-07991-4": {
+    "date": "2026-03",
+    "category": "SCI",
+    "doi": "10.1007/s11069-026-07991-4",
+    "description": "Correlation coefficients across the high-fill and pre-existing landslide areas at Panzhihua Airport",
+    "abstract": "High-fill engineered landslides challenge infrastructure safety in mountainous regions, particularly where geological settings interact with human activity. This study investigated a landslide at Panzhihua Airport, Southwest China, using multi-track Sentinel-1 data with a Time-Series InSAR framework. This methodology innovatively combines multi-orbit LOS (Line of Sight) deformation retrieval through InSAR processing, 2D deformation vector decomposition (vertical + slope-parallel directions), and spatiotemporal correlation analysis with geological structure and rainfall patterns. Results show: (i) In the airport area, the average LOS deformation rates for the runway and surrounding buildings are 3.58 mm/year and − 1.37 mm/year, indicating stability, while the landslide area to the northeast decreases to -37.07 mm/year and − 12.75 mm/year, suggesting active sliding. (ii) Deformation in the landslide area was spatially heterogeneous, with vertical settlement (max. 45.3 mm/year) at the rear, and creeping (max. 53.61 mm/year) at the front of the fill body. (iii) The displacement time series revealed a clear correlation between vertical deformation and rainfall. During the first two uplift cycles, the expansion volume showed a strong correlation with rainfall, with a Pearson correlation coefficient (PCC) value exceeding 0.9 in some regions. These findings provide insights for managing secondary deformation risks on large-scale fill slopes for early warning system development in similar geo-engineered environments."
+  },
+  "https://dxkj.cbpt.cnki.net/portal/journal/portal/client/paper/8c7d4b3883314e68d80b3f5b74f2e180": {
+    "date": "2026-01",
+    "category": "中文",
+    "abstract": "在新时代，能力本位与思政教育在高等教育的重要性凸显。伴随国家对教育和人才培养的重视以及科技发展，微波遥感技术成为多领域核心工具。探讨了《微波遥感》课程思政引领与能力本位教学模式的必要性与实践路径。首先剖析思政引领在该课程中的应用，包括课程内容与社会实际结合、实践教学与社会服务对接、教学评价体系完善等；再分析能力本位教学模式对提升学生实践技能、团队合作和处理复杂问题能力的关键作用。理论与实践相结合，力求为微波遥感人才培养开拓新思路，助力达成教育与社会发展的良性互动，推动教育教学模式在专业课程中的深度融合与创新发展，为相关领域的人才素质提升奠定基础。"
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2026.S155": {
+    "date": "2026",
+    "category": "中文",
+    "doi": "10.13474/j.cnki.11-2246.2026.S155",
+    "issue": "增刊 1",
+    "abstract": "[目的]针对智能时代地理信息科学专业向“时空智能”转型背景下卫星导航与定位课程面临的内容滞后于产业发展及学生工程实践能力不足等痛点。[方法]本文提出构建“基础—应用—前沿—融合”四维进阶式课程体系，增设自动驾驶、智慧城市等五大前沿技术模块，并实施基于“非标准答案”的项目化考核改革，对教学内容与评价机制进行系统重构。[结果]教学实践表明，该模式有效激活了课堂生态，学生在前沿专题报告及全国测绘技能大赛中表现优异。[结论]改革实现了从单一“定位工具传授”向“时空系统思维与创新能力培养”的根本转型，为新工科背景下GIS复合型人才培养提供了可推广的范式。"
+  },
+  "https://doi.org/10.1109/JSTARS.2025.3623190": {
+    "date": "2025-10-20",
+    "category": "SCI",
+    "doi": "10.1109/JSTARS.2025.3623190",
+    "caption": "Fig. 1. Flowchart of the methodology.",
+    "abstract": "This paper presents GeoDisFusion, a novel post-processing framework for multi-track InSAR point cloud fusion. The method addresses two challenges: (1) geometric height reference inconsistencies and (2) temporal displacement datum mismatches. Its novelty lies in a dual-correction strategy that combines iterative tie-point adjustment for geometric datum correction with systematic temporal alignment for displacement datum correction, enabling accurate 3D positioning and consistent multi-track deformation measurements without reliance on external geodetic datasets. The framework is validated using four SAR datasets with distinct imaging geometries-Sentinel-1 (ascending and descending), ALOS-2 PALSAR-2 (ascending), and TerraSAR-X (descending)-over Kunming, China. Results demonstrate substantial improvements, reducing median elevation discrepancies from 15.10 m to 5.00 m and decreasing deformation velocity differences by up to 1.58 mm/year across tracks. By unifying both geometric and displacement references, GeoDisFusion provides a robust solution for integrating heterogeneous SAR observations, enhancing the accuracy and reliability of surface deformation monitoring in complex urban environments."
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20240427/": {
+    "date": "2025-08",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20240427",
+    "abstract": "合成孔径雷达干涉测量（interferometric synthetic aperture radar,InSAR）技术可以提供周期性的地表形变监测，被广泛应用于城市地表沉降和基础设施形变监测，为城市安全与可持续发展提供了重要保障。创新性地探讨了InSAR技术测量的形变信号与建筑稳定性之间的映射关系，提出了两项指标：基于建筑物形变强度特征构建的均方根速率指标和根据建筑物形变分布建立的速率分布指数指标，发展了基于InSAR形变数据驱动的建筑稳定性评估框架，通过整合形变信号与建筑物结构特性，实现对城市建筑稳定性的大规模、系统化评估。以中国云南省昆明市为研究区，收集了106景高分辨率TerraSAR-X影像验证方法的有效性。实验结果表明，昆明市区86.96%的建筑物处于安全状态，8.37%的建筑物需重点关注，4.2%的建筑物存在潜在风险，仅有0.47%的建筑物显示出较高的风险。研究还揭示了建筑稳定性受到工程建设活动和建筑物自身结构特征（如高度、设计等）的显著影响，尤其在工程建设频繁区域，高层建筑的稳定性普遍较差。此结果为高风险建筑的识别提供了科学依据，为未来城市基础设施的智能监测与风险评估奠定了坚实的基础。"
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20240303/": {
+    "date": "2025-08",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20240303",
+    "abstract": "山地冰川表面运动特征对于识别冰川链式灾害和研究全球气候变化具有重要意义。基于影像匹配的像素偏移量追踪（pixel offset tracking,POT）方法是提取冰川表面大梯度形变的有效手段，然而POT方法的测量精度与影像分辨率密切相关，周期性获取的Sentinel-1分辨率较低（约5×20 m），在狭长形态的山地冰川上使用小窗口匹配时噪声的影响大，归一化互相关系数（normalized cross-correlation,NCC）峰值低，难以获取可靠的冰川位移。利用时序影像对的NCC堆叠提高NCC峰值，降低噪声的影响，牺牲了一定的时间分辨率来提高POT方法小窗口匹配的精度。通过对比堆叠数、搜索距离、匹配窗口大小等不同参数设置对实验结果的影响，提供POT方法计算位移的最佳参数组合策略。将该方法应用于雅弄冰川表面流速提取，使用2017年10月—12月间Sentinel-1升轨数据集，提取了该时段冰川表面的形变。进行NCC堆叠后，非冰川区域的噪声被很好的抑制，冰川区域显示出了更强的空间覆盖和空间连续。稳定区域速度残差的平均值和方差都得到了不同程度的减小，堆叠NCC计算的速度残差均值比单像对NCC减小到1/2以下，速度残差的标准差减小到原来的1/3，大多数区域都表现出了强信噪比增益。"
+  },
+  "https://doi.org/10.1109/JSTARS.2025.3584821": {
+    "date": "2025-07-02",
+    "category": "SCI",
+    "doi": "10.1109/JSTARS.2025.3584821",
+    "caption": "Fig. 2. Synthetic interferogram components and final phase.",
+    "abstract": "Accurate atmospheric correction is critical for improving the reliability of InSAR deformation monitoring in mountainous area, such as southeastern edge of the Tibetan Plateau, where rugged topography and complex atmospheric conditions introduce significant tropospheric delays. Traditional correction methods, including global linear models (LM), regionally segmented linear models (RSLM), and numerical weather models such as ERA-5 and GACOS, often fail to address the spatial heterogeneity of atmospheric signals in such terrains, leaving residual artifacts that obscure surface deformation measurements. To overcome these limitations, this study proposes a watershed-segmented linear model (WSLM) that incorporates vertical atmospheric stratification and lateral watershed boundaries to effectively capture localized atmospheric variability. The performance of WSLM was evaluated using both simulated datasets and real Sentinel-1 data from the Deqin section of the Lancang River, and compared with corrections provided by LM, RSLM, GACOS, and ERA-5 corrections. The results show that WSLM effectively reduces atmospheric artifacts, mitigates vertical stratification delays, and improves the recovery of realistic deformation signals. Compared to existing methods, it achieves lower residual phase standard deviations—reducing them by up to 75.78%—weakens phase-elevation correlations, and enhances time-series displacement accuracy. While uncertainties remain in determining the optimal weighting factors and segmentation thresholds, WSLM effectively reduces atmospheric errors and provides valuable insights for deformation monitoring in complex mountainous environments."
+  },
+  "https://www.ygxb.ac.cn/cn/article/88408895": {
+    "date": "2025-07",
+    "category": "EI",
+    "doi": "10.11834/jrs.20254393",
+    "abstract": "时序InSAR TSInSAR（time-series Interferometric Synthetic Aperture Radar）技术能够大范围获取形变，成功应用于地质灾害监测、城市基础设施安全评价、矿区边坡监测等。然而，时序InSAR技术获取的海量形变时间序列给形变场的精确解译带来了巨大的挑战。海量时间序列形变数据的自动分类，对于精确解译形变信息、及时发现危险信号具有重要意义。本研究提出了一种基于自监督对比学习的InSAR时序形变深度聚类方法。该方法通过引入自监督对比学习框架，增强模型在无标签数据上的聚类能力。同时，针对时间序列数据增强方法在捕捉时间序列变换不变性方面的不足，提出一种基于旋转形状一致性的数据增强策略。该策略通过对原始时间序列数据进行不同角度的旋转，有效保持时间序列的形态相似性，提升了聚类的准确性和鲁棒性。采用验证数据集，将本研究提出的方法与K-shape方法在最佳聚类精度和归一化互信息值方面进行对比。验证结果发现：本研究提出的方法分别较传统K-means方法提升了25.8%和16.3%。说明本研究方法在捕捉时间序列特征与时间序列相似性度量方面表现出更好的准确性。此外，本研究利用2020年1月—2022年10月覆盖云南省个旧市卡房尾矿库的哨兵1号升轨数据集中所提取出的时间序列形变，验证本研究所提出的方法。对该时间序列形变聚类分析之后得到了可靠的分类结果，表明该方法可对InSAR形变时间序列进行有效分类。"
+  },
+  "https://dxkj.cbpt.cnki.net/portal/journal/portal/client/paper/40428e16e340fa1a2c6d5c4f7c34f6c7": {
+    "date": "2025-06",
+    "category": "中文",
+    "abstract": "在高原山区，复杂地形会与InSAR技术固有的侧式成像相互作用产生几何畸变现象导致难以获得有效观测，且影响形变监测的灵敏度。本研究结合Sentinel-1卫星数据及地形数据，实现了顾及局部入射角变化率的判别法对中老铁路沿线的几何畸变定量分析，并以地面几何和成像几何构建了InSAR监测灵敏度模型。结果表明：中老铁路沿线主要几何畸变为透视收缩，在升降轨数据中面积占比分别为49.2%和49.5%，叠掩加阴影区域面积在升降轨数据中仅为1.6%和1.3%；在升降轨数据中灵敏度值大部分位于0.2～0.6之间，面积占比分别为43.8%和43.9%，灵敏度值小于0.2的面积占比分别为26.8%和26.4%。研究综合考虑了SAR几何畸变和灵敏度对长线性地物进行InSAR监测的影响，为后续地表形变监测和结果解译精确性提供了科学依据。"
+  },
+  "https://doi.org/10.1109/TGRS.2025.3543580": {
+    "date": "2025-02",
+    "category": "SCI",
+    "doi": "10.1109/TGRS.2025.3543580",
+    "caption": "Fig. 1. Schematic of the proposed methodology.",
+    "abstract": "The multiepoch interferometry synthetic aperture radar (InSAR) technique is a widely applied geodetic tool for measuring surface displacement. Yet, traditional interpretations of InSAR results have primarily centered on linear displacement velocities, often neglecting the rich insights that InSAR displacement time-series data can offer. This study innovatively addresses this gap by proposing a deep learning (DL)-based method for interpreting InSAR deformation time series in urban environments. We first introduce six canonical deformation patterns: stable, linear, stepwise, piecewise linear, power-law, and undefined. A novel postprocessing approach integrates DL models—bidirectional long short-term memory (BiLSTM), temporal convolutional network (TCN), and Transformer—with transfer learning techniques. The strategy involves pretraining models on simulated data and fine-tuning with real-world data, significantly reducing dependence on extensive labeled datasets. This study demonstrates the effectiveness of these DL models in processing InSAR deformation sequences, illustrating how transfer learning can tackle the challenge of limited labeled InSAR datasets. The experimental results reveal that the TCN model achieves the best performance, with an accuracy of 91%. Tested on InSAR data from Kunming City, the proposed approach effectively classified deformation sequences into predefined categories. The findings demonstrate that time-series analysis reveals more detailed deformation insights—particularly in regions with low deformation rates—than traditional velocity-based methods. Furthermore, incorporating transfer learning significantly reduces the dependency on extensive real-world datasets, enhancing overall model performance and facilitating future advancements in the field."
+  },
+  "https://link.cnki.net/doi/10.13474/j.cnki.11-2246.2025.S235": {
+    "date": "2025",
+    "category": "中文",
+    "doi": "10.13474/j.cnki.11-2246.2025.S235",
+    "issue": "增刊 2",
+    "abstract": "在新工科建设背景下，测绘地理信息类课程面临知识体系快速迭代、技术手段深刻变革与复合型人才培养需求升级的多重挑战。作为核心课程之一的微波遥感，凭借其全天时、全天候及强穿透特性，在资源环境监测、灾害应急响应和国防安全等领域发挥着关键作用。然而，传统“微波遥感”课程仍普遍存在理论抽象难懂、实验条件受限、践应用薄弱及能力培养目标模糊等问题，亟待改革。本文基于能力导向(CBE)教育理念，构建了“理论—实验—应用”三位一体的教学模式：理论教学聚焦合成孔径雷达(SAR)成像机理、数据特性、极化与干涉等核心知识，夯实学生的数据理解与建模能力；实验教学依托洪水监测、土壤湿度反演、极化分类、干涉雷达(InSAR)形变监测与三维建模等任务驱动型模块，强化学生的综合应用与问题解决能力；教学方法融合课堂讲授、案例研讨、上机实验与实地考察，并引入过程性与综合性评价机制。实践表明，该模式有效突破了传统教学瓶颈，显著提升了学生在SAR数据处理、工程应用实践与科研创新能力方面的综合素养。为测绘地理信息类课程体系优化与新工科人才培养提供了可借鉴的范式。"
+  },
+  "https://doi.org/10.1109/ICSIDP62679.2024.10869158": {
+    "date": "2024-11-22",
+    "category": "会议",
+    "doi": "10.1109/ICSIDP62679.2024.10869158",
+    "abstract": "Synthetic Aperture Radar Interferometry (InSAR) technology is widely used for ground deformation monitoring, including infrastructure safety, subsidence, landslides, and earthquakes, due to its all-weather,wide range, and high-precision characteristics. InSAR technology obtains high-resolution and large-scale surface deformation information by comparing the phase differences between two SAR images obtained at different times, and combining sensor parameters and geometric relationships. However, this technology encounters various errors during the processing, including phase decoherence, atmospheric delay phase, phase unwrapping errors, and accuracy issues with digital elevation models (DEM). The Extended Timing Annotation Dataset (ETAD) for Sentinel-1 allows for the correction of range and azimuth timing to account for geophysical effects and inaccuracies in data focusing. In this study, we evaluate the influence of ETAD correction on PSI estimation, specifically on interferogram quality, velocities, and geolocation accuracy. We integrated multiple correction layers in the ETAD data, including tropospheric delay, ionospheric delay, solid earth tidal displacement, bipartite azimuth shift, distance shift caused by Doppler effect, and azimuth shift caused by frequency modulation mismatch. By applying ETAD data to phase correction of Sentinel-1 data, the experimental results showed that the average phase standard deviation of the original interferogram decreased from 1.8747 rad to 1.6917 rad, a reduction of 10.12%. The RMSE of deformation time series improved from 9.8814 mm to 5.8717 mm post-correction, confirming better alignment with GNSS data. The geographic positioning of PS points showed a notable shift towards building locations, enhancing overall positioning accuracy in the PSI process. This indicates that ETAD data has a significant effect on improving the accuracy of Sentinel-1 data processing."
+  },
+  "https://doi.org/10.1186/s40494-024-01488-8": {
+    "date": "2024-11-11",
+    "category": "SCI",
+    "doi": "10.1186/s40494-024-01488-8",
+    "pdf": "https://www.nature.com/articles/s40494-024-01488-8.pdf",
+    "description": "Fig. 2 · Building stability indicators for settlement and inclination",
+    "abstract": "The increase in human activities and natural degradation often leads to tilting, collapsing, and other forms of deterioration in architectural heritage, posing significant threats to its safety. Therefore, timely detection of abnormal deformation signals in buildings is essential for the protection of architectural heritage. Spaceborne synthetic aperture radar interferometry (InSAR) can detect slight displacements over large areas. However, relying solely on annual mean velocity maps derived from InSAR may not accurately assess the stability of ancient buildings. In this study, we developed a framework that evaluates the stability of individual buildings by integrating the InSAR displacements with building footprints. Vertical and rotational deformations, along with the temporal evolution of these deformations, are combined to generate the results for building stability assessment. We used 74 TerraSAR-X images captured from August 2017 to November 2019 to evaluate the stability of Jianchuan Ancient Town, a renowned National Historical and Cultural City in China. The displacement result suggests that the majority of Jianchuan Ancient Town remains stable, with over 93% of coherent points (CTs) displaying displacement velocities ranging from −5 to 5 mm/yr. Out of the 1,891 buildings in Jianchuan Ancient Town, 1404 are considered stable, 352 are of moderate stability, and 12 are deemed unstable. This study showed the potential of InSAR applications in assessing the stability of architectural heritages, emphasizing its crucial role in heritage preservation and management."
+  },
+  "https://isprs-archives.copernicus.org/articles/XLVIII-1-2024/813/2024/": {
+    "date": "2024-05-11",
+    "category": "会议",
+    "doi": "10.5194/isprs-archives-XLVIII-1-2024-813-2024",
+    "caption": "Figure 1. Framework of this study",
+    "abstract": "Current multi-epoch InSAR techniques heavily rely on the assumption of linear deformation. This can sometimes overlook crucial deformation signals when using velocities for evaluation. The process of interpreting InSAR time series is not only time-consuming and labor-intensive but also requires a certain level of expertise. This study refines existing InSAR deformation categories, such as stable, linear, step, piecewise linear, power, and undefined, to define 'canonical deformation time series patterns.' We propose an innovative approach for InSAR post-processing using Temporal Convolutional Networks (TCN) and transfer learning. Due to the limited availability of real data, we use simulated data to train a pre-existing model. We then assess the effectiveness of our method in identifying urban deformation patterns. This research could significantly improve our understanding of large-scale InSAR time series deformation and reveal the underlying patterns."
+  },
+  "https://doi.org/10.3390/rs16081375": {
+    "date": "2024-04-13",
+    "category": "SCI",
+    "doi": "10.3390/rs16081375",
+    "pdf": "https://www.mdpi.com/2072-4292/16/8/1375/pdf",
+    "caption": "Figure 3. Deformation velocity map of the KMC area, estimated from Sentinel-1, TerraSAR-X, and PALSAR-2 images.",
+    "abstract": "As a city undergoes large-scale construction and expansion, there is an urgent need to monitor the stability of the ground and infrastructure. The time-series InSAR technique is an effective tool for measuring surface displacements. However, interpreting these displacements in a built environment, where observed displacements consist of mixed signals, poses a challenge. This study uses principal component analysis (PCA) and the k-means clustering method for exploring deformation series within an unsupervised learning context. The PCA method extracts the dominant components in deformation series, whereas the clustering method identifies similar deformation series. This method was tested on Kunming City (KMC) using C-band Sentinel-1, X-band TerraSAR-X, and L-band ALOS-2 PALSAR-2 data acquired between 2017 to 2022. The experiment demonstrated that the suggested unsupervised learning approach can group PS points with similar kinematic characteristics. Five types of deformation kinematic characteristics were discovered in the three SAR datasets: upward, slight upward, stability, slight downward, and downward. According to the results, less than 20% of points exhibit significant motion trends, whereas 50% show small velocity values but still demonstrate movement trends. The remaining 30% are relatively stable. Similar clustering results were obtained from the three datasets using unsupervised methods, highlighting the effectiveness of identifying spatial–temporal patterns over the study area. Moreover, It was found that clustering based on kinematic characteristics enhances the interpretation of InSAR deformation, particularly for points with small deformation velocities. Finally, the significance of PCA decomposition in interpreting InSAR deformation was discussed, as it can better represent series with noise, enabling their accurate identification."
+  },
+  "https://doi.org/10.3390/rs16010054": {
+    "date": "2024-01",
+    "category": "SCI",
+    "doi": "10.3390/rs16010054",
+    "pdf": "https://www.mdpi.com/2072-4292/16/1/54/pdf",
+    "caption": "Figure 1. The framework presented in this paper.",
+    "abstract": "Multi-temporal Interferometric Synthetic Aperture Radar technique (MTInSAR) has emerged as a valuable tool for measuring ground motion in a wide area. However, interpreting displacement time series and identifying dangerous signals from millions of InSAR coherent targets is challenging. In this study, we propose a method combining stacked autoencoder (SAE) and convolutional neural network (CNN) to classify InSAR time series and ease the interpretation of movements. The InSAR time series are classified into five categories, including stable, linear, accelerating, deceleration, and phase unwrapping error (PUE). The accuracy of labeled samples reaches 95.1%, reflecting the performance of the proposed method. This method was applied to the InSAR results for Kunming extracted from 171 ascending Sentinel-1 images from January 2017 to September 2022. The classification map of the InSAR time series shows that stable coherent points dominate around 79.28% of the area, with linear patterns at 10.70%, decelerating at 5.30%, accelerating at 4.72%, and PUE patterns at 3.60%. The results demonstrate that this method can distinguish different ground motion features and detect nonlinear deformation signals on a large scale without human intervention."
+  },
+  "https://ieeexplore.ieee.org/document/10562788": {
+    "date": "2023-12",
+    "category": "会议",
+    "doi": "10.1049/icp.2024.1630",
+    "abstract": "Multi-temporal Interferometric Synthetic Aperture Rada is a new Earth observation technology. It can generate large-scale time series data, the characteristics of these data can reveal the patterns and driving mechanisms of surface deformation in diffe rent regions of the city. This provides early warning for urban geological disaster prevention and control. However, if manually identifying these surface deformation patterns is time-consuming and labour-intensive, we adopt a LSTM neural network with STL to explore the potential value of MT-InSAR data, in order to efficiently and accurately identify urban surface deformation features. Our work can provide a solution for future urban surface deformation monitoring."
+  },
+  "https://doi.org/10.1109/JSTARS.2023.3328321": {
+    "date": "2023-10-30",
+    "category": "SCI",
+    "doi": "10.1109/JSTARS.2023.3328321",
+    "caption": "Fig. 1. (a) Study area location and SAR image coverage. (b) 2022 Landsat-8 optical image of KCIA.",
+    "abstract": "The Kunming Changshui International Airport was built on complex mountainous terrain with significant fluctuations in Southwest China. The site contains large areas of high fill susceptible to uneven ground deformation from filling material consolidation, dynamic loading from aircraft, and other factors. Thus, monitoring and analyzing the causes and characteristics of postconstruction deformation of high-fill foundations are crucial to the airport's safe operation. In this study, we obtained a total of 149 Sentinel-1A ascending SAR images from March 2017 to March 2022. We estimated the elevation error and corrected the topographic phase to mitigate the impact of large topographic fluctuations on monitoring. Then, we extracted ground subsidence results based on time-series InSAR technology. The results show that deformation mainly occurred in the high-fill areas during the monitoring period, whereas settlement was more pronounced when the fill height was over 30 m. The deformation rate is influenced by the height of the fill, ground reinforcement measures, and dynamic loading of aircraft. Using the Mann-Kendall trend analysis and Pettitt mutation test methods to detect temporal information from time-series points, we found that the time required for the foundation to reach a stable state after construction is not directly related to its residual subsidence. Other factors, such as construction measures also influence it."
+  },
+  "https://wuj.whu.edu.cn/zh/article/doi/10.13203/j.whugis20230289/": {
+    "date": "2023-10",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20230289",
+    "abstract": "时序InSAR(interferometric synthetic aperture radar)技术可以提供周期性形变监测，已经广泛应用于地表沉降和基础设施形变监测等工作，为城市安全和可持续发展提供重要保障。然而，由于城市场景的复杂性，InSAR精细监测以及形变信号解译仍然是一个难题和挑战。从时序InSAR相干点与地物目标映射关系不确定性为切入点，剖析了这种不确定性带来的形变解译问题，包括：（1）精细形变监测，即形变信号“在哪里”；（2）形变机制和驱动因素认知，即形变信号“是什么”；（3）形变信号对观测事件的反映，即考虑城市场景下的合成孔径雷达信号的复杂散射机制。引入了时序InSAR监测体系下InSAR相干点的描述框架，包括运动学特征、几何参数、语义信息、物理属性，并回顾了InSAR相干点参数提取与形变解译的研究进展。基于InSAR相干点几何参数、语义信息、物理属性的综合形变解译与机制认知将是未来城市场景精细形变监测、识别和安全评估等服务的关键。"
+  },
+  "https://doi.org/10.1016/j.enggeo.2023.107069": {
+    "date": "2023-05",
+    "category": "SCI",
+    "doi": "10.1016/j.enggeo.2023.107069",
+    "description": "Fig. 1 · Location of the Nanyu landslide and SAR scene coverage",
+    "abstract": "The Zhouqu County of Gansu Province in northwestern China is a geological hazard-prone area with frequent landslide and debris flow events. As a recent example, the Jiangdingya landslide, a smaller landslide within the larger ancient Nanyu landslide, was reactivated and partially collapsed to block the Bailong River near the Nanyu Township on 12 July 2018. Previous studies have shown that heavy rainfall is the major triggering factor of the failure event, but the spatio-temporal pattern of surface displacements of the landslide remains unknown due to a lack of in-situ measurements on the slope. In this study, we retrieved the surface displacements of the Nanyu landslide before the slope failure event using time-series Synthetic Aperture Radar Interferometry (InSAR) analysis of Sentinel-1 and ALOS-2 PALSAR-2 data. Our results show that the ancient Nanyu landslide has been in an unstable state prior to the failure event. To investigate the spatial patterns in displacement, we inverted a quasi three-dimensional (3D) surface displacement field using multi-orbit InSAR measurements combined with the surface parallel flow model, which showed a significant spatial heterogeneity in displacement patterns across the ancient landslide. In particular, a sign of local reactivation was observed on the upper slopes, which might be related to recent road construction activities. Furthermore, the detectability of unstable slopes near the Nanyu landslide with Sentinel-1 and ALOS-2 PALSAR-2 observations was analyzed to deepen our knowledge on the optimal choice of SAR data for geohazards detection and monitoring."
+  },
+  "https://doi.org/10.3390/rs15071952": {
+    "date": "2023-04-06",
+    "category": "SCI",
+    "doi": "10.3390/rs15071952",
+    "pdf": "https://www.mdpi.com/2072-4292/15/7/1952/pdf",
+    "caption": "Figure 1. Study area: Yunnan Province, China.",
+    "abstract": "The Open-Source Digital Elevation Model (DEM) is fundamental data of the geoscientific community. However, the variation of its accuracy with land cover type and topography has not been thoroughly studied. This study evaluates the accuracy of five globally covered and open-accessed DEM products (TanDEM-X90 m, SRTEM, NASADEM, ASTER GDEM, and AW3D30) in the mountain area using ICESat/GLAS data as the GCPs. The robust evaluation indicators were utilized to compare the five DEMs’ accuracy and explore the relationship between these errors and slope, aspect, landcover types, and vegetation coverage, thereby revealing the consistency differences in DEM quality under different geographical feature conditions. The Taguchi method is introduced to quantify the impact of these surface characteristics on DEM errors. The results show that the slope is the main factor affecting the accuracy of DEM products, accounting for about 90%, 81%, 85%, 83%, and 65% for TanDEM-X90, SRTM, NASADEM, ASTER GDEM, and AW3D30, respectively. TanDEM-X90 has the highest accuracy in very flat areas (slope < 2°), NASADEM and SRTM have the greatest accuracy in flat areas (2 ≤ slope < 5°), while AW3D30 accuracy is the best in other cases and shows the best consistency on slopes. This study makes a new attempt to quantify the factors affecting the accuracy of DEM, and the results can guide the selection of open-source DEMs in related geoscience research."
+  },
+  "https://doi.org/10.1016/j.jag.2022.103099": {
+    "date": "2022-12",
+    "category": "SCI",
+    "doi": "10.1016/j.jag.2022.103099",
+    "description": "Displacement rates along metro lines and comparison of the two observation sets",
+    "short": "JAG",
+    "volume": "115",
+    "abstract": "The metro system solves traffic congestion in urban transportation while bringing potential deformation risks, especially in tunnels built in typical soft deposits in coastal cities. Time-series Synthetic Aperture Radar Interferometry (TS-InSAR) is an effective tool for monitoring land subsidence in urban areas. However, the different structures of metro lines, such as elevated tracks, ground lines, and tunnels, were often neglected in previous studies. Here, we introduced a Station Based Monitoring (SBM) method combined with InSAR analyses for metro safety monitoring. TS-InSAR provided the measurements along the elevated rails and ground lines. For tunnels, the TS-InSAR and SBM were jointly performed to deduct partial deformation under tunnels caused by land subsidence. The proposed metro system monitoring strategy was demonstrated and validated over the Shanghai Metro and Tianjin Rail Transit in the coastal cities of China. The results show that most deformed sections are located on the metro network's periphery, with velocities around −5 mm/year in Shanghai and −25 mm/year in Tianjin. The spatial distribution and temporal evolution of deformation characteristics along the two cases were then explored and compared. The proposed hazard matrix combining geological conditions and passenger density provided a more comprehensive assessment of potential hazards. The study highlights that InSAR and SBM analyses could be potentially applied to monitoring metro systems considering different structures."
+  },
+  "https://doi.org/10.3390/app121910004": {
+    "date": "2022-10-05",
+    "category": "SCI",
+    "doi": "10.3390/app121910004",
+    "pdf": "https://www.mdpi.com/2076-3417/12/19/10004/pdf",
+    "caption": "Figure 1. (a) Geographical location of the study area.",
+    "abstract": "The main city of Kunming is located on the north bank of Dianchi Lake. The complex geological environment, large-scale construction, and expansion of the city in recent years have caused uneven land surface subsidence and threatened public safety. In this study, Sentinel-1 ascending and descending orbit datasets were collected for the period of February 2018 to May 2021. The characteristics of surface displacement in the Kunming downtown area were monitored using the time-series interferometric synthetic aperture radar (InSAR) technique, and attribution analysis was performed. It was found that areas with more severe surface settlement were concentrated in the International Exhibition Center area and the large, newly built communities near Dianchi Lake and the Xiaobanqiao Region. The multifactor attribution analysis results demonstrated that the subsidence areas are concentrated in urban villages and engineered, construction-intensive areas in the lakeside sedimentary layer area, with the maximum displacement rate reaching −23.12 mm/a in the line-of-sight direction of the Sentinel-1 ascending dataset. The reliability of the InSAR results was cross-validated with ascending and descending results. This study provides a scientific reference for urban development planning and potential geological disaster detection in Kunming."
+  },
+  "https://doi.org/10.1016/j.rse.2022.113150": {
+    "date": "2022-10",
+    "category": "SCI",
+    "doi": "10.1016/j.rse.2022.113150",
+    "pdf": "https://www.sciencedirect.com/science/article/pii/S0034425722002644/pdf",
+    "description": "Persistent scatterer displacement rates along Shanghai metro tunnels",
+    "abstract": "Persistent Scatterer Interferometry (PSI) is a multi-epoch InSAR method for measuring displacements of Earth's surface over time by exploring the interferometric phase of constantly coherent points, named Persistent Scatterer (PS). PSI has shown its superior capability to monitor linear features with long-distance and large-span characteristics. Nevertheless, the interpretation of estimated displacements over PS is a challenge to overcome. Here, we propose a target characterization approach for multi-epoch InSAR post-processing to efficiently correlate the target's possible deformation types and corresponding deformation characteristics. The PS targets were categorized into elevated (ELV) and ground (GRD) groups. The deformation signals are assigned into four types: Defo-Type I stable, Defo-Type II shallow, Defo-Type III structural, and Defo-Type IV mixed deformation based on the ELV versus GRD differential motion estimation. Our approach is demonstrated over the metro network of Shanghai city, China using High-resolution TerraSAR-X data. The seven-year displacements map along Shanghai metro lines estimated by PSI shows that 85% of the points are relatively stable, while only 0.07% exhibits a significant deformation trend. We performed the stability evaluation along the subway by incorporating velocity, cumulative and relative deformation. It was found that the lines that have been operated for a long time are relatively stable, and obvious deformations were observed on the newly built lines and the extension sections of existing lines. By interpreting deformation types, We inferred that the displacements along metro lines mainly corresponded to Defo-Type II, and the areas with obvious deformation involve the superposition of multiple deformation types."
+  },
+  "https://doi.org/10.1080/17538947.2022.2036835": {
+    "date": "2022-04-10",
+    "category": "SCI",
+    "doi": "10.1080/17538947.2022.2036835",
+    "pdf": "https://www.tandfonline.com/doi/pdf/10.1080/17538947.2022.2036835",
+    "description": "Land subsidence in Shanghai at city and road scales",
+    "abstract": "Land subsidence can be observed with time-series of Interferometric Synthetic Aperture Radar (InSAR) data. However, existing approaches only reveal subsidence signals that are multi-scale mixed, which is not conducive to the systematic analysis of subsidence of different mechanisms. A deformation signal decomposition (DSD) method based on spectral analysis is used to decompose the deformation extracted by time-series InSAR into three classes of deformation signals. They refer to large-scale deformation related to geological settings, medium-scale deformation caused more by group excavation, and small-scale deformation along linear infrastructures. TerraSAR-X datasets for Shanghai spanning April 2013 to September 2020, and Sentinel-1A datasets spanning January 2016 to September 2020 are used in this study. The results were cross-verified between the TerraSAR-X and Sentinel-1A datasets, and validated against levelling measurements. Subsidence signals caused by different mechanisms were automatically decomposed, which facilitates a systematic analysis for targeted diagnosis of land subsidence signals. A detailed analysis was conducted jointly at three scales of surface displacement, geological conditions, major construction activities, and subsidence mechanisms. It indicated that construction activities were the leading cause of land subsidence, and suggests that local authorities that wish to mitigate surface subsidence may benefit from primarily considering this process."
+  },
+  "https://repository.tudelft.nl/record/uuid:1e3cedbf-acf7-412f-9927-25ad5f5f1de3": {
+    "date": "2020-09",
+    "category": "专著",
+    "doi": "10.4233/uuid:1e3cedbf-acf7-412f-9927-25ad5f5f1de3",
+    "caption": "Figure 1.3. (a) Mean displacement velocity map between 2014 and 2017 in the city of Rotterdam, the Netherlands…"
+  },
+  "https://doi.org/10.1016/j.isprsjprs.2020.04.023": {
+    "date": "2020-07",
+    "category": "SCI",
+    "doi": "10.1016/j.isprsjprs.2020.04.023",
+    "pdf": "https://repository.tudelft.nl/file/File_26920e59-9bd1-4ef1-b92f-87009aea3818",
+    "caption": "Fig. 4. The uncompensated reference phase at the near-range side of the pixel…",
+    "abstract": "Persistent Scatterer Interferometry (PSI) is a time series remote sensing technique to estimate displacements of geo-objects from the interferometric phases of selected Persistent Scatterers (PS). The relative position of a scatterer within a resolution cell causes an additional phase contribution in the observed phase, which needs to be accounted for in PSI processing. Here we analyze the influence of this sub-pixel position correction on point localization and displacement quality. Apart from a theoretical evaluation, we perform experiments with TerraSAR-X, Radarsat-2, and Sentinel-1, demonstrating various levels of improvement. We show that the influence of the sub-pixel correction is significant for the geolocation of the scatterer (meter-level improvement), modest for the elevation estimation (centimeter-level improvement), and limited for the displacement estimation (submillimeter-level). For displacement velocities, we find variations of a few tenths of a millimeter per year. The effect of sub-pixel correction is most dominant for large orbital baselines and short time series."
+  },
+  "https://radars.ac.cn/cn/article/doi/10.12000/JR20022": {
+    "date": "2020",
+    "category": "EI",
+    "doi": "10.12000/JR20022",
+    "issue": "第 3 期",
+    "abstract": "城市地表和人工建筑的稳定性监测一直是城市安全的重要监测内容之一。星载合成孔径雷达干涉测量(InSAR)技术以其大范围、高精度、高空间密度的形变获取能力，被广泛用于大范围地表形变监测。近年来，随着星载SAR系统分辨率的不断提高，时序InSAR技术越来越多地应用于重要基础设施的监测。该文结合作者团队长期基于时序InSAR技术在城市地区监测研究经历，总结和回顾了团队关于时序InSAR方法在城市动态监测中的一些典型应用，包括城市机场、高架路网、桥梁、铁路和地铁沿线等，根据多年获取的高分辨率TerraSAR-X影像、Cosmo-SkyMed影像以及后续免费获取的Sentinel-1影像等多种数据以及监测研究中发现的研究问题及相应解决方法，在应用中取得了良好的效果，展现了时序InSAR技术在城区目标精细监测中的潜力。"
+  },
+  "https://doi.org/10.1016/j.isprsjprs.2019.10.006": {
+    "date": "2019-12",
+    "category": "SCI",
+    "doi": "10.1016/j.isprsjprs.2019.10.006",
+    "pdf": "https://repository.tudelft.nl/file/File_8b5d83fe-4f39-4f87-919b-e64d1e27d903",
+    "caption": "Figure 1: Methodology of point scatterer positioning.",
+    "abstract": "To correctly interpret the estimated displacements in InSAR point clouds, especially in the built environment, these need to be linked to real-world structures. This requires the accurate and precise 3D positioning of each point. Artificial ground control points (GCPs), such as corner reflectors, serve this purpose, but since they require efforts and resources, there is a need for criteria to assess their usefulness. Here we evaluate the value and necessity of using GCPs for different scenarios, concerning the required efforts, and compare this to alternatives such as digital surface models (DSM) and advanced (geo) physical corrections. We consider single-epoch as well as multi-epoch GCP deployment, reflect on the number of GCPs required in relation to the number of SAR data acquisitions, and compare this with digital surface models of different quality levels. Analyzing the geolocation performance using TerraSAR-X and Sentinel-1 data, we evaluate the pros and cons of various deployment options and show that the multi-epoch deployment of a GCP yields optimal geolocalization results in terms of precision, accuracy, and reliability."
+  },
+  "https://doi.org/10.1080/2150704X.2019.1648903": {
+    "date": "2019-08-28",
+    "category": "SCI",
+    "doi": "10.1080/2150704X.2019.1648903",
+    "abstract": "Dynamic loads of vehicles have a considerable impact on the safety of elevated highways, but few studies have addressed the influence of dynamic loads on the safety of such linear infrastructure using Time-series SAR Interferometry (TS-InSAR). To fill this gap, we explored the displacement of elevated highways and the possible factors causing the deformation, using a long-term time-series of high resolution TerraSAR-X satellite dataset and Attribution Analysis Model (AAM) associated with dynamic loads for Shanghai, China. The results show that most deformed sections of elevated highways are located on the periphery of the network with a deformation velocity of about −5 mm year−1, as validated by ground-levelling data. Results by the proposed AAM illustrate the displacements of elevated highways correspond to the regional subsiding, dynamic loading, and construction time, as only 5% points are not identified to these factors. This study highlights TS-InSAR can be successfully applied to the safety analysis of operational linear infrastructures."
+  },
+  "https://doi.org/10.1109/TGRS.2019.2901904": {
+    "date": "2019-08",
+    "category": "SCI",
+    "doi": "10.1109/TGRS.2019.2901904",
+    "caption": "Fig. 15. Rendering of matched scatterers overlaid on the LOD2 city model.",
+    "abstract": "Persistent scatterers (PSs) are coherent measurement points obtained from time series of satellite radar images, which are used to detect and estimate millimeter-scale displacements of the terrain or man-made structures. However, associating these measurement points with specific physical objects is not straightforward, which hampers the exploitation of the full potential of the data. We have investigated the potential for predicting the occurrence and location of PSs using generic 3-D city models and ray-tracing methods, and proposed a methodology to match PSs to the pointlike scatterers predicted using RaySAR, a ray-tracing synthetic aperture radar simulator. We also investigate the impact of the level of detail (LOD) of the city models. For our test area in Rotterdam, we find that 10% and 37% of the PSs detected in a stack of TerraSAR-X data can be matched with point scatterers identified by ray tracing using LOD1 and LOD2 models, respectively. In the LOD1 case, most matched scatterers are at street level while LOD2 allows the identification of many scatterers on the buildings. Over half of the identified scatterers easily correspond to identify double or triple-bounce scatterers. However, a significant fraction corresponds to higher bounce levels, with approximately 25% being fivefold-bounce scatterers."
+  },
+  "https://doi.org/10.1016/j.rse.2018.11.006": {
+    "date": "2019-02",
+    "category": "SCI",
+    "doi": "10.1016/j.rse.2018.11.006",
+    "description": "Fig. 1 · Location, extent and surface fractures of the Guobu landslide near Laxiwa Hydropower Station",
+    "abstract": "Since 2009, the Guobu landslide has been very active, posing a safety threat to the Laxiwa Hydropower Station, located only several hundred meters downstream along the upper Yellow River in China. To investigate the current state of this landslide, we analyzed two stacks of X-band TerraSAR-X (TSX) High-resolution Spotlight (HS) mode images acquired from September 2015 to April 2017 in descending orbits with different look angles. A new time-series point-like target offset tracking (TS-PTOT) method is proposed to retrieve time-series surface displacements at point-like targets (PTs) from SAR image pairs properly combined with large temporal baselines and small spatial baselines. According to an evaluation of the standard deviation of time-series displacements at stable points, the TS-PTOT method increased the measurement precision of offset tracking by about 25% over the results using a single master. Our TSX-HS TS-PTOT results manifested a spatial pattern and magnitude of displacements highly similar to DInSAR result produced with an ALOS-2 PALSAR-2 image pair. The maximum displacement rate at the upper part of the slope during the study period was around 80 cm/yr in the line-of-sight (LOS) direction, which is much lower than the displacement rate measured in 2010. Furthermore, three-dimensional (3D) displacements at those identified homologous PTs were estimated by combining two-dimensional (2D) displacements measured by TS-PTOT from the two SAR data stacks. The 3D deformation pattern of the Guobu landslide properly verified its toppling-sliding deformation mechanism."
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20180150": {
+    "date": "2018-12",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20180150",
+    "abstract": "上海市高架道路是上海市重大基础设施工程之一,跨越11个行政区,打通了城市交通脉络。为保证其安全运营和可持续发展,利用高分辨率永久散射体雷达干涉测量技术对高架路进行沉降监测,沉降结果与同期水准数据基本保持一致,最大误差不超过3 mm/a。进一步联合高架路的结构特性、运营车辆的动荷载情况、高架路施工进程,分析了提取的高架路沉降的空间分布情况以及时间演化行为。多因素的归因分析结果表明,上海市高架道路沉降格局与周边区域地面沉降密切相关,同时与高架道路自身荷载和运营车辆动荷载、高架道路建成时间有关。"
+  },
+  "https://doi.org/10.1016/j.rse.2018.06.032": {
+    "date": "2018-10",
+    "category": "SCI",
+    "doi": "10.1016/j.rse.2018.06.032",
+    "description": "Fig. 1 · Bridge components and local damage at piers, expansion joints and the deck",
+    "abstract": "Arch bridges are important transportation infrastructures widely distributed in China, but they are prone to structural defects due to aging without routine inspection and maintenance. Therefore, Structural Health Monitoring (SHM) of these bridges is urgently needed by civil engineers to effectively reduce the risk of bridge damage or collapse on public safety. An essential method for SHM, the modern Differential Synthetic Aperture Radar Interferometry (DInSAR) technique, can detect subtle deformation of bridges at relatively low costs. Nevertheless, identifying dense point-like targets (PTs) on such partially coherent arch bridges in SAR image is more difficult than that for other man-made objects, owing to their complex structures and backscattering behaviors. Furthermore, the complex mechanical properties of arch bridges, due to the varying arch-beam interactions, make it hard to separate the surface deformation and thermal dilation accurately, and the lack of specific structural knowledge, that can help to understand the deformation evolution process, limits the global structural risk assessment. Aiming at these problems, we developed a structure-driven multi-temporal DInSAR approach for arch bridge-specific SHM. By introducing three structure-driven steps, i.e. backscattering geometrical interpretation, linear thermal dilation estimation and validation, and Deformation Feature Points (DFPs) based risk assessment, into the traditional DInSAR method, the reliability of PTs identification, thermal dilation separation, and structural risk assessment for arch bridges are significantly improved. The effectiveness of our approach was fairly presented by two case studies of the Rainbow and Lupu bridges, and the experimental results were verified by leveling benchmark validation, cross-sensor comparison, as well as structural-reliability assessment. Our results revealed that arch bridges exhibit a similar pattern of PTs distribution that is dense around piers and sparse on the spans, as well as a symmetrical progressive pattern of surface deformation with the subsidence increasing from piers and reaching a peak at the central spans. In contrast, magnitudes and mechanisms of thermal dilation are different, and highly dependent on the materials and structural characteristics of specific bridges."
+  },
+  "https://doi.org/10.3390/rs10060941": {
+    "date": "2018-06-14",
+    "category": "SCI",
+    "doi": "10.3390/rs10060941",
+    "pdf": "https://www.mdpi.com/2072-4292/10/6/941/pdf",
+    "caption": "Figure 3. (a) The optical picture of the Shanghai World Financial Center (SWFC).",
+    "abstract": "Temperature variation plays a significant role in the long-term structural behaviour of civil infrastructures, but very few quantitative studies have measured and analysed the infrastructures’ global thermal dilation because of their large sizes and geometric complexities. The modern Differential Synthetic Aperture Radar Interferometry (DInSAR) technique has great potential in applications of their thermal dilation mapping and characterization due to the techniques’ unique capabilities for use in large areas, with high-resolution, and at low-costs for deformation measurements. However, the practical application of DInSAR in thermal dilation estimation is limited by difficulty in the precise separation from the residual topographic phase and the trend deformation phase. Moreover, due to a lack of thermal dilation characteristics analyses in previous studies, the thermal dilation mechanisms are still unclear to users, which restricts the accurate understanding of the thermal dilation evolution process. Given the above challenges, an advanced multi-temporal DInSAR approach is proposed in this study, and the effectiveness of this approach was presented using three cases studies concerning different infrastructure types. In this method, the coherent, incoherent, and semantic information of structures were combined in order to refine the detection of point-like targets (PTs). Interferometric subsets with small temporal baselines and temperature differences were used for high-resolution topography estimation. A pre-analysis was adopted to determine the transmission direction, spatial pattern, and temporal variation of the thermal dilation. Then, both the traditional least squares estimation and our robust coherence-weighted least squares regression analysis were performed between the time series displacements and the corresponding temperatures to quantitatively estimate the thermal dilation model. The results were verified in terms of the estimated linear thermal dilation coefficient, which indicates the greater reliability of our method. Furthermore, the thermal dilation characteristics of different civil infrastructure types were analysed, which facilitates a greater understanding of the thermal dilation evolution process of civil infrastructures."
+  },
+  "https://doi.org/10.3390/rs10020329": {
+    "date": "2018-02-22",
+    "category": "SCI",
+    "doi": "10.3390/rs10020329",
+    "pdf": "https://www.mdpi.com/2072-4292/10/2/329/pdf",
+    "caption": "Figure 3. (a) The coverage of TerraSAR-X, ALOS PALSAR, and ENVISAT ASAR data.",
+    "abstract": "Large-scale reclamation projects during the past decades have been recognized as one of the driving factors behind land subsidence in coastal areas. However, the pattern of temporal evolution in reclamation settlements has rarely been analyzed. In this work, we study the spatio-temporal evolution pattern of Linggang New City (LNC) in Shanghai, China, using space-borne synthetic aperture radar interferometry (InSAR) methods. Three data stacks including 11 X-band TerraSAR-X, 20 L-band ALOS PALSAR, and 35 C-band ENVISAT ASAR images were used to retrieve time series deformation from 2007 to 2010 in the LNC. An InSAR analysis from the three data stacks displays strong agreement in mean deformation rates, with coefficients of determination of about 0.9 and standard deviations for inter-stack differences of less than 4 mm/y. Meanwhile, validations with leveling data indicate that all the three data stacks achieved millimeter-level accuracies. The spatial distribution and temporal evolution of deformation in the LNC as indicated by these InSAR analysis results relates to historical reclamation activities, geological features, and soil mechanisms. This research shows that ground deformation in the LNC after reclamation projects experienced three distinct phases: primary consolidation, a slight rebound, and plateau periods."
+  },
+  "https://doi.org/10.3390/s17122770": {
+    "date": "2017-11-29",
+    "category": "SCI",
+    "doi": "10.3390/s17122770",
+    "pdf": "https://www.mdpi.com/1424-8220/17/12/2770/pdf",
+    "caption": "Figure 1. The sketch map of engineering geological division of Shanghai.",
+    "abstract": "Since the Persistent Scatterer Synthetic Aperture Radar (SAR) Interferometry (PSI) technology allows the detection of ground subsidence with millimeter accuracy, it is becoming one of the most powerful and economical means for health diagnosis of major transportation infrastructures. However, structures of different types may suffer from various levels of localized subsidence due to the different structural characteristics and subsidence mechanisms. Moreover, in the complex urban scenery, some segments of these infrastructures may be sheltered by surrounding buildings in SAR images, obscuring the desirable signals. Therefore, the subsidence characteristics on different types of structures should be discussed separately and the accuracy of persistent scatterers (PSs) should be optimized. In this study, the PSI-based subsidence mapping over the entire transportation network of Shanghai (more than 10,000 km) is illustrated, achieving the city-wide monitoring specifically along the elevated roads, ground highways and underground subways. The precise geolocation and structural characteristics of infrastructures were combined to effectively guide more accurate identification and separation of PSs along the structures. The experimental results from two neighboring TerraSAR-X stacks from 2013 to 2016 were integrated by joint estimating the measurements in the overlapping area, performing large-scale subsidence mapping and were validated by leveling data, showing highly consistent in terms of subsidence velocities and time-series displacements. Spatial-temporal subsidence patterns on each type of infrastructures are strongly dependent on the operational durations and structural characteristics, as well as the variation of the foundation soil layers."
+  },
+  "https://repository.tudelft.nl/record/uuid%3Aecbc9e54-18ad-4562-a07f-bf9ee7a885b9": {
+    "date": "2017-10-02",
+    "category": "英文期刊",
+    "doi": "10.1080/19475683.2017.1382572",
+    "pdf": "https://www.tandfonline.com/doi/pdf/10.1080/19475683.2017.1382572",
+    "abstract": "Acting as economic lifelines, bridges are essential infrastructure elements in China. The continuous monitoring of their stability therefore is of utmost significance to prevent the public death and injures resulting from bridge collapses. Typically, the deformation of bridges is detected by traditional on-structure surveying methods which are limited by the sparse measurements and large consumption of time and manpower. Thanks to the availability of numerous archived high-resolution spaceborne synthetic aperture radar (SAR) images coupled with the technology development of multi-temporal interferometry SAR, currently, millimetre level of subtle deformation monitoring and health diagnosis on bridges through the estimation of subsidence velocities using time-series SAR images has become a precise and cost-effective solution, assisting the conventional measures for bridges monitoring. Due to the fine level of detail information in X-band SAR images, the identification of even smaller bridges is possible. In this article, the special appearance of bridges over water in TerraSAR-X Stripmap images is discussed based on the backscattering mechanism analysis. Besides, an advanced high-resolution multi-temporal SAR Interferometry processing and analysis approach to enhance the capabilities for bridge health monitoring is illustrated based on the case study of Lupu Bridge in Shanghai, before discussing the existing challenges and future developments associated with bridge-specific deformation surveillance."
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20150356": {
+    "date": "2017-09",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20150356",
+    "abstract": "收集了35景C波段ENVISAR ASAR和20景L波段ALOS PALSAR数据,采用时间序列合成孔径雷达干涉测量（interferometric synthetic aperture radar,InSAR）分析技术获取了典型的填海新区-上海临港新区2007年2010年间的沉降速率场。从空间、时间密度以及监测精度方面,对C和L波段的数据的形变估计结果进行对比,并进而讨论C波段和L波段数据在填海新区地表形变探测差异的原因以及数据在填海新区监测的特性。"
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20140924": {
+    "date": "2017-06",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20140924",
+    "abstract": "分析了不同平台InSAR数据集的成像几何差异以及时空分辨率不一致对沉降场联合反演的影响,提出了多平台InSAR数据联合估计方法及其解决方案。将该方法应用于分析覆盖上海地区的18景TerraSAR-X、16景ENVISAT ASAR和20景ALOS PALSAR数据,提取了数据共同覆盖时间段内（2009年2010年）的上海市地表沉降速率场分布,并与同期获取的水准数据进行了对比验证。实验结果表明,本文方法能有效的联合多组观测数据给出更精确的沉降估计结果,且无需外部数据校正。"
+  },
+  "https://doi.org/10.1109/JSTARS.2017.2719025": {
+    "date": "2017-06",
+    "category": "SCI",
+    "doi": "10.1109/JSTARS.2017.2719025",
+    "caption": "Fig. 2. Workflow of improved PS-InSAR method",
+    "abstract": "Thermal dilation is a vital component of deformation along the extensive railway network infrastructure. To monitor subtle deformation, the synthetic aperture radar interferometry (InSAR) technique has been adopted as a space-borne geodetic tool. However, InSAR applications in railway stability surveillance have been largely limited by the sparseness of detectable point-like targets (PTs). Moreover, only one-dimensional linear displacements in radar line-of-sight direction can be measured by a single data stack. To address these issues, we developed an improved persistent scatterers InSAR approach that can retrieve thermal dilation effects with an increased number of PTs along the railways. This proposed strategy effectively combines SAR amplitude, interferometric phase, and the spatial information of railway structures to maximize the number of PTs. A least square fitting of the residual phase obtained by iterative spatial-temporal filtering with respect to temperature difference is used to estimate the thermal dilation of metal and concrete-asphalt materials. To validate the effectiveness of this approach, case studies using ENVISAT ASAR (ASAR) and TerraSAR-X (TSX) datasets were carried out on the railways of Beijing–Tianjin, Beijing–Shanghai, and Shanghai–Hangzhou. Subsidence velocity, gradient, and thermal dilation were used to identify hazardous grades along each railway. Furthermore, linear deformation rates in two dimensions, i.e., vertical and west-east directions, along Shanghai–Hangzhou Railway were inverted from ascending ASAR and descending TSX observations to reveal track conditions at a high level of detail."
+  },
+  "https://link.cnki.net/doi/10.13203/j.whugis20150430": {
+    "date": "2017-02",
+    "category": "EI",
+    "doi": "10.13203/j.whugis20150430",
+    "abstract": "城市道路网的持续稳定性监测不仅可以避免重大事故带来的人身财产损失,也有利于经济社会的可持续发展。针对道路网长距离、大跨度的实时监测需求,将永久散射体雷达干涉测量(persistent scatterer synthetic aperture radar interferometry,PSInSAR)技术引入城市道路网的形变监测和预警,处理了上海26景时间序列TerraSAR-X卫星数据,对道路网的沉降进行时空分析。空间上,首先阐述道路网整体的沉降格局,然后探讨局部路段的沉降细节及其驱动力;时间上,分析温度变化对路面沉降时间序列变化的影响,并对实验结果进行精度验证。结果表明,上海道路网沉降主要分布在浦东区,与路网密度相关,新区城市化发展建设已成为道路网主要的沉降原因;沥青路面的沉降时间序列与温度变化存在时间相关性,沉降结果与水准数据基本一致。"
+  },
+  "https://html.rhhz.net/CHXB/html/2016-6-713.htm": {
+    "date": "2016-06",
+    "category": "EI",
+    "doi": "10.11947/j.AGCS.2016.20150440",
+    "abstract": "为了确保城市轨道交通的安全运营和可持续发展，将高分辨率PS-InSAR技术引入城市轨道交通的形变监测领域。以上海为例，分析了城市轨道交通网络专题的形变特征。首先，利用26景TerraSAR-X影像在上海开展高分辨率PS-InSAR沉降精细测量，得到轨道交通网络整体的沉降格局；然后，针对不同建成时期和建设形式的路段，分类探讨其形变特性及原因；最后，进行测量结果的精度验证。分析结果表明，快速的城市化发展建设已成为上海轨道交通沿线主要的沉降原因；不同建成时期和建设形式的路段表现出不同的形变特征，早期建设路段比晚期建设路段更稳定，高架路段比地下路段沉降速率更小；PS-InSAR与水准数据保持很好的一致性。证实了高分辨率PS-InSAR技术在城市轨道交通形变监测、管理维护和预警方面具有一定的可行性，可以为城市公共交通的规划和建设提供决策支持。"
+  },
+  "https://link.cnki.net/doi/10.3969/j.issn.2095-1329.2013.04.005": {
+    "date": "2013",
+    "category": "中文",
+    "doi": "10.3969/j.issn.2095-1329.2013.04.005",
+    "issue": "第 4 期",
+    "abstract": "新一代高分辨率、短重访周期SAR卫星的发射运行，使得InSAR技术不仅能满足大范围地表沉降监测的数据需求，还可以监测到大型人工线状地物的形变，使得对短周期微小形变的监测和预警成为可能。本文以上海市在运营的磁悬浮列车专线为研究对象，利用时间序列分析方法对2011年9月~2012年10月期间的15景TerraSAR-X数据进行了处理和分析，实验结果表明高分辨率SAR数据可以用于公共交通设施微小形变的监测，在公共安全领域具有广阔的应用前景。"
+  }
+}

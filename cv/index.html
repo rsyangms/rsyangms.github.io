@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>杨梦诗 · 个人简历 · YNU-RADSENS</title>
+    <link rel="icon" href="/images/icon/favicon.ico">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../people/style.css">
+    <link rel="stylesheet" href="../site-nav.css">
+    <script defer src="../site-nav.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="主导航">
+    <div class="nav-wrap">
+        <a class="nav-brand" href="/">
+            <img src="../ynu-radsens.png" alt="YNU-RADSENS · Radar Sensing Lab @ Yunnan University" width="442" height="233">
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="导航菜单">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+                <path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/>
+            </svg>
+        </button>
+        <div class="nav-links" id="site-links">
+            <a class="portal-link" href="/" title="返回课题组主页">YNU-RADSENS</a>
+            <a href="/home/">Home</a>
+            <a href="/people/" aria-current="page">People</a>
+            <a href="/directions/">Research</a>
+            <a href="/research/">Publications</a>
+            <a href="/news/">News</a>
+            <a href="/photos/">Photos</a>
+            <a href="/joinus/">Join Us</a>
+        </div>
+    </div>
+</nav>
+<main class="lab-page cv-only">
+    <div class="cv-tools"><a href="/people/">← 返回团队成员</a><button type="button" onclick="window.print()">打印 / 保存为 PDF</button></div>
+    <div class="page-body" data-page="cv" aria-busy="true">
+<!-- 课题组负责人 -->
+    <section class="leader-profile" id="leader" lang="zh-CN" aria-labelledby="leader-name">
+        <header class="leader-header">
+            <img src="../people/fig/yms.jpg" alt="杨梦诗教授" class="leader-image">
+            <div class="leader-identity">
+                <p class="leader-label">课题组负责人</p>
+                <h1 id="leader-name">杨梦诗 <span>Mengshi Yang</span></h1>
+                <p class="leader-role">博士、教授、硕士生导师</p>
+            </div>
+            <address>
+                <p>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                    <strong>邮箱</strong>
+                    <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+                </p>
+                <p>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <strong>办公室</strong>
+                    <span>云南大学呈贡校区<wbr>地球科学学院 1329 室</span>
+                </p>
+            </address>
+        </header>
+        <div id="leader-info"></div>
+    </section>
+    </div>
+    <footer>
+        <strong>云南大学地球科学学院</strong>
+        <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
+        <a href="https://github.com/rsyangms">GitHub ↗</a>
+        <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">谷歌学术 ↗</a>
+        <a href="https://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
+    </footer>
+</main>
+<dialog id="zoom" aria-label="查看大图">
+    <form method="dialog"><button aria-label="关闭大图" title="关闭">×</button></form>
+    <img alt="">
+    <p></p>
+</dialog>
+<script src="../assets/marked.umd.js"></script>
+<script src="cv.js"></script>
+</body>
+</html>

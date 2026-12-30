@@ -10,9 +10,20 @@
     .collection { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; }
 }
 @media(max-width:720px) {
-    .sections { display:grid; grid-template-columns:repeat(4,1fr); padding:6px; gap:0; }
+    .sections { display:grid; grid-template-columns:repeat(3,1fr); padding:6px; gap:0; }
     .sections a { font-size:14px; justify-content:center; gap:4px; padding:10px 0; }
     .sections a:first-child { grid-column:1/-1; }
     .sections a:not(:first-child) span { display:none; }
     .collection { display:flex; flex-direction:column; align-items:stretch; gap:18px; }
 }
+
+/* Graduation films share the photo grid and viewer. */
+.story [data-video], .spot-row .film-preview { position:relative; cursor:pointer; }
+.story [data-video]::after, .spot-row .film-preview::after {
+    content:'▶  ' attr(data-duration); position:absolute; left:12px; bottom:12px;
+    background:rgba(7,24,38,.82); color:white; border-radius:6px;
+    padding:5px 10px; font:600 13px/1.4 system-ui; letter-spacing:.03em;
+}
+.spot-row .film-preview::after { bottom:auto; top:12px; }
+#zoom:has(video) img { display:none; }
+#zoom video { display:block; margin:4px auto 12px; width:100%; max-height:74vh; background:#10171c; }

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../site-nav.css">
     <script defer src="../site-nav.js"></script>
+    <link rel="stylesheet" href="../spotlight.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="主导航">
@@ -25,7 +26,8 @@
             <a class="portal-link" href="/" title="返回课题组主页">YNU-RADSENS</a>
             <a href="/home/">Home</a>
             <a href="/people/">People</a>
-            <a href="/research/">Research</a>
+            <a href="/directions/">Research</a>
+            <a href="/research/">Publications</a>
             <a href="/news/">News</a>
             <a href="/photos/" aria-current="page">Photos</a>
             <a href="/joinus/">Join Us</a>
@@ -34,6 +36,15 @@
 </nav>
 <main class="lab-page">
     <h1 class="archive-title">团队相册</h1>
+        <section class="spotlight" data-interval="2000" hidden aria-label="相册速览" aria-roledescription="轮播">
+            <div class="spot-items"></div>
+            <div class="spot-tools">
+                <button type="button" data-step="-1" aria-label="上一项">‹</button>
+                <div class="spot-dots" role="group" aria-label="轮播进度"></div>
+                <button type="button" data-step="1" aria-label="下一项">›</button>
+
+            </div>
+        </section>
     <nav aria-label="团队相册分类" class="sections"></nav>
     <div class="page-body" data-page="photos" aria-busy="true">
 
@@ -43,7 +54,7 @@
         <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
         <a href="https://github.com/rsyangms">GitHub ↗</a>
         <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Google Scholar ↗</a>
-        <a href="http://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
+        <a href="https://www.srees.ynu.edu.cn/info/1139/3282.htm">教师主页 ↗</a>
     </footer>
 </main>
 <dialog id="zoom" aria-label="查看大图">
@@ -53,5 +64,6 @@
 </dialog>
 <script src="../assets/marked.umd.js"></script>
 <script src="../lab-pages.js"></script>
+<script src="../spotlight.js"></script>
 </body>
 </html>
