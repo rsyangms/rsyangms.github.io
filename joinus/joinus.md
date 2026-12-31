@@ -34,7 +34,7 @@
 </figure>
 <figure>
 <img src="exp2.png" alt="课题组能为你们提供什么？">
-<figcaption>从第一次组会到毕业答辩，一起改图、练报告、磨论文。</figcaption>
+<figcaption>从第一次组会到毕业答辩，一起改图、做报告、磨论文。</figcaption>
 </figure>
 </div>
 <h3>一起走过的三年</h3>
