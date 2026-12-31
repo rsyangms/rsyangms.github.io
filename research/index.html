@@ -36,7 +36,7 @@
 </nav>
 <main class="lab-page research">
     <header class="catalog">
-        <div class="pub-head"><h1>论著成果</h1><div><a href="#projects">研究项目 ↓</a><a href="#patents">发明专利 ↓</a></div></div>
+        <h1>论著成果</h1>
         <section class="spotlight" data-interval="2000" hidden aria-label="最新论著" aria-roledescription="轮播">
             <div class="spot-items"></div>
             <div class="spot-tools">
@@ -49,29 +49,21 @@
         <div class="filters" role="search">
             <label class="query">
                 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input type="search" aria-label="搜索论著标题、作者或期刊" placeholder="搜索标题、作者、期刊或 DOI">
+                <input type="search" aria-label="搜索论文标题、作者或期刊" placeholder="搜索标题、作者、期刊或 DOI">
             </label>
-            <select id="category" aria-label="按类别筛选">
-                <option value="">全部类别</option>
-                <option value="SCI">SCI 期刊</option>
-                <option value="EI">EI 中文期刊</option>
-                <option value="中文">其他中文期刊</option>
-                <option value="英文期刊">其他英文期刊</option>
-                <option value="会议">会议论文</option>
-                <option value="专著">专著</option>
+            <select id="zone" aria-label="按中科院分区筛选">
+                <option value="">全部分区</option>
+                <option value="1">中科院一区</option>
+                <option value="2">中科院二区</option>
             </select>
             <select id="year" aria-label="按发表年份筛选"><option value="">全部年份</option></select>
-            <label class="group-check"><input id="grouped" type="checkbox"> 按类别分组</label>
             <output id="count" aria-live="polite"></output>
         </div>
     </header>
-    <p class="order-note">按发表时间倒序排列。同一期论文按在线发表日期排序，仅有年份的条目列于当年末尾。</p>
+    <p class="order-note">收录中科院一区、二区 SCI 论文，按发表时间倒序排列。</p>
     <div id="papers" aria-busy="true"></div>
-    <p class="empty" hidden>没有匹配的论著。<button type="button">清除筛选</button></p>
-    <section id="projects" class="records"><h2>研究项目</h2></section>
-    <section id="patents" class="records"><h2>发明专利</h2></section>
+    <p class="empty" hidden>没有匹配的论文。<button type="button">清除筛选</button></p>
     <footer>
-        <strong>云南大学地球科学学院</strong>
         <a href="mailto:yangms@ynu.edu.cn">yangms@ynu.edu.cn</a>
         <a href="https://github.com/rsyangms">GitHub ↗</a>
         <a href="https://scholar.google.com.hk/citations?user=MjSFLYoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Google Scholar ↗</a>

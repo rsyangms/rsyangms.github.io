@@ -8,7 +8,7 @@ h1 { font-size:clamp(26px,2.4vw,34px); margin-bottom:18px; }
 .query:focus-within { outline:2px solid var(--blue); }
 #count { color:var(--muted); margin-left:auto; }
 #papers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; }
-.paper,.records,.empty { background:white; border:1px solid var(--line); border-radius:15px; padding:clamp(20px,2.1vw,30px); }
+.paper,.empty { background:white; border:1px solid var(--line); border-radius:15px; padding:clamp(20px,2.1vw,30px); }
 .paper { overflow-wrap:anywhere; transition:box-shadow .2s,border-color .2s; }
 .paper:hover,.paper:focus-within { box-shadow:0 7px 24px #244e6c0e; border-color:#a8d1eb; }
 .paper header { color:var(--blue); font-size:15px; font-weight:600; line-height:1.45; }
@@ -27,53 +27,38 @@ h1 { font-size:clamp(26px,2.4vw,34px); margin-bottom:18px; }
 .caption { margin-top:8px; text-align:center; font-size:13px; }
 .empty { text-align:center; }
 .empty button { border:0; color:var(--blue); background:white; }
-.records { margin-top:30px; line-height:1.8; }
-.records h2 { font-size:24px; margin-bottom:12px; }
-.records small { font-size:15px; margin-left:16px; color:var(--muted); font-weight:400; }
-.records h3 { font-size:18px; color:#066aa0; margin:24px 0 8px; }
-.records ol { margin-left:1.8em; }
-.records li { padding:12px 0 12px 6px; border-top:1px solid #e5eef4; color:#334e63; overflow-wrap:anywhere; }
-.records li::marker { font-size:14px; font-variant-numeric:tabular-nums; color:#58758b; }
 #patents strong { display:block; color:var(--ink); }
 #patents span { font-size:15px; color:var(--muted); margin-right:20px; }
 #projects,#patents,#papers { scroll-margin-top:90px; }
 @media(max-width:850px) {
     #papers { grid-template-columns:1fr; gap:17px; }
     .catalog { margin:22px 0 14px; }
-    .paper,.records { padding:19px; }
+    .paper { padding:19px; }
     .figure { height:clamp(215px,59vw,360px); }
     .filters { flex-wrap:wrap; gap:10px; }
     .query { flex:1; min-width:0; }
     .query,select { padding:0 9px; gap:6px; font-size:14px; height:43px; }
     #count { width:100%; font-size:14px; }
     .paper header { font-size:14px; }
-    .records ol { margin-left:1.1em; }
     #patents span { display:block; font-size:14px; margin-right:0; }
 }
 
-.pub-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.pub-head a { margin-left:18px; font-size:15px; font-weight:600; }
-.pub-head h1 { margin-bottom:0; }
 .paper time { flex:none; font-size:14px; font-variant-numeric:tabular-nums; }
 .paper header { align-items:baseline; }
 .paper .abstract { font-size:16px; line-height:1.65; }
 .abstract[lang=en] strong { font-size:14px; color:#27736c; }
 .doi { display:inline-block; font-size:14px; margin:5px 0 10px; color:#3a617d; overflow-wrap:anywhere; }
 .links a + a { font-weight:600; color:var(--blue); }
-.doi:hover,.pub-head a:hover { text-decoration:underline; }
+.doi:hover { text-decoration:underline; }
 .filters { flex-wrap:wrap; }
 .filters .query { flex:1; min-width:215px; }
-.group-check { font-size:15px; white-space:nowrap; cursor:pointer; }
-.group-check input { accent-color:#117568; }
-.kind { grid-column:1/-1; margin-top:10px; font-size:23px; }
 @media(max-width:900px) {
     .filters .query { flex-basis:100%; width:100%; }
     #count { width:auto; font-size:14px; }
-    .filters select { max-width:48%; }
+    .filters select { flex:1 1 0; min-width:0; padding:0 8px; }
     .paper header { flex-wrap:wrap; gap:5px; }
     .paper time { border:0; }
     .paper header span { width:100%; }
-    .pub-head a { font-size:13px; margin-left:10px; }
     .links { gap:9px 16px; }
 }
 
@@ -89,4 +74,9 @@ h1 { font-size:clamp(26px,2.4vw,34px); margin-bottom:18px; }
 .paper .abstract { text-wrap:wrap; line-height:1.75; }
 .paper .abstract[lang=en] { overflow-wrap:break-word; hyphens:auto; }
 .paper .abstract strong { display:block; margin:0 0 4px; font-size:15px; }
-.paper:not([data-book]) .links a:first-child::after { content:' ↗'; }
+.paper .links a:first-child::after { content:' ↗'; }
+
+@media(max-width:385px) {
+    .filters select { min-width:calc(50% - 5px); }
+    #count { width:100%; }
+}
